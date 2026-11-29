@@ -1,0 +1,10 @@
+stimulus,conditions,samples,failed,max_abs_normalized_error,worst_relative_rms_dB,rail_count_diff_frames,base_rails,structured_rails,safety_counter_misses,worst_gain,worst_treble,worst_level,worst_frame
+tones,57,1094400,0,0,-300,0,54831,54831,0,0,0,0,0
+im,2,38400,0,0,-300,0,0,0,0,0,0,0,0
+attacks,2,28896,0,0,-300,0,0,0,0,0,0,0,0
+nine_bench_cases,9,1296000,0,0,-300,0,55188,55188,0,0,0,0,0
+take03,3,2880000,0,0,-300,0,2,2,0,0,0,0,0
+stress,27,67500,0,0,-300,0,36405,36405,0,0,0,0,0
+rail_boundary,3,1440000,0,0,-300,0,160095,160095,0,0,0,0,0
+quiet_tail,3,2880000,0,0,-300,0,38941,38941,0,0,0,0,0
+intermediate,16,384000,0,0,-300,0,3972,3972,0,0,0,0,0
