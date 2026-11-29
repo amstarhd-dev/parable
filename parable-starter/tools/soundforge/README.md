@@ -105,6 +105,14 @@ Interpret registry paths against the recorded source checkout, not the flat ZIP.
 GitHub's synthetic test-merge commit. The PR report identifies the branch head
 separately; neither metadata nor a successful test-merge means the PR was merged.
 
+## Research discipline and embedded recovery (constitution 1.1 proposed)
+
+SoundForge accumulates engineering knowledge, not just effects. The orchestrator issues a bounded, linked GitHub ticket; the coding agent implements; independent review and founder listening remain separate. The constitution's Duty of technical dissent applies before assignment and whenever a gate becomes infeasible.
+
+For an existing reference that exceeds the hardware budget, do not start by fitting the entire roster. Freeze one specimen's reference commit, configuration, inputs, gains and acceptance criteria. Obtain comparable target timing, isolate cost by measurement, and investigate the smallest behavior-preserving changes first. A candidate reduced-order model must pass independent fidelity and resource gates; retain rejected candidates and the unchanged reference. An exploratory cost probe cannot qualify sound. No next specimen until the representative experiment yields a transferable method or an explicit reviewed decision to change course.
+
+Use focused tests for iteration and required broader checks at the relevant admission boundary; do not repeatedly run unaffected suites solely to generate evidence volume. Existing CI requirements remain in force unless explicitly amended through review. Agree on an investigation limit before work; at that limit report the evidence and next smallest experiment, not a fabricated pass.
+
 ## Add the next model — one recipe
 
 1. Pin and inspect credible licensed DSP and original circuit research first.
@@ -122,10 +130,10 @@ separately; neither metadata nor a successful test-merge means the PR was merged
    tests. Generate labeled synthetic dry/processed WAVs, retaining raw levels and
    exact controls/gains. Use owned/permitted real guitar when available; founder
    listening remains a distinct gate. Keep unsuccessful experiments in the audit.
-5. Run both host configurations and the pinned ARM build. Report object text/data/
+5. Run relevant focused host checks early; run both host configurations and the pinned ARM build at the applicable admission boundary (or record an explicitly reviewed scope exception). Report object text/data/
    BSS, instance memory, static work estimate and dependencies. Separate compilation,
    firmware linking and actual target timing/analog/boot measurements.
-6. Update evidence per category, limitations and acceptance report. Track the next
+6. Update evidence per category, limitations and acceptance report. Include one evidenced transferable finding, negative results included, and its application to the next experiment. Track the next
    model's time/rework/reuse/resource metrics from
    [`SOUNDFORGE_BASELINE.md`](../../docs/SOUNDFORGE_BASELINE.md). Open an unmerged
    PR reporting what reusable knowledge was gained. Permanent patch integration

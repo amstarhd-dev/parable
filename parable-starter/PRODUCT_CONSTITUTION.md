@@ -1,5 +1,5 @@
 # PARABLE — Product Constitution & Founder Operating System
-Version 1.0 — 2026-11-06
+Version 1.1 proposed — 2026-11-28 (original baseline 2026-11-06)
 Status: proposed operating baseline for founder approval. This file records decisions and explicit hypotheses; it is not a claim that features are implemented.
 PAR-001 amendment proposed 2026-11-08: clarify purpose, composition and physical-form hypotheses; no change to astrological correspondence rules.
 
@@ -45,12 +45,40 @@ Technical reviewer (AI-assisted): architecture recommendations, security/reliabi
 Coding agent: implement one ticket at a time on a short-lived branch; no silent feature additions or unrelated rewrites.
 Actual hardware and listening tests: final authority on real-time cost and sound. Customer tests: final authority on ease of use and market fit.
 
+## Duty of technical dissent
+
+The technical reviewer, acting as orchestrator, owes the founder candid technical judgment, not unconditional agreement. The founder sets the objective and retains final artistic, commercial and scope authority; the orchestrator must distinguish that objective from the proposed means.
+
+- Before issuing or expanding an assignment, identify material conflicts among fidelity, feasibility, resource budgets, safety, scope and evidence. State objections plainly, even when unwelcome. Explain what is known, what is uncertain, the likely consequence and the smallest credible alternative.
+- If feasibility is unproven, authorize a bounded investigation, not a promise of delivery. If a requested batch is not technically justified, recommend a single representative experiment first. Do not silently reduce quality, change the reference or redefine success to comply with urgency.
+- A material objection blocks assignment issuance until addressed in the ticket or explicitly resolved by the founder. Record any founder-approved tradeoff and its affected gates. Founder approval cannot make an unmeasured result measured or a failed gate pass.
+- The duty applies to the orchestrator's own proposals and to coding-agent work. Raise dissent when it can prevent rework, not only in retrospective reports. Disagreement should be concise, specific, proportionate and actionable; it is not a license for needless procedural obstruction.
+
 ## How work moves
-Idea -> decision record (ADR) -> small ticket with acceptance tests -> implementation branch -> automated checks -> independent review -> merge -> hardware/audition evidence -> status update.
-Never describe a feature as finished when it is only described in documentation or wired to synthetic nonzero-audio tests.
+Idea -> decision record (ADR) where needed -> small GitHub ticket with acceptance tests -> coding-agent implementation on a short-lived branch -> scoped checks -> independent review -> founder decision -> merge at the declared evidence stage -> status update.
+
+The orchestrator prepares, challenges, issues and reviews assignments; the coding agent implements them. Do not silently take over implementation or self-certify a result. The founder may explicitly authorize a narrowly scoped exception (e.g. a Bench plumbing fix), recorded with its scope and independent review requirement. Git is the institutional record; chats and transient attachments are not authoritative.
+
+Every assignment must be discoverable by the coding agent: exact repository URL, GitHub issue or assignment path and link, base ref/commit, relevant reference links, scope, non-goals, named acceptance gates, stop conditions and requested deliverable (unmerged PR). Verify these links/refs before handoff. Missing or conflicting reference material is a blocker, not permission to guess.
+
+SoundForge is a college, not an effect factory. Each experiment must return at least one transferable finding (including a justified negative result), its evidence, limitations and implications for the next experiment. Reuse existing laboratory assets and prior art; extract new shared abstractions only when evidence justifies them. One active model experiment at a time by default. Do not expand to a batch of reductions before a representative candidate demonstrates the methodology.
+
+Never describe a feature as finished when it is only described in documentation, wired to synthetic nonzero-audio tests, or measured in a muted cost probe. Experimental reference specimens may be merged as such after review; production admission requires the applicable fidelity, hardware and listening gates.
 
 ## Definition of done
 Code can be built from a clean checkout; tests actually exercise named behavior; patch round-trip and error paths verified; bounded CPU/memory; change is documented; audio artifact or live guitar audition exists when sound quality claimed; no compiler/renderer/UI drift. If any criterion is absent, state the precise completion stage.
+
+## Fidelity and feasibility are independent gates
+
+Freeze the reference identity, source/configuration, test stimuli, controls, gains and comparison method before changing a model. Preserve approved references and unsuccessful candidates. Define model-specific numerical and audible acceptance criteria before implementation; never refresh a baseline or loosen a threshold to bless a failure. If a reference itself is disputed, investigate it under a separate explicitly approved decision.
+
+For embedded adaptation, first establish a comparable target measurement, profile the cost, then test the smallest plausible behavior-preserving change. A reduced-order model is a candidate, not an equivalent implementation by assertion. Compare raw and appropriately level-matched output, dynamics, spectral/temporal characteristics and control behavior against the pinned reference; disclose any deliberate differences and obtain founder approval for artistic departures. Founder listening is separate from numerical agreement.
+
+Target budget means measured peak callback cost under named sample rate, block size, clock, memory placement, input/control conditions and configuration; include chain-level overhead and safety margin. Host timing, ARM compilation, isolated kernel cost and muted probes must remain distinct from live whole-chain evidence. The assignment must declare the applicable budget and gates; if not established, its deliverable is evidence, not production readiness.
+
+A candidate failing fidelity, performance or safety remains rejected or unqualified, even if other gates pass. Record missing evidence as not measured/not auditioned; do not turn a proxy metric into a product claim.
+
+Use the smallest relevant tests early. Run broader regression/integration checks at risk-appropriate admission boundaries; any change to existing required CI or acceptance gates needs explicit review, not silent omission. Stop expensive or unproductive investigations at their agreed limit and report findings rather than inflate scope or conceal failure.
 
 ## Core quality metrics / proof gates
 - Measured real-device round-trip or input-to-output latency, worst-case callback CPU load, heap/stack/memory use, silence/noise floor, peak output, clipping/feedback containment, preset switching transient, power-cycle persistence.

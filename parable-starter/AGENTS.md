@@ -12,10 +12,22 @@ You are working on a real-time embedded guitar-effects product targeting Daisy S
 7. Keep source, headers, tests, samples, docs in the same Git repository. Do not deliver unintegrated ZIP rewrites as final proof of progress.
 8. Code licensing matters. Record upstream provenance and license for borrowed algorithms; no copy-paste of commercial closed-source models.
 
+## Operating roles and assignment discipline
+
+Read the constitution's Duty of technical dissent before accepting or issuing work. The orchestrator scopes, challenges, assigns and independently reviews; the coding agent implements one ticket. Do not silently combine these roles. Any founder-approved exception is recorded and independently reviewed.
+
+Before work, verify the linked repository, ticket/assignment, base commit and pinned references. Identify conflicting requirements, missing evidence or infeasible budgets before implementation. Stop and report a material blocker instead of inventing a substitute or changing acceptance criteria. Never batch model reductions without a demonstrated representative method.
+
+For sonic work, preserve the reference and predeclare separate fidelity, resource and safety gates. A fast but sonically wrong candidate fails; a faithful but unaffordable candidate remains a reference or experiment. A muted cost probe is not live acceptance. Do not change topology or approved reference without a distinct decision.
+
+Keep investigations small and time-bounded. Reuse prior art and the shared lab. Run relevant focused tests first and required broader checks at admission; no silent relaxation of CI or gates. Report at least one evidenced transferable finding, even if the experiment fails.
+
 ## Every assignment report
 - What files changed and why.
 - How to reproduce build and tests on a clean checkout.
-- Which acceptance criteria passed and which failed.
+- Which acceptance criteria passed, failed, or remain unmeasured, with exact reference and candidate identities.
+- One transferable finding, evidence, limitations and where it can be reused; negative results count.
+- Time/rework and reuse evidence where recorded; no invented savings.
 - CPU/memory and real-hardware evidence, or explicit 'not measured'.
 - Musical fidelity evidence, or explicit 'not auditioned'.
 - Risks, limitations and the next smallest test.
