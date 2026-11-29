@@ -1,0 +1,40 @@
+{
+  "candidate": "767a3c402b972fc20df8aea0729adf794f4b7a38",
+  "libdaisy": "1289a000bc29dae1bc0ed4129cfa2df40ef71574",
+  "submodules": [
+    "3a04f817a4380c00ff51f9bcdc6c4e4bb7a18b80 Drivers/CMSIS-DSP (3a04f81)",
+    " 6dac8c24d7b38ab20806d27dd7d8285a6433b8f7 Drivers/CMSIS-Device/ST/STM32H7xx (6dac8c2)",
+    " 2b7495b8535bdcb306dac29b9ded4cfb679d7e5c Drivers/CMSIS_5 (2b7495b)",
+    " 404a70d4c19c124636c78801ff7c0dbc87bc4256 Drivers/STM32H7xx_HAL_Driver (404a70d)",
+    " 7b5e6886d2f11ad15d2b46364e8a96984358f639 Middlewares/ST/STM32_USB_Device_Library (7b5e688)",
+    "-9d43b27f7a873596496a2ea70721b3f9eb82df01 tests/googletest"
+  ],
+  "libdaisy_archive": "c4c68a4cc668610bd5c46613d1b859903fc81d0ab267e6d02c019b867fbc071e",
+  "compiler": "arm-none-eabi-g++ (xPack GNU Arm Embedded GCC x86_64) 14.2.1 20241119",
+  "compiler_sha256": "45b67f0cb647f69b0fbd0512b43f7d257458916ca77c8fd538708309845ff76c",
+  "linker_sha256": "d45452b0f9f5b722b16e3a8fc168a76e2a5022d46a4efd10054880dcc5a87e8d",
+  "layout": "BOOT_NONE",
+  "origin": "0x08000000",
+  "flash_bytes": 131072,
+  "reference": {
+    "src/parable_rat.cpp": "7506e15675576d41ef1350ad08b893651556ed77b272b8b85e0030b0a26ece4b",
+    "src/rat_circuit_math.h": "753b159feba8f9db9c9d367c7e67fadae4a3aae9af752273c5f3a4e00abe89c1",
+    "include/parable_rat.h": "3959350952136fedd276b0590851e022ee32b1cb081bd26729ec4481dff87979"
+  },
+  "symmetry_pair": true,
+  "transport_sha256": "2e71bde65a23b129c4ae7e6d334812558ae1461b7db7ebe5650a05fb60a5bf48",
+  "source_sha256": {
+    "Makefile": "9e9cd80bc4938c278c3a62a2cd2d7ab34153c56480abf682e1b859b9bc2e279c",
+    "build.py": "9d1da33a0f2070faf111247332e5a3a5a1ea3cedbf17dc0e6f7c13c160341e17",
+    "stage.py": "bdf3198dcc5120ca5bddce852b54982540f365f576ebc8986d4b140650759262",
+    "bench.py": "659c6e96f40020a2c13bd14af318e1abbfba95d5eab8f24cea1ce294d4c7284a",
+    "recovered.h": "7f029f8d1ed27f7133817c310cfa593e1f33734a31e39830f28f58fa62a011f2",
+    "recovered.inc": "2d8dbdfe3c3fc8840d7cd7df9fa7015c05f6e92e30948c3f412fbb62c8739da7"
+  },
+  "build_id": "fb248a23a24ddf2f24f8ea73d05cf7489814cee565c0504237cf9656396c52ca",
+  "bin_bytes": 124252,
+  "bin_sha256": "bb2ea1a64520846771b57bbba1f9c78745b7db014a541b1990aae87a519620f9",
+  "vector_msp": "0x20020000",
+  "vector_pc": "0x8000769",
+  "dtcm_stack_bytes": 131072
+}
