@@ -1,0 +1,7 @@
+maps=175 control tuples in both modes
+state matrix rank at 1e-6 (normal, rail): [16 16] [16 16]
+min/max smallest singular value: 0.03193541810077022 0.4963180530346862
+max second/first singular value of mode difference: 1.0384450459691607e-07
+min/max exactly shared full state rows: 0 1
+normal/rail exact zero counts, of 304: [16 60] [ 87 182]
+min/max Frobenius commutator: 0.11532724413181722 39.27820666431639
