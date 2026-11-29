@@ -1,0 +1,164 @@
+[
+  {
+    "name": "bank-2.bin",
+    "bytes": 106776,
+    "sha256": "e1579c29183f910f8f42fd1d6e82f8ed812fc2f40e6d462b64ddb0197d6ddb9f",
+    "artifact": 14729228939
+  },
+  {
+    "name": "bank-1.bin",
+    "bytes": 121472,
+    "sha256": "52de0fe66cd285c8814746c46b2a2495c345a5533df9cecf89bc4a3dc2e37dbe",
+    "artifact": 14729228939
+  },
+  {
+    "name": "bank-0.bin",
+    "bytes": 124872,
+    "sha256": "d6dd01fc06260df5f910cb327db3cc9a76896309f229d8d24de9f9519a9a1d79",
+    "artifact": 14729228939
+  },
+  {
+    "name": "bank-3.bin",
+    "bytes": 116144,
+    "sha256": "eeba2f85e1f1c1477c74050ccc83a1591c1c0b849bbd66793bc74177131cc2bf",
+    "artifact": 14729228939
+  },
+  {
+    "name": "capricorn_loc.bin",
+    "bytes": 105464,
+    "sha256": "5a49fb540f1abdbe2fc66936dc8f97310b822557d3b2cf2c8789aabc3d46e78f",
+    "artifact": 14762371635
+  },
+  {
+    "name": "ts808_reduced_480.bin",
+    "bytes": 103392,
+    "sha256": "559941b282c6729eb5f1d3c38748be864923578fa5e2a5473db2cd11ea445948",
+    "artifact": 14725419695
+  },
+  {
+    "name": "muff_controls.bin",
+    "bytes": 98576,
+    "sha256": "10b8ac21f36c37c4429c8f51031ee72794bf285dbafb6cba1da66a06a32b7191",
+    "artifact": 14755889917
+  },
+  {
+    "name": "capricorn_loc.bin",
+    "bytes": 90764,
+    "sha256": "72bd2901597a108a5ecb5501096c26cb4a0e77d3eeddc0d54edb090b28279e88",
+    "artifact": 14738966098
+  },
+  {
+    "name": "led_recovery/parable_seed3_led.bin",
+    "bytes": 51592,
+    "sha256": "12a160b05cf44739facdc7c9c4e47db6fa820c6684115bd7723348d9c3a131f1",
+    "kit": "par009-first-boot-kit.zip"
+  },
+  {
+    "name": "mono_bypass/parable_seed3_bypass.bin",
+    "bytes": 109600,
+    "sha256": "f78e6785e629d369a4dd30c51d4c465f58fd820a8e8841c6bdb7eafb2040d301",
+    "kit": "par009-first-boot-kit.zip"
+  },
+  {
+    "name": "rat_composite/parable_seed3_rat_composite.bin",
+    "bytes": 109784,
+    "sha256": "57ab965bbd3b6b9dfca57c3c78b4f12c310591f268202ada872278cf4dfefdd6",
+    "kit": "par009-first-boot-kit.zip"
+  },
+  {
+    "name": "rollback/parable_seed3_minimal.bin",
+    "bytes": 95220,
+    "sha256": "9a9192b11d2d2f5a6a39118c8810dff810dc3484085e5ea7e10c383468564d1c",
+    "kit": "par009-first-boot-kit.zip"
+  },
+  {
+    "name": "parres-v1-blender-m2-f066b5b1efcf-boot_none/build/parres-v1-blender-m2-f066b5b1efcf-boot_none.bin",
+    "bytes": 111904,
+    "sha256": "ace2af37453e0e9e6386bb492f21cabc036103b2d7419c3205a2566c117b5bfe",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-chain_scorpio_gemini_rooms_0-m2-d1b5312530c4-boot_none/build/parres-v1-chain_scorpio_gemini_rooms_0-m2-d1b5312530c4-boot_none.bin",
+    "bytes": 112120,
+    "sha256": "34eef16c7ec182d44b016f98d3d2b44446f39fcd7a014b96fc9b01c904d56201",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-cmos-m2-ee4d623bc450-boot_none/build/parres-v1-cmos-m2-ee4d623bc450-boot_none.bin",
+    "bytes": 97040,
+    "sha256": "4e9895a3c6c899396d69bdebd670f2a29835bd4f9169f4315544aa37b9387206",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-fz1-m2-389d81eeb3e0-boot_none/build/parres-v1-fz1-m2-389d81eeb3e0-boot_none.bin",
+    "bytes": 100440,
+    "sha256": "6f0d7874d0ba87cb05afa860bbab5cb05cdc9aecc921cef5c2c897bb939d1617",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-germanium-m2-e602caf105e8-boot_none/build/parres-v1-germanium-m2-e602caf105e8-boot_none.bin",
+    "bytes": 99704,
+    "sha256": "b6c6f59b2ec6b08034465e7c5b4fa702c0af149cb2d45d2dc637a92c1c5ec8cd",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-klon-m2-014bd977859b-boot_none/build/parres-v1-klon-m2-014bd977859b-boot_none.bin",
+    "bytes": 102520,
+    "sha256": "3e5a9f0d65fc7ac4003f3a2bba76b21a32de4baa5771fb4680814c2a7ebf63fe",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-leo_hall-m2-49cdf5b56683-boot_none/build/parres-v1-leo_hall-m2-49cdf5b56683-boot_none.bin",
+    "bytes": 109192,
+    "sha256": "cef120db78fcaf3cd71b82546c2c11a71faad9bc4fad071ea50fe5b73f7b57ba",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-muff-m2-436c6b1ed3c6-boot_none/build/parres-v1-muff-m2-436c6b1ed3c6-boot_none.bin",
+    "bytes": 99720,
+    "sha256": "8c6d92f4b347c9837a48ace1f1168b6e80af8f73ef2a12535c8ee8f0b1daa79c",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-rat-m2-d9a0b2ab9a6e-boot_none/build/parres-v1-rat-m2-d9a0b2ab9a6e-boot_none.bin",
+    "bytes": 106888,
+    "sha256": "5741a4fb32e82ec1f4c2dc71cc960d0ed420aba2f4e8e6d2bea5d3b6b8d026a2",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-rat_1x_cost_only-m2-f5cae107a05c-boot_none/build/parres-v1-rat_1x_cost_only-m2-f5cae107a05c-boot_none.bin",
+    "bytes": 106904,
+    "sha256": "12a040d464c5e57daf7e390aefc48c78f3bdc4540fb597ce017e02ccf97cd5b8",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-rat_fir97-m2-1e3a2940b493-boot_none/build/parres-v1-rat_fir97-m2-1e3a2940b493-boot_none.bin",
+    "bytes": 106904,
+    "sha256": "fcade62a3fdc537e63adf92eb780e6f60bb8be8afd46aa8280e9790bc1c85065",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-rat_fir97_fp32-m2-c3a6998fdfde-boot_none/build/parres-v1-rat_fir97_fp32-m2-c3a6998fdfde-boot_none.bin",
+    "bytes": 106728,
+    "sha256": "41d907a41ca2294302fde03b6bff812a72aa24b59ffdf9f7023e4e6e6c3c5c45",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-spring-m2-a291f6368bac-boot_none/build/parres-v1-spring-m2-a291f6368bac-boot_none.bin",
+    "bytes": 98128,
+    "sha256": "a1ae775e35a79005afea2a1d015e5e779e6d2941c787aeb41b6f0b6ee9ec8488",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-tape_saturation-m2-31948b6958cc-boot_none/build/parres-v1-tape_saturation-m2-31948b6958cc-boot_none.bin",
+    "bytes": 103608,
+    "sha256": "a91d62618d7c02ff44bcc871501be2de702ad5cc9dd5cdae1408245a17292da8",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  },
+  {
+    "name": "parres-v1-ts808-m2-8daa387ec9a2-boot_none/build/parres-v1-ts808-m2-8daa387ec9a2-boot_none.bin",
+    "bytes": 109744,
+    "sha256": "818885940a9d425b6881083a929dda7484b7cf24df48e59286034207db42a225",
+    "kit": "seed3-runner-v1.1-f2c156bb74dd-764d589fcc68.zip"
+  }
+]
