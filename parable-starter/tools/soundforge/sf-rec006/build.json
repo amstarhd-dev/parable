@@ -1,0 +1,40 @@
+{
+  "candidate": "180100096222521a3777e2f3bec85889c6c7d889",
+  "prior": "24ded7c776c4bcc0caca2178107e126b70991269",
+  "libdaisy": "1289a000bc29dae1bc0ed4129cfa2df40ef71574",
+  "submodules": [
+    "3a04f817a4380c00ff51f9bcdc6c4e4bb7a18b80 Drivers/CMSIS-DSP (3a04f81)",
+    " 6dac8c24d7b38ab20806d27dd7d8285a6433b8f7 Drivers/CMSIS-Device/ST/STM32H7xx (6dac8c2)",
+    " 2b7495b8535bdcb306dac29b9ded4cfb679d7e5c Drivers/CMSIS_5 (2b7495b)",
+    " 404a70d4c19c124636c78801ff7c0dbc87bc4256 Drivers/STM32H7xx_HAL_Driver (404a70d)",
+    " 7b5e6886d2f11ad15d2b46364e8a96984358f639 Middlewares/ST/STM32_USB_Device_Library (7b5e688)",
+    "-9d43b27f7a873596496a2ea70721b3f9eb82df01 tests/googletest"
+  ],
+  "libdaisy_archive": "c4c68a4cc668610bd5c46613d1b859903fc81d0ab267e6d02c019b867fbc071e",
+  "compiler": "arm-none-eabi-g++ (xPack GNU Arm Embedded GCC x86_64) 14.2.1 20241119",
+  "compiler_sha256": "45b67f0cb647f69b0fbd0512b43f7d257458916ca77c8fd538708309845ff76c",
+  "linker_sha256": "d45452b0f9f5b722b16e3a8fc168a76e2a5022d46a4efd10054880dcc5a87e8d",
+  "layout": "BOOT_NONE",
+  "origin": "0x08000000",
+  "flash_bytes": 131072,
+  "source_sha256": {
+    "live.cpp": "2e71bde65a23b129c4ae7e6d334812558ae1461b7db7ebe5650a05fb60a5bf48",
+    "variant.py": "adac3be38a7789970db8b652a1887b521217bc23d132f01231092a1f7272d828",
+    "firmware.py": "ed58eb9a8851c2450690d8b77099302e82c2fb52cf729f32f2b2e16df995483f",
+    "Makefile": "58c3f5891a92e1c336ddd13f7dc54c55e57864ce93b7cdbfe15256c1602224bc",
+    "build.py": "12091a322b3bea631ae66c357eb47ed3563023f2803308f9b93253c8e8c825cd",
+    "bench.py": "3009b681418bce4cadb459dbf0cc0a3ffbe88ebf97b4c04e006e8194140e733d",
+    "stage.py": "94112b52082714f983dd3965dfd4b569698ff6b5545b1d42f9dac904ed9a53d8",
+    "structure.h": "10cebefb9feba3e0a0f53d56cb9309db6d97bcfd9e466b8069a7b011803b1a6d",
+    "structure.cpp": "e1e4f5070f99569529e137f50c9e14f671deabf52437ffd333165eab1b86ea65",
+    "structured_body.inc": "2972c71d3d1f622f4f1a2f7a5f00ff75da528004d45a00870463b758418bd1af",
+    "klon_graybox.h": "a921257bd717a854aa5c87894162fe8e05424b783dfdc5df1aecdfe2d41b7680",
+    "klon_graybox.cpp": "a5e2701b52890cb167a4d08ea7e8ffec097013fa60a8b71546bca108d95f7390"
+  },
+  "build_id": "ebb920d31b6a724aa030b9d3741e2304d6c3b2221980a791712db7ee5fa087c3",
+  "bin_bytes": 124416,
+  "bin_sha256": "7f5e2181da0c811267d59da1ab2534d68188395fdcaee91932acda2f0db02d6d",
+  "vector_msp": "0x20020000",
+  "vector_pc": "0x8000769",
+  "dtcm_stack_bytes": 131072
+}

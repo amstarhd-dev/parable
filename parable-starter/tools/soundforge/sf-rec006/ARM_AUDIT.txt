@@ -1,0 +1,103 @@
+Memory region         Used Size  Region Size  %age Used
+           FLASH:      124416 B       128 KB     94.92%
+         DTCMRAM:           0 B       128 KB      0.00%
+            SRAM:       53688 B       512 KB     10.24%
+          RAM_D2:         16 KB       288 KB      5.56%
+          RAM_D3:           0 B        64 KB      0.00%
+     BACKUP_SRAM:          12 B         4 KB      0.29%
+         ITCMRAM:           0 B        64 KB      0.00%
+           SDRAM:           0 B        64 MB      0.00%
+       QSPIFLASH:           0 B         8 MB      0.00%
+
+Elf file type is EXEC (Executable file)
+Entry point 0x8000769
+There are 5 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x001000 0x08000000 0x08000000 0x1dfdc 0x1dfdc RWE 0x1000
+  LOAD           0x01f000 0x24000000 0x0801dfdc 0x00624 0x00624 RW  0x1000
+  LOAD           0x000628 0x24000628 0x0801e600 0x00000 0x0cb90 RW  0x1000
+  LOAD           0x000000 0x30000000 0x30000000 0x00000 0x04000 RW  0x1000
+  LOAD           0x000000 0x38800000 0x38800000 0x00000 0x0000c RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .isr_vector .text .exidx .init_array .fini_array 
+   01     .data 
+   02     .bss 
+   03     .sram1_bss 
+   04     .backup_sram 
+Attribute Section: aeabi
+File Attributes
+  Tag_CPU_name: "7E-M"
+  Tag_CPU_arch: v7E-M
+  Tag_CPU_arch_profile: Microcontroller
+  Tag_THUMB_ISA_use: Thumb-2
+  Tag_FP_arch: FPv5/FP-D16 for ARMv8
+  Tag_ABI_PCS_wchar_t: 4
+  Tag_ABI_FP_denormal: Needed
+  Tag_ABI_FP_exceptions: Needed
+  Tag_ABI_FP_number_model: IEEE 754
+  Tag_ABI_align_needed: 8-byte
+  Tag_ABI_enum_size: small
+  Tag_ABI_VFP_args: VFP registers
+  Tag_CPU_unaligned_access: v6
+08004b6c 000002b0 T soundforge::KlonGraybox::tickFast(float)
+08004e1c 000002a8 T soundforge::KlonGraybox::processFast(float)
+08005720 00000320 t float soundforge::KlonGraybox::tickStructured<false>(float, soundforge::KlonStructure const&, soundforge::KlonProfile*) [clone .isra.0]
+08005a40 000002ac T soundforge::KlonGraybox::processStructured(float, soundforge::KlonStructure const&)
+08005cec 000003de W float soundforge::KlonGraybox::tickStructured<true>(float, soundforge::KlonStructure const&, soundforge::KlonProfile*)
+080063c0 00000008 T soundforge::KlonGraybox::processStructuredProfile(float, soundforge::KlonStructure const&, soundforge::KlonProfile&)
+08006d48 00000166 T soundforge::KlonStructure::open(std::array<float, 19u> const&) const
+08006eb0 000001a0 T soundforge::KlonStructure::solve(std::array<float, 19u> const&, soundforge::KlonStructure::Open const&, float, float, bool) const
+08007050 00000216 T soundforge::KlonStructure::advance(std::array<float, 19u> const&, soundforge::KlonStructure::Nodes const&, std::array<float, 19u>&) const
+24000bc0 000004c8 b (anonymous namespace)::networks
+24001820 00005c94 b (anonymous namespace)::presets
+/dev/shm/rec006-final/build/klon_graybox.su:klon_graybox.cpp:66:6:bool soundforge::KlonGraybox::prepareMode(Mode&, double, double, double, bool)	19056	static
+/dev/shm/rec006-final/build/klon_graybox.su:klon_graybox.cpp:190:6:bool soundforge::KlonGraybox::prepare(float, float, float, unsigned int)	7976	static
+/dev/shm/rec006-final/build/structure.su:structure.cpp:124:21:soundforge::KlonStructure::Open soundforge::KlonStructure::open(const State&) const	0	static
+/dev/shm/rec006-final/build/structure.su:structure.cpp:141:22:soundforge::KlonStructure::Nodes soundforge::KlonStructure::solve(const State&, const Open&, float, float, bool) const	12	static
+/dev/shm/rec006-final/build/structure.su:structure.cpp:160:6:void soundforge::KlonStructure::advance(const State&, const Nodes&, State&) const	8	static
+/dev/shm/rec006-final/build/structured.su:structured.cpp:17:7:float soundforge::KlonGraybox::tickStructured(float, const soundforge::KlonStructure&, soundforge::KlonProfile*) [with bool Profile = false]	224	static
+/dev/shm/rec006-final/build/structured.su:structured.cpp:17:7:float soundforge::KlonGraybox::tickStructured(float, const soundforge::KlonStructure&, soundforge::KlonProfile*) [with bool Profile = true]	240	static
+/dev/shm/rec006-final/build/live.su:live.cpp:59:28:void {anonymous}::audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuffer, size_t) [with Engine Mode = <unnamed>::profile]	104	static
+/dev/shm/rec006-final/build/live.su:live.cpp:59:28:void {anonymous}::audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuffer, size_t) [with Engine Mode = <unnamed>::fast]	64	static
+/dev/shm/rec006-final/build/live.su:live.cpp:59:28:void {anonymous}::audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuffer, size_t) [with Engine Mode = <unnamed>::baseline]	64	static
+/dev/shm/rec006-final/build/live.su:live.cpp:59:28:void {anonymous}::audio(daisy::AudioHandle::InputBuffer, daisy::AudioHandle::OutputBuffer, size_t) [with Engine Mode = <unnamed>::structuredProfile]	96	static
+open( 91 {'vmul': 14, 'vfma': 17, 'vfms': 0, 'vadd': 2, 'vsub': 1, 'vldr': 44, 'vldm': 0, 'vstr': 8, 'vstm': 0, 'bl': 0, 'bne': 0}
+ 8006d48:	ed92 7a10 	vldr	s14, [r2, #64]	@ 0x40
+ 8006d4c:	ed92 3a00 	vldr	s6, [r2]
+ 8006d50:	edd1 7a26 	vldr	s15, [r1, #152]	@ 0x98
+ 8006d54:	ee33 3a07 	vadd.f32	s6, s6, s14
+ 8006d58:	ed92 5a03 	vldr	s10, [r2, #12]
+ 8006d5c:	edd2 5a02 	vldr	s11, [r2, #8]
+ 8006d60:	edd1 6a3d 	vldr	s13, [r1, #244]	@ 0xf4
+ 8006d64:	ee23 3a27 	vmul.f32	s6, s6, s15
+ 8006d68:	edd2 4a0b 	vldr	s9, [r2, #44]	@ 0x2c
+ 8006d6c:	ee65 6a26 	vmul.f32	s13, s10, s13
+
+solve( 106 {'vmul': 11, 'vfma': 18, 'vfms': 0, 'vadd': 0, 'vsub': 2, 'vldr': 45, 'vldm': 0, 'vstr': 16, 'vstm': 0, 'bl': 0, 'bne': 1}
+ 8006eb0:	edd1 7a46 	vldr	s15, [r1, #280]	@ 0x118
+ 8006eb4:	edd3 6a05 	vldr	s13, [r3, #20]
+ 8006eb8:	edd1 5a37 	vldr	s11, [r1, #220]	@ 0xdc
+ 8006ebc:	eee7 6a80 	vfma.f32	s13, s15, s0
+ 8006ec0:	edd3 3a01 	vldr	s7, [r3, #4]
+ 8006ec4:	edd2 7a04 	vldr	s15, [r2, #16]
+ 8006ec8:	edd1 4a2a 	vldr	s9, [r1, #168]	@ 0xa8
+ 8006ecc:	ed91 7a39 	vldr	s14, [r1, #228]	@ 0xe4
+ 8006ed0:	ee64 4aa7 	vmul.f32	s9, s9, s15
+ 8006ed4:	ed91 6a38 	vldr	s12, [r1, #224]	@ 0xe0
+
+advance( 135 {'vmul': 17, 'vfma': 15, 'vfms': 2, 'vadd': 0, 'vsub': 11, 'vldr': 66, 'vldm': 0, 'vstr': 16, 'vstm': 0, 'bl': 0, 'bne': 0}
+ 8007050:	edd2 6a00 	vldr	s13, [r2]
+ 8007054:	f04f 0c00 	mov.w	ip, #0
+ 8007058:	ed90 6a16 	vldr	s12, [r0, #88]	@ 0x58
+ 800705c:	ed91 3a10 	vldr	s6, [r1, #64]	@ 0x40
+ 8007060:	edd1 7a00 	vldr	s15, [r1]
+ 8007064:	ee36 3ac3 	vsub.f32	s6, s13, s6
+ 8007068:	ed90 2a06 	vldr	s4, [r0, #24]
+ 800706c:	ee67 7a86 	vmul.f32	s15, s15, s12
+ 8007070:	ed92 7a01 	vldr	s14, [r2, #4]
+ 8007074:	edd2 1a02 	vldr	s3, [r2, #8]
+
