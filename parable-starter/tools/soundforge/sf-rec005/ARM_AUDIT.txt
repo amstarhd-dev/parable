@@ -1,0 +1,90 @@
+PR98 ARM compile command (DSP TU)
+/workspace/work/par005-fresh-cache/xpack-arm-none-eabi-gcc-14.2.1-1.1/bin/arm-none-eabi-g++ -c -mcpu=cortex-m7 -mthumb -mfpu=fpv5-d16 -mfloat-abi=hard -DUSE_HAL_DRIVER -DSTM32H750xx -DHSE_VALUE=16000000  -DCORE_CM7 -DSTM32H750IB -DARM_MATH_CM7 -DUSE_FULL_LL_DRIVER -DFILEIO_ENABLE_FATFS_READER -I/workspace/work/par005-fresh-cache/libDaisy/Middlewares/Patched/ST/STM32_USB_Device_Library/Class/CDC/Inc -include stm32h7xx.h -I/workspace/work/par005-fresh-cache/libDaisy -I/workspace/work/par005-fresh-cache/libDaisy/src/ -I/workspace/work/par005-fresh-cache/libDaisy/src/sys -I/workspace/work/par005-fresh-cache/libDaisy/src/usbd -I/workspace/work/par005-fresh-cache/libDaisy/src/usbh -I/workspace/work/par005-fresh-cache/libDaisy/Drivers/CMSIS_5/CMSIS/Core/Include/ -I/workspace/work/par005-fresh-cache/libDaisy/Drivers/CMSIS-DSP/Include -I/workspace/work/par005-fresh-cache/libDaisy/Drivers/CMSIS-Device/ST/STM32H7xx/Include -I/workspace/work/par005-fresh-cache/libDaisy/Drivers/STM32H7xx_HAL_Driver/Inc/ -I/workspace/work/par005-fresh-cache/libDaisy/Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I/workspace/work/par005-fresh-cache/libDaisy/Middlewares/ST/STM32_USB_Host_Library/Core/Inc -I/workspace/work/par005-fresh-cache/libDaisy/Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc -I/workspace/work/par005-fresh-cache/libDaisy/Middlewares/ST/STM32_USB_Host_Library/Class/MIDI/Inc -I/workspace/work/par005-fresh-cache/libDaisy/core/ -I/workspace/work/par005-fresh-cache/libDaisy/Middlewares/Third_Party/FatFs/src -O3 -Wall -Wno-missing-attributes -fasm -fdata-sections -ffunction-sections -Wno-stringop-overflow -g -ggdb -MMD -MP -MF"build/klon_graybox.d" -fno-exceptions -fasm -finline -finline-functions-called-once -fshort-enums -fno-move-loop-invariants -fno-unwind-tables -fno-rtti -Wno-register -fno-fast-math -fno-finite-math-only -fstack-usage -std=gnu++17 -Wa,-a,-ad,-alms=build/klon_graybox.lst klon_graybox.cpp -o build/klon_graybox.o
+PR98 matrix
+ 80036f4:	ecf3 6a01 	vldmia	r3!, {s13}
+ 80036f8:	ecb2 7a01 	vldmia	r2!, {s14}
+ 80036fc:	4299      	cmp	r1, r3
+ 80036fe:	eee6 7a87 	vfma.f32	s15, s13, s14
+ 8003702:	d1f7      	bne.n	80036f4 <soundforge::KlonGraybox::tick(float)+0x17c>
+PR98 polyphase inner loop
+ 8003902:	460f      	mov	r7, r1
+ 8003904:	f103 0c01 	add.w	ip, r3, #1
+ 8003908:	f604 623c 	addw	r2, r4, #3644	@ 0xe3c
+ 800390c:	3108      	adds	r1, #8
+ 800390e:	edd7 6a00 	vldr	s13, [r7]
+ 8003912:	4f72      	ldr	r7, [pc, #456]	@ (8003adc <soundforge::KlonGraybox::process(float)+0x2a0>)
+ 8003914:	eb02 0283 	add.w	r2, r2, r3, lsl #2
+ 8003918:	4281      	cmp	r1, r0
+ 800391a:	fba7 e30c 	umull	lr, r3, r7, ip
+ 800391e:	ed92 7a00 	vldr	s14, [r2]
+ 8003922:	ea4f 03d3 	mov.w	r3, r3, lsr #3
+ 8003926:	eee6 7a87 	vfma.f32	s15, s13, s14
+ 800392a:	eb03 1343 	add.w	r3, r3, r3, lsl #5
+ 800392e:	ebac 0303 	sub.w	r3, ip, r3
+ 8003932:	d1e6      	bne.n	8003902 <soundforge::KlonGraybox::process(float)+0xc6>
+PR98 downsample inner loop
+ 8003a74:	f604 5238 	addw	r2, r4, #3384	@ 0xd38
+ 8003a78:	4f1a      	ldr	r7, [pc, #104]	@ (8003ae4 <soundforge::KlonGraybox::process(float)+0x2a8>)
+ 8003a7a:	ecb1 7a01 	vldmia	r1!, {s14}
+ 8003a7e:	eb02 0283 	add.w	r2, r2, r3, lsl #2
+ 8003a82:	3301      	adds	r3, #1
+ 8003a84:	4281      	cmp	r1, r0
+ 8003a86:	edd2 7a00 	vldr	s15, [r2]
+ 8003a8a:	fba7 2b03 	umull	r2, fp, r7, r3
+ 8003a8e:	f02b 023f 	bic.w	r2, fp, #63	@ 0x3f
+ 8003a92:	eea7 8a27 	vfma.f32	s16, s14, s15
+ 8003a96:	eb02 129b 	add.w	r2, r2, fp, lsr #6
+ 8003a9a:	eba3 0302 	sub.w	r3, r3, r2
+ 8003a9e:	d1e9      	bne.n	8003a74 <soundforge::KlonGraybox::process(float)+0x238>
+SF-REC-005 grouped inner loop
+ 8004d56:	ecb1 5a01 	vldmia	r1!, {s10}
+ 8004d5a:	ecf2 7a01 	vldmia	r2!, {s15}
+ 8004d5e:	190b      	adds	r3, r1, r4
+ 8004d60:	eee5 6a27 	vfma.f32	s13, s10, s15
+ 8004d64:	4591      	cmp	r9, r2
+ 8004d66:	eb03 000c 	add.w	r0, r3, ip
+ 8004d6a:	ed10 5a01 	vldr	s10, [r0, #-4]
+ 8004d6e:	eb03 000e 	add.w	r0, r3, lr
+ 8004d72:	4443      	add	r3, r8
+ 8004d74:	eea5 6a27 	vfma.f32	s12, s10, s15
+ 8004d78:	ed50 4a01 	vldr	s9, [r0, #-4]
+ 8004d7c:	ed13 5a01 	vldr	s10, [r3, #-4]
+ 8004d80:	eee4 5aa7 	vfma.f32	s11, s9, s15
+ 8004d84:	eea5 7a27 	vfma.f32	s14, s10, s15
+ 8004d88:	d1e5      	bne.n	8004d56 <soundforge::KlonGraybox::tickFast(float)+0x142>
+Comparison ELF segments and attributes
+
+Elf file type is EXEC (Executable file)
+Entry point 0x8000769
+There are 5 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x001000 0x08000000 0x08000000 0x1c40c 0x1c40c RWE 0x1000
+  LOAD           0x01e000 0x24000000 0x0801c40c 0x00624 0x00624 RW  0x1000
+  LOAD           0x000628 0x24000628 0x0801ca30 0x00000 0x0c6b8 RW  0x1000
+  LOAD           0x000000 0x30000000 0x30000000 0x00000 0x04000 RW  0x1000
+  LOAD           0x000000 0x38800000 0x38800000 0x00000 0x0000c RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .isr_vector .text .exidx .init_array .fini_array 
+   01     .data 
+   02     .bss 
+   03     .sram1_bss 
+   04     .backup_sram 
+Attribute Section: aeabi
+File Attributes
+  Tag_CPU_name: "7E-M"
+  Tag_CPU_arch: v7E-M
+  Tag_CPU_arch_profile: Microcontroller
+  Tag_THUMB_ISA_use: Thumb-2
+  Tag_FP_arch: FPv5/FP-D16 for ARMv8
+  Tag_ABI_PCS_wchar_t: 4
+  Tag_ABI_FP_denormal: Needed
+  Tag_ABI_FP_exceptions: Needed
+  Tag_ABI_FP_number_model: IEEE 754
+  Tag_ABI_align_needed: 8-byte
+  Tag_ABI_enum_size: small
+  Tag_ABI_VFP_args: VFP registers
+  Tag_CPU_unaligned_access: v6

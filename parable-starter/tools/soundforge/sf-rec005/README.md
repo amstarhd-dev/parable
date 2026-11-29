@@ -1,0 +1,9 @@
+# Klon Seed3 comparison kit v1
+
+Unzip and double-click **RUN_KLON.command** on the same Intel High Sierra Mac used for PR98. It uses the same Python 3.6+ and verified Arduino dfu-util. Turn monitoring down and connect only the known Seed3, ROM serial 200364500000.
+
+Choose **1**, hold BOOT, tap RESET and release BOOT. The runner reads and backs up internal flash. The exact PR98 application is accepted. Type **FLASH** only after the prior image is identified. After byte verification, tap **RESET only** and press Return. The launcher confirms the new image and native silicon over CDC. A BOOT_SRAM installation or unknown app is rejected before writing. No retry or reset-to-DFU command is sent.
+
+A short on-device null runs before CDC opens. Its result is repeated in the log. With zero mismatches the four groups of nine muted cases take about **108 seconds** after identity, with a row about every three seconds. The groups are bypass/measurement overhead, baseline, optimized, and representative profiling. If the null finds a difference, optimized timing and live selection are held, while 27 other cases remain available. A deadline or numerical fault ends capture and leaves output muted until board RESET. The qualification is actual user callback timing. The nominal 480,000-cycle deadline is conditional on the verified clock, sample rate and block length. It excludes libDaisy code outside the user callback.
+
+After the muted cases finish, the baseline at midpoint Gain goes live. Type **b/o** (baseline/optimized), **l/m/h** (Gain), **d** (rerun diagnostics), or **q/Q** (close monitor, leaving the live audio running). Press Return after each command. A Reset with BOOT released leaves the application muted until option **2** reconnects, with no reflash. Existing calibration is unchanged. The launcher saves CDC, comparison and attribution CSVs and DFU logs in a new Desktop folder and creates a ZIP of that folder after exit.

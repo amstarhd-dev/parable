@@ -1,0 +1,7 @@
+stimulus,samples,rail_ticks,software_clamps,containment,bit_mismatches,peak_abs_normalized_error,rms_error
+heldout_and_compression,1094400,54831,0,0,0,0,0
+two_tone,38400,0,0,0,0,0,0
+attacks,28896,0,0,0,0,0,0
+bench_9x3000,1296000,55188,0,0,0,0,0
+take03_three_gain,2880000,2,0,0,0,0,0
+stress,67500,36405,2080,4780,0,0,0
