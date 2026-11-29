@@ -1,0 +1,4 @@
+Reference instance 11808 B, candidate 7900 B
+LUT residual max 0.00012808 V over +/-6 V
+Hot jack software clamps at G/T/L 0/1/0.5: 424
+Hot jack software clamps at G/T/L 0/1/1: 1627
