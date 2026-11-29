@@ -1,0 +1,15 @@
+arm-none-eabi-g++ (xPack GNU Arm Embedded GCC x86_64) 14.2.1 20241119
+   text	   data	    bss	    dec	    hex	filename
+  14796	      0	      0	  14796	   39cc	/dev/shm/rec003-arm.o
+         U __divdc3
+         U __muldc3
+         U cabs
+         U cos
+         U memcpy
+         U memset
+         U sin
+         U sinh
+19064	static
+8008	static
+112	static
+56	static
