@@ -1,0 +1,11 @@
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.007s
+
+OK
+Disconnect other STM32 boards. Turn monitoring down.
+Hold BOOT, tap RESET, then release BOOT.
+Disconnect other STM32 boards. Turn monitoring down.
+Hold BOOT, tap RESET, then release BOOT.
+Prior flash verified: exact PR116 TS808 behavioral. Backup and logs: /dev/shm/tmpqr4k2f_d
+ROM serial 200364500000 at fixed. ROM cannot report CPU registers.

@@ -1,0 +1,52 @@
+{
+  "reference": "0a8e5a598fb34682771a0e645fdc7b225a7b8c90",
+  "main": "767a3c402b972fc20df8aea0729adf794f4b7a38",
+  "training_internal_hz": 384000,
+  "playback_hz": 48000,
+  "playback_inner_hz": 192000,
+  "units": "Centered model volts and amperes. Op-amp physical midpoint 4.5 V; clip/Filter/jack ground referenced. Playback jack = V / 4. Input is commanded V before the original \u00b14 V containment.",
+  "phasor": "peak, cosine basis; resampled-to-coherent frequency recorded. Zero-phase sine stimulus.",
+  "calibration": "model input V peak, per declared sine component, and signed source samples in time-series",
+  "cases": {
+    "linear.csv": {
+      "rows": 684,
+      "sha256": "90c8253b18793f729339c6ebc29ec6d48f06a13f0a3a8141fe0848ca71e3625d"
+    },
+    "sweep.csv": {
+      "rows": 2052,
+      "sha256": "8acb036964544cb38ba520659ed23ce1503e647bddda57bad778ca502314c7d4"
+    },
+    "amplitude.csv": {
+      "rows": 1185,
+      "sha256": "4de780c7fd4ed580d3ad7b77c428cd442bccb1457249f9340fd85635527e10d8"
+    },
+    "port.csv": {
+      "rows": 23040,
+      "sha256": "a99c093983382bb05de1c2a31d95f89d4e5d4369642d737f75437ed3f41e8ff2"
+    },
+    "memory.csv": {
+      "rows": 76320,
+      "sha256": "cff03b73df19e71897404281b75bd30aa4df41f85abfbbaa898c0ccc80f4870d"
+    },
+    "fault.csv": {
+      "rows": 108,
+      "sha256": "43eccba16daf15fe9c056f7553b5c7906860a37c5de2e30a1308ba75945cdcdb"
+    },
+    "intervention.csv": {
+      "rows": 90,
+      "sha256": "ec239f16bdc81502e624a604977ad0c795862b6bdddb3158102fc26208336fbf"
+    },
+    "convergence-192000.csv": {
+      "rows": 36,
+      "sha256": "f00f0b4cdc514dec445be649599a4a2213e27bb2612d39f8b1c3541675a7809d"
+    },
+    "convergence-384000.csv": {
+      "rows": 36,
+      "sha256": "611d472e37648c21e9ad55613ef34c4f6b5f5ad21f39e57604547d94e846173a"
+    },
+    "convergence-768000.csv": {
+      "rows": 36,
+      "sha256": "a8408bad5644016ae31f72fb8ccc5750d853f8d91b92b323d795ef7b790ef2ee"
+    }
+  }
+}
