@@ -1,0 +1,1 @@
+Cold BOOT_NONE rebuild at a different path was byte identical.
