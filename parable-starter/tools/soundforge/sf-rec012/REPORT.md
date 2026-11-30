@@ -7,9 +7,9 @@ too many instructions to reach the preferred 96,000-cycle budget or the 158,400-
 exception at the measured settings. The kit is a bench instrument with muted admission
 checks, no production integration and no chain approval. [Issue #113](https://github.com/amstarhd-dev/parable/issues/113)
 
-- [Blind real-guitar A/B WAV ZIP](https://github.com/amstarhd-dev/parable/releases/download/sf-rec012-v1/parable-ts808-rec012-blind-ab-v1.zip)
-- [Seed3 one-flash Intel Mac diagnostic ZIP](https://github.com/amstarhd-dev/parable/releases/download/sf-rec012-v1/parable-ts808-seed3-rec012-v1-92eb6af0.zip)
-- [Listening key, open after listening](https://github.com/amstarhd-dev/parable/releases/download/sf-rec012-v1/parable-ts808-rec012-ab-key-v1.csv) · [SHA-256 checksums](data/artifacts.sha256)
+- [Blind real-guitar A/B WAV ZIP](downloads/parable-ts808-rec012-blind-ab-v1.zip?raw=1)
+- [Seed3 one-flash Intel Mac diagnostic ZIP](downloads/parable-ts808-seed3-rec012-v1-92eb6af0.zip?raw=1)
+- [Listening key, open after listening](downloads/parable-ts808-rec012-ab-key-v1.csv?raw=1) · [SHA-256 checksums](data/artifacts.sha256)
 
 ## Existing work and physical receipts
 
