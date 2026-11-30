@@ -1,0 +1,39 @@
+{
+  "host_output_pass": true,
+  "checks": {
+    "plain": {
+      "tone_H1_misses": 0,
+      "strong_misses": 0,
+      "envelope_misses": 0,
+      "alias_H1_misses": 0,
+      "new_absolute_misses": 0,
+      "relative_misses": 0,
+      "inherited_alias_absolute_misses": 0,
+      "absolute_misses": 0,
+      "H1_dB": 0.582695576,
+      "H1_deg": 4.115976051,
+      "strong_dB": 2.286076447,
+      "strong_deg": 21.28115624,
+      "envelope_dB": 1.297428897,
+      "max_alias_dBFS": -78.0719377
+    },
+    "fma": {
+      "tone_H1_misses": 0,
+      "strong_misses": 0,
+      "envelope_misses": 0,
+      "alias_H1_misses": 0,
+      "new_absolute_misses": 0,
+      "relative_misses": 0,
+      "inherited_alias_absolute_misses": 0,
+      "absolute_misses": 0,
+      "H1_dB": 0.5826952275,
+      "H1_deg": 4.115957161,
+      "strong_dB": 2.285868489,
+      "strong_deg": 21.28135774,
+      "envelope_dB": 1.297401871,
+      "max_alias_dBFS": -78.07191815
+    }
+  },
+  "fresh_guitar_pairs": 2,
+  "fresh_coherent_comparisons": 180
+}

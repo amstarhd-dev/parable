@@ -1,0 +1,6 @@
+pair,setting,A,B
+1,diagnostic_pair4,REC015_B,original
+2,diagnostic_pair4,original,REC016
+3,diagnostic_pair4,REC016,REC015_B
+4,fresh_take11,REC016,original
+5,fresh_take03,original,REC016

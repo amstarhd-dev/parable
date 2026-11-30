@@ -1,0 +1,3 @@
+conditioned,frames,reference_RMS_V,candidate_RMS_V,reference_vs_spice_rms_V,candidate_vs_spice_rms_V,reference_vs_spice_peak_V,candidate_vs_spice_peak_V,candidate_vs_reference_rms_V
+0,345,0.1452211713,0.1453753531,0.0001129090564,0.005804845325,0.001364863884,0.0346358239,0.005804276741
+1,345,0.1801385883,0.1804605831,0.0003579204515,0.02169571325,0.005649698425,0.2577379621,0.021554663
