@@ -1,0 +1,104 @@
+{
+  "candidate": "b",
+  "host_output_pass": true,
+  "screens": {
+    "a": {
+      "tones": {
+        "passed": 131,
+        "total": 153
+      },
+      "alias": {
+        "passed": 155,
+        "total": 162
+      },
+      "attack": {
+        "passed": 36,
+        "total": 36
+      },
+      "recovery": {
+        "passed": 6,
+        "total": 6
+      },
+      "hard": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "b": {
+      "tones": {
+        "passed": 153,
+        "total": 153
+      },
+      "alias": {
+        "passed": 162,
+        "total": 162
+      },
+      "attack": {
+        "passed": 36,
+        "total": 36
+      },
+      "recovery": {
+        "passed": 6,
+        "total": 6
+      },
+      "hard": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "fma": {
+      "tones": {
+        "passed": 153,
+        "total": 153
+      },
+      "alias": {
+        "passed": 162,
+        "total": 162
+      },
+      "attack": {
+        "passed": 36,
+        "total": 36
+      },
+      "recovery": {
+        "passed": 6,
+        "total": 6
+      },
+      "hard": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "aa1": {
+      "tones": {
+        "passed": 12,
+        "total": 12
+      },
+      "alias": {
+        "passed": 18,
+        "total": 18
+      },
+      "attack": {
+        "passed": 4,
+        "total": 4
+      }
+    },
+    "aa2": {
+      "tones": {
+        "passed": 12,
+        "total": 12
+      },
+      "alias": {
+        "passed": 18,
+        "total": 18
+      },
+      "attack": {
+        "passed": 4,
+        "total": 4
+      }
+    }
+  },
+  "raw_di_passed": 6,
+  "raw_di_worst_window_dB": 0.02856499674,
+  "guards_b": 45,
+  "sanitized_guards_b": 45
+}

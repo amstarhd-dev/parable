@@ -1,0 +1,3 @@
+Device peak_A=5.2829e-08 bias_peak_V=2.06946e-07
+AC max_complex_relative=0.0214115 jackGain100/1k/10k=1.68332/6.65518/0.938136
+Frozen SF-010 device and control checks=917 passed

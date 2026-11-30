@@ -1,0 +1,2 @@
+variant,mode,drive,tone,level,conditioned,H1_delta_dB,H1_delta_deg,peak_reference,peak_error,peak_limit,max_window_dB,reference_faults,candidate_faults,pass
+b,hard,1,0.5,0.5,0,-0.649035398,2.00822306,0.0267992541,0.00130775012,0.00535985082,0.64897554,0,0,1

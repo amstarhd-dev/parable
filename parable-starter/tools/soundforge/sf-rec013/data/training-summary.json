@@ -1,0 +1,9 @@
+{
+  "linear_rows": 450,
+  "complex_harmonic_rows": 456,
+  "port_rows": 3840,
+  "memory_rows": 9600,
+  "healthy_max_gap_V": 0.4136683453,
+  "open_max_gap_V": 3.370455073,
+  "open_D2_max_abs_A": 0.0
+}
