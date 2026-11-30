@@ -16,6 +16,24 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def rows(p):
     with p.open(newline='') as f:return list(csv.DictReader(f))
 
+def unprofiled_runner(source):
+    # Transport, manifest identity and flash sequencing remain pinned.
+    for before,after in (
+        ("PROFILE_BLOCKS = (BLOCKS - 1) // 32 + 1\n",""),
+        ("rows = profiles = maximum = 0","rows = maximum = 0"),
+        ("'TS808_ROW ', 'TS808_PROFILE ', 'TS808_END '","'TS808_ROW ', 'TS808_END '"),
+        ("rows == profiles == 9","rows == 9"),
+        ("rows < 9 and rows == profiles and","rows < 9 and"),
+        ("BLOCKS - PROFILE_BLOCKS","BLOCKS"),
+    ):
+        if source.count(before)!=1:
+            raise ValueError('Changed pinned runner anchor '+before)
+        source=source.replace(before,after)
+    start=source.index("        if line.startswith('TS808_PROFILE '):")
+    end=source.index("        if f['mode'] != 'diag':",start)
+    return source[:start]+source[end:]
+
+
 def package(image,data,prior,out):
     qual=data/'qualification.json'
     native=data/'arm-3.json'
@@ -59,7 +77,7 @@ def package(image,data,prior,out):
     old_launch=files.pop('RUN_BIG_MUFF_REC016.command').decode()
     if old_launch.count(sha(old_manifest))!=1:raise ValueError('Manifest pin missing')
     files['RUN_BIG_MUFF_REC017.command']=old_launch.replace(sha(old_manifest),sha(manifest)).encode()
-    files['runner.py']=files['runner.py'].decode().replace('RUN_BIG_MUFF_REC016.command','RUN_BIG_MUFF_REC017.command').replace(
+    files['runner.py']=unprofiled_runner(files['runner.py'].decode()).replace('RUN_BIG_MUFF_REC016.command','RUN_BIG_MUFF_REC017.command').replace(
         "'Big-Muff-REC016-Seed3-'","'Big-Muff-REC017-Seed3-'").encode()
     files.update({'manifest.json':manifest,IMAGE:new,'README.md':Path(__file__).with_name('BENCH.md').read_bytes(),
                  'sections.txt':(data/'sections-3.txt').read_bytes(),'startup.csv':fixture.read_bytes(),

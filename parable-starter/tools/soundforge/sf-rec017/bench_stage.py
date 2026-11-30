@@ -23,6 +23,16 @@ def prepare(frozen,out,mode):
             s=one(s,'BehavioralMuffILb1ELb1ELb1EE7processEf',
                   'BehavioralMuffILb1ELb1ELb1ELj'+str(mode)+'EE7processEf')
         if n=='build.py':
+            # Every physical diagnostic callback must be unprofiled. Keep
+            # the pinned callback-wide DWT, containment and live gate.
+            anchor='    return original,live'
+            unprofiled=r'''    live=r.replace(live,'    const bool profile = synthetic && stats.blocks % 32 == 0;',
+                   '    constexpr bool profile = false;')
+    profile_report=live.index('    if (test) {\n        const auto groups =')
+    report_end=live.index('\n}',profile_report)
+    live=live[:profile_report]+live[report_end+1:]
+'''
+            s=one(s,anchor,unprofiled+anchor)
             s=one(s,'"BehavioralMuff<true,true,true>"','"BehavioralMuff<'+model+'>"')
             s=one(s,'behavioral-big-muff-rec016-','behavioral-big-muff-rec017-mode'+str(mode)+'-')
             rate = '192000' if mode == 3 else '96000'

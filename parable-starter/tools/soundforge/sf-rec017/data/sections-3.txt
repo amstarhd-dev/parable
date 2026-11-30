@@ -1,11 +1,11 @@
 section                   size         addr
 .isr_vector              0x298    0x8000000
-.text                  0x1cc7c    0x80002a0
-.ARM.extab                 0x0    0x801cf1c
-.exidx                     0x8    0x801cf1c
+.text                  0x1ca5c    0x80002a0
+.ARM.extab                 0x0    0x801ccfc
+.exidx                     0x8    0x801ccfc
 .ARM.attributes           0x2e          0x0
-.init_array               0x28    0x801cf24
-.fini_array                0x4    0x801cf4c
+.init_array               0x28    0x801cd04
+.fini_array                0x4    0x801cd2c
 .data                    0x620   0x24000000
 .bss                    0x6850   0x24000620
 .dtcmram_bss            0x7aa0   0x20000000
@@ -18,12 +18,12 @@ section                   size         addr
 .heap                      0x0   0x24006e70
 .reserved_for_stack        0x0   0x24006e70
 .comment                  0x39          0x0
-.debug_info            0xd94b9          0x0
-.debug_abbrev           0xf9cd          0x0
+.debug_info            0xd91cb          0x0
+.debug_abbrev           0xf9e6          0x0
 .debug_aranges          0x3128          0x0
-.debug_rnglists        0x1af99          0x0
-.debug_line            0x8ebda          0x0
-.debug_str             0x3b460          0x0
+.debug_rnglists        0x1af5c          0x0
+.debug_line            0x8ea2f          0x0
+.debug_str             0x3b3ee          0x0
 .debug_frame            0x9c88          0x0
-.debug_loclists        0x8befe          0x0
-Total                 0x2963d2
+.debug_loclists        0x8bd21          0x0
+Total                 0x295aa6

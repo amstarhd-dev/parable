@@ -140,24 +140,25 @@ lower bound. The application measures DWT callback cycles physically.
 | Closure | Nonlinear rates in Q4/Q3/Q2/Q1 order | Peak linked kernel instructions | Ideal minimum cycles | Flash BIN | One preset | DTCM stack space after static allocations |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Frozen REC016 | 192/192/192/192 kHz | 123,143 | 61,572 | 120,480 B | 10,496 B | 99,584 B |
-| Plain 96 kHz diagnostic | 96/96/96/96 kHz | 69,525 | 34,763 | 119,728 B | 10,308 B | 100,148 B |
-| 96 kHz AA1 | 96/96/96/96 kHz | 86,181 | 43,091 | 120,872 B | 14,428 B | 87,788 B |
-| Split | 96/192/192/96 kHz | 97,822 | 48,911 | 120,176 B | 10,464 B | 99,680 B |
+| Plain 96 kHz diagnostic | 96/96/96/96 kHz | 69,525 | 34,763 | 119,176 B | 10,308 B | 100,148 B |
+| 96 kHz AA1 | 96/96/96/96 kHz | 86,181 | 43,091 | 120,328 B | 14,428 B | 87,788 B |
+| Split | 96/192/192/96 kHz | 97,822 | 48,911 | 119,632 B | 10,464 B | 99,680 B |
 
-The split ELF map shows 117,884 B of `.text`, 1,568 B of `.data`,
+The split ELF map shows 117,340 B of `.text`, 1,568 B of `.data`,
 26,704 B of AXI `.bss`, 31,392 B of DTCM presets and 16,384 B of
 SRAM1 buffers. There are no external SDRAM sections. The available DTCM
 stack figure comes from the linker bounds. It is distinct from peak
 measured call-stack usage. [Split sections](data/sections-3.txt) · [Build identity](data/arm-3.json)
 
 In the representative Sustain .95 / .4 V traversal, linked callback
-instructions including wrapper/guards dropped from 126,984 to 101,693,
-logical reads from 171,784 to 137,224 B, and writes from 34,832 to
-30,224 B. Q4 plus prediction fell from 36,744 to 18,761 instructions
+instructions including wrapper/guards dropped from 126,984 to 101,632,
+logical reads from 171,784 to 137,267 B, and writes from 34,832 to
+30,032 B. Q4 plus prediction fell from 36,744 to 18,761 instructions
 plus 1,440 for the new bridge. Q1 fell from 13,632 to 9,696 including
 the output bridge. The 192 kHz clipping cells and loaded Tone/charge
 work now account for roughly 43,000 instructions in that traversal.
-GCC DWARF inline boundaries can assign fused operations to adjacent
+The new wrapper omits intra-callback profiling. GCC DWARF inline
+boundaries can assign fused operations to adjacent
 groups. Logical traffic excludes caches, wait states and bus timing.
 [Split attribution](data/profile-3.csv) · [Frozen attribution](https://github.com/amstarhd-dev/parable/blob/dee222361d33d8e126d461fb5c7c77e26f280083/parable-starter/tools/soundforge/sf-rec016/data/profile-revised.csv)
 
@@ -178,11 +179,11 @@ and a maximum normalized peak error of 5.41e−7. The kit carries the
 pinned REC016 flash transport and predecessor allowlist, the exact
 REC016 application added to the list, and the same identity, backup
 and readback procedure. It starts in bypass after nine muted cases
-and retains the 33% wet gate. All ten mocked transport and protocol
-tests passed, including the five exact prior binaries. Physical flash,
-live timing, founder
-approval of the split, and operation in a full effect chain remain
-unverified. [Bench procedure](BENCH.md) · [Startup data](data/startup.csv) · [Download checksums](data/artifacts.sha256)
+of 3,000 unprofiled callbacks and retains the 33% wet gate. All eleven
+mocked transport and protocol tests passed, including the five exact
+prior binaries and rejection of a short timing receipt. Physical flash,
+live timing, founder approval of the split, and complete-chain operation
+remain unverified. [Bench procedure](BENCH.md) · [Startup data](data/startup.csv) · [Download checksums](data/artifacts.sha256)
 
 The next smallest experiment is to measure the split's nine muted
 cases before attempting another model change. A miss at 96,000 cycles

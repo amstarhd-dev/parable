@@ -9,6 +9,10 @@ def run(source, kit, *images):
     raw=source.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=PIN:raise ValueError('Unexpected test source')
     source_text=raw.decode().replace('exact PR110 RAT comparison','exact PR122 REC016 Big Muff')
+    source_text=source_text.replace('plain_blocks=2906','plain_blocks=3000')
+    source_text=''.join(line for line in source_text.splitlines(keepends=True)
+                        if not line.lstrip().startswith("yield wire('TS808_PROFILE'"))
+    source_text=source_text.replace('test_diagnostic_and_profile_order','test_diagnostic_order')
     marker="if __name__ == '__main__':"
     if source_text.count(marker)!=1:raise ValueError('Missing test entry')
     additional="""class Additional(unittest.TestCase):
@@ -19,6 +23,12 @@ def run(source, kit, *images):
             for value in (0,158401):
                 with self.assertRaises(transport.shared.Stop):
                     runner.budget_gate(value)
+
+    def test_incomplete_unprofiled_count(self):
+        with tempfile.TemporaryDirectory() as tmp, patch('builtins.print'):
+            p=Port(row.replace('plain_blocks=3000','plain_blocks=2999') for row in diagnostic())
+            with self.assertRaisesRegex(transport.shared.Stop,'Incorrect block count'):
+                runner.diag(p,NONCE,io.StringIO(),Path(tmp))
 
     def test_exact_prior_images(self):
         self.assertEqual(len(PRIOR_IMAGES),len(META['allowed_prior_apps']))

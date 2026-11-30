@@ -11,10 +11,10 @@ Make a backup and run the muted timing checks before using the live trial.
    PR118, PR116 or PR114. Authorize the one write with **FLASH**. After readback
    matches, tap **RESET only**, with BOOT released.
 3. The tool checks nonce, identity, clock, block size and the startup
-   fixture. Nine muted cases of 3,000 callbacks take approximately
-   27 seconds after preparation. Each reports 2,906 unprofiled callbacks
-   and 94 samples of kernel/callback attribution. Partial results are
-   saved on a soft abort. The 96,000-cycle target is reported separately.
+   fixture. Nine muted cases of 3,000 unprofiled callbacks take approximately
+   27 seconds after preparation. Linked instruction attribution is in the
+   report. The runner saves partial results on a soft abort and reports
+   the 96,000-cycle target separately.
 4. If every muted case stays at or below 158,400 cycles, live starts in
    bypass. Press **o** and Return to hear the split-rate Muff, **b** for
    bypass, **l/m/h** for Sustain, and **q/Q** to stop and archive. Use
