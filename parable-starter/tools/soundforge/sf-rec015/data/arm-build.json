@@ -1,0 +1,32 @@
+{
+  "bin_bytes": 118624,
+  "bin_sha256": "8c543a2f2119197f2a664edb9698cc29f639f01170d98dff20ce4971665db852",
+  "build_id": "f5b10145ff3039d05819379460c0d08482e6839b70bc5871d9b7a3c2022b7726",
+  "candidate": "767a3c402b972fc20df8aea0729adf794f4b7a38",
+  "compiler_sha256": "45b67f0cb647f69b0fbd0512b43f7d257458916ca77c8fd538708309845ff76c",
+  "dtcm_stack_bytes": 96752,
+  "files": {
+    "Makefile": "12a4225d125e5dc7c6d6362133e2577fa9cd513917669c1782a0909583d2b9f6",
+    "behavior.cpp": "e022cbced28030a458be79fb6142ed6cafb86d951fc227ed670f24c725b7b5c8",
+    "behavior.h": "6bf398aea56c648578d588c2df60be31ac8556152b73b73048e7757f0dc5d988",
+    "expected.inc": "4c08c312edaa15e38a50b53c94f0f0f4768845c13e9c3879bd595e899f8264a1",
+    "fixture.cpp": "41a83922190b3ba647e16dc131d6e9510706091f312ca49ad411e112853130f2",
+    "fixture.h": "4c91f920514aac8ff870c1adc9483c4ee154945afcaa7c71632384c1aef1ca08",
+    "generated/identified.h": "4042de88785354d1ea945b96b0869672e83a35cdde3e7d0a07b4d605042a7050",
+    "live.cpp": "a620e8d2c68368205a621dfd9fa9c720533efce6f3eb63ad4af421b1c0c5dac8",
+    "parable_muff.h": "02cd65fb559daf00ef263b3dfe318817c4c07e80ffe5fd66d428f9e9782fd12f"
+  },
+  "flash_bytes": 131072,
+  "layout": "BOOT_NONE",
+  "libdaisy": "1289a000bc29dae1bc0ed4129cfa2df40ef71574",
+  "libdaisy_archive": "c4c68a4cc668610bd5c46613d1b859903fc81d0ab267e6d02c019b867fbc071e",
+  "linker_sha256": "d45452b0f9f5b722b16e3a8fc168a76e2a5022d46a4efd10054880dcc5a87e8d",
+  "nonlinear_hz": 192000,
+  "origin": "0x08000000",
+  "preset_address": "0x20000000",
+  "preset_bytes": 34320,
+  "profile": "behavioral-big-muff-rec015-b",
+  "rate_hz": 48000,
+  "vector_msp": "0x20020000",
+  "vector_pc": "0x8000769"
+}

@@ -1,0 +1,8 @@
+Independent built-in device points=72 peak_current_A=3.55841e-06 bias_peak_V=1.60071e-06
+Transient rate=96000 values=28980 nodes_rms/peak_V=3.8167e-05/0.00317174 jack_rms/peak_V=5.11145e-05/0.00154684 current_peak_A=2.30778e-07
+Transient rate=192000 values=28980 nodes_rms/peak_V=8.04114e-06/0.000606994 jack_rms/peak_V=1.03396e-05/0.000295285 current_peak_A=4.91387e-08
+Transient rate=384000 values=28980 nodes_rms/peak_V=2.0733e-06/0.000100384 jack_rms/peak_V=1.93872e-06/4.812e-05 current_peak_A=9.80653e-09
+Independent recovery RMS_relative_error=0.000129389 mean_state_peak_V=4.22336e-05
+Control AC max_complex_relative_error=0.0344941 tone_mid_100/1k/10k=0.289689/0.145119/0.363485 sustain0/mid/1=2.31561/50.4083/208.633
+History priming ratio (NOT suppression)=1.23232 state=8832; guards/reset/rates/controls/extremes passed
+Muff checks=7689437 passed

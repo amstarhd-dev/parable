@@ -1,0 +1,1 @@
+All ten raw capture CSVs, virtual-lab ZIP, fitted header and training summary reproduced.

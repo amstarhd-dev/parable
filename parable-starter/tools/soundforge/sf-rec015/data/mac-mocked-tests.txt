@@ -1,0 +1,11 @@
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.007s
+
+OK
+Disconnect other STM32 boards. Turn monitoring down.
+Hold BOOT, tap RESET, then release BOOT.
+Disconnect other STM32 boards. Turn monitoring down.
+Hold BOOT, tap RESET, then release BOOT.
+Prior flash verified: exact PR118 behavioral LabRAT. Backup and logs: /dev/shm/tmp14h97p74
+ROM serial 200364500000 at fixed. ROM cannot report CPU registers.

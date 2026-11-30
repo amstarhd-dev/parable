@@ -1,0 +1,21 @@
+{
+  "input": {
+    "R_ohm": 40000.00000032442,
+    "C_F": 9.999904875304583e-07
+  },
+  "Q4_base_feedback": {
+    "R_ohm": 470000.16127460706,
+    "C_F": 4.700002345597819e-10,
+    "max_relative_admittance_error": 1.2891586101801123e-05
+  },
+  "Q3_base_feedback": {
+    "R_ohm": 469999.9862202277,
+    "C_F": 4.699999878211701e-10,
+    "max_relative_admittance_error": 1.8608863647133673e-06
+  },
+  "Q2_base_feedback": {
+    "R_ohm": 469999.99861886457,
+    "C_F": 4.700000000112433e-10,
+    "max_relative_admittance_error": 2.0008190809462927e-07
+  }
+}
