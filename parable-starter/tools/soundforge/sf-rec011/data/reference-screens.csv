@@ -1,0 +1,5 @@
+oracle,arithmetic,passed,total,worst_peak,worst_relative_RMS_dB
+approved,fma,120,120,1.490116119e-08,-148.2168928
+main,fma,120,120,1.490116119e-08,-145.3677188
+approved,plain,120,120,1.490116119e-08,-148.2256262
+main,plain,120,120,1.490116119e-08,-145.4629182
