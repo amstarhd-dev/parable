@@ -1,0 +1,4 @@
+drive,stimulus,peak_instructions,mean_instructions,outer_FIR,linear_and_port,other,faults
+0.5,silence,450710,450701,105101,345600,0,unread
+0.5,guitar_band,450963,450933,105102,345831,0,unread
+0.5,overdrive,451049,450950,105101,345848,0,unread

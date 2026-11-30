@@ -1,0 +1,31 @@
+{
+  "bin_bytes": 130720,
+  "bin_sha256": "66c9100a0afc011e94d8cc034697196669b96a2c7ea730593502e3acad700eb0",
+  "build_id": "92eb6af024c235c8faafdbcb53fe2c6a802a3f81a60ed559c6367520b393a1e1",
+  "candidate": "767a3c402b972fc20df8aea0729adf794f4b7a38",
+  "compiler": "arm-none-eabi-g++ (xPack GNU Arm Embedded GCC x86_64) 14.2.1 20241119",
+  "compiler_sha256": "45b67f0cb647f69b0fbd0512b43f7d257458916ca77c8fd538708309845ff76c",
+  "dtcm_stack_bytes": 131072,
+  "files": {
+    "Makefile": "1a254fc45eaaa43268784c34a18c0a7009efc402ec7241a9538d7f530b87ae6d",
+    "expected.inc": "f5983a524945c6ac5b77aa407c339f078130e0943e2b9223e5e4f1c318c46c43",
+    "fixture.h": "4c91f920514aac8ff870c1adc9483c4ee154945afcaa7c71632384c1aef1ca08",
+    "live.cpp": "a2f14c978059141cb53675055279f14a5de1d424b90728175ed5d1d65a7ad0e9",
+    "parable_ts808.h": "51654fe35a9a6efaab8dd12a4537c99b496d115cb8b3163769ae9776fbecfe8a",
+    "port.cpp": "cebb62e0e8ceb80edefae2283bc174adb4694151e80f7bd0bc50891a002e46a6",
+    "port.h": "797a0cc8cb3c9acfff53a8cd58b5bf6c4ea31ddfaf6005998f207c514c4c6752",
+    "port_anchor.cpp": "17c12228da445cb3013a86f62c1a262c8da9c0b243c0d7b8772dc76de5348fb1",
+    "ts808_device.h": "c801cc1429d617db0a8542fc87a213d940f73e7ac079c5e3f829f2d6d17b1282"
+  },
+  "fir": "97+61 cascade",
+  "flash_bytes": 131072,
+  "layout": "BOOT_NONE",
+  "libdaisy": "1289a000bc29dae1bc0ed4129cfa2df40ef71574",
+  "libdaisy_archive": "c4c68a4cc668610bd5c46613d1b859903fc81d0ab267e6d02c019b867fbc071e",
+  "linker_sha256": "d45452b0f9f5b722b16e3a8fc168a76e2a5022d46a4efd10054880dcc5a87e8d",
+  "origin": "0x08000000",
+  "processing_rate": 480000,
+  "sample_rate": 48000,
+  "vector_msp": "0x20020000",
+  "vector_pc": "0x8000769"
+}
