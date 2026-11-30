@@ -33,3 +33,11 @@ Elapsed session intervals from the first reference audit through report preparat
 | Measure linked code and replay historical FP32 | 2:01 |
 | Verify archives, write research report and prepare publication | 3:04 |
 | Total through report and publication preparation | 20:30 |
+
+## REC010 — Trace the clock before optimizing the residual
+
+PR108's founder audition passed. Its physical live peak was 223,116 cycles and its diagnostic peak was 222,827. The seemingly cheap 48-cycle interpolation section was a compiler placement defect. A volatile timer read alone did not hold a pure call inside the interval. Inspect both endpoints in final machine code, and materialize a compiler-visible result dependency when needed. Report sampled whole totals and residuals beside section means. Check the additions and use uninstrumented peaks for decisions. [Physical receipt](https://github.com/amstarhd-dev/parable/issues/109)
+
+The controlled RAT A/B kept the binary64 nonlinear histories, used branch invariants and voltage differences, specialized the unchanged direct form with a verified rounding schedule, and used mixed precision only in the output FIR. Keeping a high-order denominator stable under coefficient rounding still leaves a potentially material DC transfer error. Reuse the held-out probes, internal nodes and per-phase counters to distinguish numerical arithmetic from a different circuit trajectory. Physical timing and new live listening are pending. [REC010 report](../../tools/soundforge/sf-rec010/REPORT.md)
+
+The resumed engineering session took 8:08 through report preparation. Rebuilding the exact PR108 closure, coding and isolated/final screens took 5:29. Final evidence, bench package testing and reporting took 2:39. Roughly three earlier minutes covered the initial source and DWT audit. The environment restart gap and publication wait are excluded.

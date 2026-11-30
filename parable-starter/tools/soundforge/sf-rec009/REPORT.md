@@ -5,6 +5,12 @@
 - [Real-guitar raw and matched A/B ZIP](rat-take03-ab-v1-fb248a23.zip?raw=1). SHA-256 `8eafe63c43f67b1fe4142f44d1ed7920b723071303b41fad116dc1a028a3b811`. Six seconds at three Distortion settings, plus dry. No cab or amp is part of this comparison.
 - [Single-flash Intel High Sierra ZIP](rat-seed3-recovery-v1-fb248a23.zip?raw=1). SHA-256 `91669aac61c757d7cb86c23dec343d3ed3773244364eec1775995b9111328b9d`. Recovered RAT and dry bypass with live controls and bounded callback diagnostics.
 
+## Physical and listening follow-up
+
+The founder reported the PR108 listening pairs indistinguishable. The Seed3 run at 480 MHz, 48 kHz and 48 frames recorded 222,827 diagnostic peak cycles, 222,376 midpoint mean and 223,116 live peak. It had zero faults over the reported 54,000 diagnostic blocks and 23,000 live blocks. The 18,432-sample startup null had zero mismatches, 7 ppb peak and RMS rounded to 0 ppm. These measurements and listening approval apply to this version. [Physical receipt](https://github.com/amstarhd-dev/parable/issues/109)
+
+The follow-up linked audit found the shared interpolation call ahead of both DWT reads. Its work therefore contributes to the old residual. The [SF-REC-010 report](../sf-rec010/REPORT.md) explains the original 48-cycle reading and the corrected A/B. The optimized follow-up awaits its own Seed3 results.
+
 ## Reference and measured problem
 
 Main `767a3c402b972fc20df8aea0729adf794f4b7a38` was the assignment base and current remote main at audit. All three frozen files match the merged [PR #13](https://github.com/amstarhd-dev/parable/pull/13) head `0a8e5a598fb34682771a0e645fdc7b225a7b8c90` byte for byte. No later merged RAT implementation appeared in the source history. `stage.py` pins those files. The scoped original Release suite passed **5,669,023 checks**, no audio allocations, maximum SPICE AC discrepancies 8.85e−7 dB and 5.53e−6 degrees, transient 0.495 mV RMS and 0.903 mV peak. The existing renderer also produced all eleven WAVs from take03. The reduced model and independent fixtures are documented in the [source audit](../../../docs/LABRAT_SOURCE_AUDIT.md), [model report](../../../docs/LABRAT_REPORT.md) and [ADR-003](../../../docs/adr/ADR-003-labrat-circuit-model.md). This is equivalence to the frozen software model.
