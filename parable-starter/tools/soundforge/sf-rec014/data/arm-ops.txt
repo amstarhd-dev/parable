@@ -1,0 +1,11 @@
+drive 08001f74 static FP opcodes {'vadd.f32': 1, 'vcmpe.f32': 4, 'vfma.f32': 14, 'vfnms.f32': 2, 'vmov.f32': 6, 'vmovmi.f32': 1, 'vmovpl.f32': 2, 'vmul.f32': 4, 'vneg.f32': 1, 'vnmul.f32': 1, 'vselgt.f32': 2, 'vsub.f32': 8}
+load 080020b4 static FP opcodes {'vabs.f32': 2, 'vadd.f32': 1, 'vcmpe.f32': 1, 'vcvt.f32': 1, 'vfma.f32': 6, 'vfnms.f32': 1, 'vmov.f32': 1, 'vmul.f32': 4, 'vneglt.f32': 1, 'vselgt.f32': 1, 'vsub.f32': 5}
+interpolate 0800218c static FP opcodes {'vadd.f32': 4, 'vfma.f32': 5, 'vmov.f32': 1, 'vmul.f32': 2}
+decimate 08002274 static FP opcodes {'vadd.f32': 8, 'vfma.f32': 6, 'vmov.f32': 3}
+process 08002334 static FP opcodes {'vabs.f32': 9, 'vadd.f32': 4, 'vcmp.f32': 3, 'vcmpe.f32': 21, 'vcvt.f32': 3, 'vfma.f32': 62, 'vfnms.f32': 12, 'vmov.f32': 29, 'vmovmi.f32': 4, 'vmovpl.f32': 5, 'vmul.f32': 26, 'vneg.f32': 1, 'vneglt.f32': 3, 'vnmul.f32': 3, 'vselgt.f32': 10, 'vsub.f32': 38}
+  parable::dsp::BehavioralRat<4u>::interpolate(float, std::array<float, 4u>&)>
+  parable::dsp::BehavioralRat<4u>::drive(float)>
+  parable::dsp::BehavioralRat<4u>::load(float)>
+  parable::dsp::BehavioralRat<4u>::decimate()>
+  memset>
+  memset>

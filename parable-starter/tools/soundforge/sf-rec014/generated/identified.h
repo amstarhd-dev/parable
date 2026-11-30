@@ -1,0 +1,12 @@
+// Generated from frozen LabRAT measurements by fit.py.
+#pragma once
+namespace rat14fit {
+inline constexpr double input[]{0.9565193868386,43.47822454263,1045457.078444};
+inline constexpr double feedback[]{0.001785716688366,379.9382391191,0.02127659462655,9671.178210054,100000,19.99999846372,1.000004714088e-10,200016.8035953,6283187.030544};
+inline constexpr double color[]{1500,99999.99949476,19.9999997616,3.299999995583e-09,2.199968550356e-08,0.02199968287818};
+inline constexpr double jack[]{10000.01052861,0.02200014919103,100000,0.1000000481277,9.992263281263e-06};
+inline constexpr double Is_A=2.529634262041e-09;
+inline constexpr double nV_V=0.04530159035337;
+inline constexpr double source_ohm=1000.086039873;
+inline constexpr double coupling_F=4.698635567701e-06;
+}

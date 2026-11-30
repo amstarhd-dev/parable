@@ -1,0 +1,30 @@
+{
+  "bin_bytes": 108624,
+  "bin_sha256": "23a3b1e83911efcf769a611327ba9a3f79d0f0071331d6a768f5ebea7636f166",
+  "build_id": "5799c9a7abf9756b762ba4939ec7cae165f84b0d4abd9d579e7a1ccc3f8a6430",
+  "candidate": "767a3c402b972fc20df8aea0729adf794f4b7a38",
+  "compiler_sha256": "45b67f0cb647f69b0fbd0512b43f7d257458916ca77c8fd538708309845ff76c",
+  "dtcm_stack_bytes": 131072,
+  "files": {
+    "Makefile": "2953898813804354cf660893aec5e71d16e89672213c1d3ca7a96edacc7407a1",
+    "behavior.cpp": "13e29242f4475d6c0575e830740e576e388437bf88aa84d4cb8f938514921d2f",
+    "behavior.h": "ed158f1f22ec1802e30ec3a2c6ef9c76c246a0039177410b18b243da4e2b0abd",
+    "expected.inc": "60b8e8dace881997a04edc463980efa9a041a73aea8d79528bd7356d6208d16e",
+    "fixture.cpp": "16479f6900f26c028809bb2dbb3d576de4660d6b61a4a405623c2a85600b13d5",
+    "fixture.h": "4c91f920514aac8ff870c1adc9483c4ee154945afcaa7c71632384c1aef1ca08",
+    "generated/identified.h": "5db3d940a3f227fa0b6fb4fa361290bf12c28f2c3dcba0bd4972d788f6f4e4d6",
+    "live.cpp": "64f5111f65b5b66a0ca34c4fb5307dfb448d0120cbbbb5476607a19a005b944b",
+    "parable_rat.h": "3959350952136fedd276b0590851e022ee32b1cb081bd26729ec4481dff87979"
+  },
+  "flash_bytes": 131072,
+  "layout": "BOOT_NONE",
+  "libdaisy": "1289a000bc29dae1bc0ed4129cfa2df40ef71574",
+  "libdaisy_archive": "c4c68a4cc668610bd5c46613d1b859903fc81d0ab267e6d02c019b867fbc071e",
+  "linker_sha256": "d45452b0f9f5b722b16e3a8fc168a76e2a5022d46a4efd10054880dcc5a87e8d",
+  "nonlinear_hz": 192000,
+  "origin": "0x08000000",
+  "profile": "behavioral-labrat-rec014",
+  "rate_hz": 48000,
+  "vector_msp": "0x20020000",
+  "vector_pc": "0x8000769"
+}
