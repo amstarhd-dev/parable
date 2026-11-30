@@ -1,0 +1,11 @@
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.009s
+
+OK
+Disconnect other STM32 boards. Turn monitoring down.
+Hold BOOT, tap RESET, then release BOOT.
+Disconnect other STM32 boards. Turn monitoring down.
+Hold BOOT, tap RESET, then release BOOT.
+Prior flash verified: exact PR114 TS808 comparison. Backup and logs: /dev/shm/tmpopa4zw1d
+ROM serial 200364500000 at fixed. ROM cannot report CPU registers.
