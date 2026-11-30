@@ -1,0 +1,181 @@
+sustain,input_V,frames,region,operation,instructions,read_bytes,write_bytes,preset_read_bytes,preset_write_bytes
+0.05,0.025,48,Q1,linear projection,1344,2304,0,2304,0
+0.05,0.025,48,Q1,lookup,2592,1920,0,768,0
+0.05,0.025,48,Q1,other,768,1536,0,1536,0
+0.05,0.025,48,Q1,state / observation,2208,1536,768,1536,768
+0.05,0.025,48,Q2 and Tone,linear projection,5088,10752,0,10752,0
+0.05,0.025,48,Q2 and Tone,lookup,7638,4980,1152,3048,1152
+0.05,0.025,48,Q2 and Tone,other,1248,3456,1920,1536,0
+0.05,0.025,48,Q2 and Tone,state / observation,2880,3072,1920,3072,1920
+0.05,0.025,48,Q3,lookup,16077,13044,1920,6888,1152
+0.05,0.025,48,Q3,other,1344,384,768,384,0
+0.05,0.025,48,Q3,state / observation,1920,1536,1152,1536,1152
+0.05,0.025,48,Q4 and Q3 load prediction,linear projection,5472,10368,768,10368,0
+0.05,0.025,48,Q4 and Q3 load prediction,lookup,5280,5760,0,1536,0
+0.05,0.025,48,Q4 and Q3 load prediction,other,4800,3456,10752,3072,0
+0.05,0.025,48,Q4 and Q3 load prediction,state / observation,1920,1152,1152,1152,1152
+0.05,0.025,48,callback / other,other,3909,3736,1616,8,0
+0.05,0.025,48,input FIR,other,10317,17472,1152,17280,1152
+0.05,0.025,48,kernel guards and rings,other,2689,2160,2112,240,576
+0.05,0.025,48,output FIR,other,10368,23232,0,23040,0
+0.05,0.025,48,stage boundary / other,other,1056,8832,0,384,0
+0.05,0.2,48,Q1,linear projection,1344,2304,0,2304,0
+0.05,0.2,48,Q1,lookup,2592,1920,0,768,0
+0.05,0.2,48,Q1,other,768,1536,0,1536,0
+0.05,0.2,48,Q1,state / observation,2208,1536,768,1536,768
+0.05,0.2,48,Q2 and Tone,linear projection,5088,10752,0,10752,0
+0.05,0.2,48,Q2 and Tone,lookup,7639,4984,1152,3056,1152
+0.05,0.2,48,Q2 and Tone,other,1248,3456,1920,1536,0
+0.05,0.2,48,Q2 and Tone,state / observation,2880,3072,1920,3072,1920
+0.05,0.2,48,Q3,lookup,16089,13052,1920,6904,1152
+0.05,0.2,48,Q3,other,1344,384,768,384,0
+0.05,0.2,48,Q3,state / observation,1920,1536,1152,1536,1152
+0.05,0.2,48,Q4 and Q3 load prediction,linear projection,5472,10368,768,10368,0
+0.05,0.2,48,Q4 and Q3 load prediction,lookup,5280,5760,0,1536,0
+0.05,0.2,48,Q4 and Q3 load prediction,other,4800,3456,10752,3072,0
+0.05,0.2,48,Q4 and Q3 load prediction,state / observation,1920,1152,1152,1152,1152
+0.05,0.2,48,callback / other,other,3909,3736,1616,8,0
+0.05,0.2,48,input FIR,other,10317,17472,1152,17280,1152
+0.05,0.2,48,kernel guards and rings,other,2689,2160,2112,240,576
+0.05,0.2,48,output FIR,other,10368,23232,0,23040,0
+0.05,0.2,48,stage boundary / other,other,1056,8832,0,384,0
+0.05,0.4,48,Q1,linear projection,1344,2304,0,2304,0
+0.05,0.4,48,Q1,lookup,2592,1920,0,768,0
+0.05,0.4,48,Q1,other,768,1536,0,1536,0
+0.05,0.4,48,Q1,state / observation,2208,1536,768,1536,768
+0.05,0.4,48,Q2 and Tone,linear projection,5088,10752,0,10752,0
+0.05,0.4,48,Q2 and Tone,lookup,7628,4976,1152,3040,1152
+0.05,0.4,48,Q2 and Tone,other,1248,3456,1920,1536,0
+0.05,0.4,48,Q2 and Tone,state / observation,2880,3072,1920,3072,1920
+0.05,0.4,48,Q3,lookup,16094,13056,1920,6912,1152
+0.05,0.4,48,Q3,other,1344,384,768,384,0
+0.05,0.4,48,Q3,state / observation,1920,1536,1152,1536,1152
+0.05,0.4,48,Q4 and Q3 load prediction,linear projection,5472,10368,768,10368,0
+0.05,0.4,48,Q4 and Q3 load prediction,lookup,5280,5760,0,1536,0
+0.05,0.4,48,Q4 and Q3 load prediction,other,4800,3456,10752,3072,0
+0.05,0.4,48,Q4 and Q3 load prediction,state / observation,1920,1152,1152,1152,1152
+0.05,0.4,48,callback / other,other,3909,3736,1616,8,0
+0.05,0.4,48,input FIR,other,10317,17472,1152,17280,1152
+0.05,0.4,48,kernel guards and rings,other,2689,2160,2112,240,576
+0.05,0.4,48,output FIR,other,10368,23232,0,23040,0
+0.05,0.4,48,stage boundary / other,other,1056,8832,0,384,0
+0.5,0.025,48,Q1,linear projection,1344,2304,0,2304,0
+0.5,0.025,48,Q1,lookup,2592,1920,0,768,0
+0.5,0.025,48,Q1,other,768,1536,0,1536,0
+0.5,0.025,48,Q1,state / observation,2208,1536,768,1536,768
+0.5,0.025,48,Q2 and Tone,linear projection,5088,10752,0,10752,0
+0.5,0.025,48,Q2 and Tone,lookup,7652,4992,1152,3072,1152
+0.5,0.025,48,Q2 and Tone,other,1248,3456,1920,1536,0
+0.5,0.025,48,Q2 and Tone,state / observation,2880,3072,1920,3072,1920
+0.5,0.025,48,Q3,lookup,16083,13052,1920,6904,1152
+0.5,0.025,48,Q3,other,1344,384,768,384,0
+0.5,0.025,48,Q3,state / observation,1920,1536,1152,1536,1152
+0.5,0.025,48,Q4 and Q3 load prediction,linear projection,5472,10368,768,10368,0
+0.5,0.025,48,Q4 and Q3 load prediction,lookup,5280,5760,0,1536,0
+0.5,0.025,48,Q4 and Q3 load prediction,other,4800,3456,10752,3072,0
+0.5,0.025,48,Q4 and Q3 load prediction,state / observation,1920,1152,1152,1152,1152
+0.5,0.025,48,callback / other,other,3909,3736,1616,8,0
+0.5,0.025,48,input FIR,other,10317,17472,1152,17280,1152
+0.5,0.025,48,kernel guards and rings,other,2689,2160,2112,240,576
+0.5,0.025,48,output FIR,other,10368,23232,0,23040,0
+0.5,0.025,48,stage boundary / other,other,1056,8832,0,384,0
+0.5,0.2,48,Q1,linear projection,1344,2304,0,2304,0
+0.5,0.2,48,Q1,lookup,2592,1920,0,768,0
+0.5,0.2,48,Q1,other,768,1536,0,1536,0
+0.5,0.2,48,Q1,state / observation,2208,1536,768,1536,768
+0.5,0.2,48,Q2 and Tone,linear projection,5088,10752,0,10752,0
+0.5,0.2,48,Q2 and Tone,lookup,7644,4988,1152,3064,1152
+0.5,0.2,48,Q2 and Tone,other,1248,3456,1920,1536,0
+0.5,0.2,48,Q2 and Tone,state / observation,2880,3072,1920,3072,1920
+0.5,0.2,48,Q3,lookup,16090,13052,1920,6904,1152
+0.5,0.2,48,Q3,other,1344,384,768,384,0
+0.5,0.2,48,Q3,state / observation,1920,1536,1152,1536,1152
+0.5,0.2,48,Q4 and Q3 load prediction,linear projection,5472,10368,768,10368,0
+0.5,0.2,48,Q4 and Q3 load prediction,lookup,5280,5760,0,1536,0
+0.5,0.2,48,Q4 and Q3 load prediction,other,4800,3456,10752,3072,0
+0.5,0.2,48,Q4 and Q3 load prediction,state / observation,1920,1152,1152,1152,1152
+0.5,0.2,48,callback / other,other,3909,3736,1616,8,0
+0.5,0.2,48,input FIR,other,10317,17472,1152,17280,1152
+0.5,0.2,48,kernel guards and rings,other,2689,2160,2112,240,576
+0.5,0.2,48,output FIR,other,10368,23232,0,23040,0
+0.5,0.2,48,stage boundary / other,other,1056,8832,0,384,0
+0.5,0.4,48,Q1,linear projection,1344,2304,0,2304,0
+0.5,0.4,48,Q1,lookup,2592,1920,0,768,0
+0.5,0.4,48,Q1,other,768,1536,0,1536,0
+0.5,0.4,48,Q1,state / observation,2208,1536,768,1536,768
+0.5,0.4,48,Q2 and Tone,linear projection,5088,10752,0,10752,0
+0.5,0.4,48,Q2 and Tone,lookup,7649,4992,1152,3072,1152
+0.5,0.4,48,Q2 and Tone,other,1248,3456,1920,1536,0
+0.5,0.4,48,Q2 and Tone,state / observation,2880,3072,1920,3072,1920
+0.5,0.4,48,Q3,lookup,16091,13052,1920,6904,1152
+0.5,0.4,48,Q3,other,1344,384,768,384,0
+0.5,0.4,48,Q3,state / observation,1920,1536,1152,1536,1152
+0.5,0.4,48,Q4 and Q3 load prediction,linear projection,5472,10368,768,10368,0
+0.5,0.4,48,Q4 and Q3 load prediction,lookup,5280,5760,0,1536,0
+0.5,0.4,48,Q4 and Q3 load prediction,other,4800,3456,10752,3072,0
+0.5,0.4,48,Q4 and Q3 load prediction,state / observation,1920,1152,1152,1152,1152
+0.5,0.4,48,callback / other,other,3909,3736,1616,8,0
+0.5,0.4,48,input FIR,other,10317,17472,1152,17280,1152
+0.5,0.4,48,kernel guards and rings,other,2689,2160,2112,240,576
+0.5,0.4,48,output FIR,other,10368,23232,0,23040,0
+0.5,0.4,48,stage boundary / other,other,1056,8832,0,384,0
+0.95,0.025,48,Q1,linear projection,1344,2304,0,2304,0
+0.95,0.025,48,Q1,lookup,2592,1920,0,768,0
+0.95,0.025,48,Q1,other,768,1536,0,1536,0
+0.95,0.025,48,Q1,state / observation,2208,1536,768,1536,768
+0.95,0.025,48,Q2 and Tone,linear projection,5088,10752,0,10752,0
+0.95,0.025,48,Q2 and Tone,lookup,7635,4984,1152,3056,1152
+0.95,0.025,48,Q2 and Tone,other,1248,3456,1920,1536,0
+0.95,0.025,48,Q2 and Tone,state / observation,2880,3072,1920,3072,1920
+0.95,0.025,48,Q3,lookup,16093,13052,1920,6904,1152
+0.95,0.025,48,Q3,other,1344,384,768,384,0
+0.95,0.025,48,Q3,state / observation,1920,1536,1152,1536,1152
+0.95,0.025,48,Q4 and Q3 load prediction,linear projection,5472,10368,768,10368,0
+0.95,0.025,48,Q4 and Q3 load prediction,lookup,5280,5760,0,1536,0
+0.95,0.025,48,Q4 and Q3 load prediction,other,4800,3456,10752,3072,0
+0.95,0.025,48,Q4 and Q3 load prediction,state / observation,1920,1152,1152,1152,1152
+0.95,0.025,48,callback / other,other,3909,3736,1616,8,0
+0.95,0.025,48,input FIR,other,10317,17472,1152,17280,1152
+0.95,0.025,48,kernel guards and rings,other,2689,2160,2112,240,576
+0.95,0.025,48,output FIR,other,10368,23232,0,23040,0
+0.95,0.025,48,stage boundary / other,other,1056,8832,0,384,0
+0.95,0.2,48,Q1,linear projection,1344,2304,0,2304,0
+0.95,0.2,48,Q1,lookup,2592,1920,0,768,0
+0.95,0.2,48,Q1,other,768,1536,0,1536,0
+0.95,0.2,48,Q1,state / observation,2208,1536,768,1536,768
+0.95,0.2,48,Q2 and Tone,linear projection,5088,10752,0,10752,0
+0.95,0.2,48,Q2 and Tone,lookup,7641,4992,1152,3072,1152
+0.95,0.2,48,Q2 and Tone,other,1248,3456,1920,1536,0
+0.95,0.2,48,Q2 and Tone,state / observation,2880,3072,1920,3072,1920
+0.95,0.2,48,Q3,lookup,16107,13052,1920,6904,1152
+0.95,0.2,48,Q3,other,1344,384,768,384,0
+0.95,0.2,48,Q3,state / observation,1920,1536,1152,1536,1152
+0.95,0.2,48,Q4 and Q3 load prediction,linear projection,5472,10368,768,10368,0
+0.95,0.2,48,Q4 and Q3 load prediction,lookup,5280,5760,0,1536,0
+0.95,0.2,48,Q4 and Q3 load prediction,other,4800,3456,10752,3072,0
+0.95,0.2,48,Q4 and Q3 load prediction,state / observation,1920,1152,1152,1152,1152
+0.95,0.2,48,callback / other,other,3909,3736,1616,8,0
+0.95,0.2,48,input FIR,other,10317,17472,1152,17280,1152
+0.95,0.2,48,kernel guards and rings,other,2689,2160,2112,240,576
+0.95,0.2,48,output FIR,other,10368,23232,0,23040,0
+0.95,0.2,48,stage boundary / other,other,1056,8832,0,384,0
+0.95,0.4,48,Q1,linear projection,1344,2304,0,2304,0
+0.95,0.4,48,Q1,lookup,2592,1920,0,768,0
+0.95,0.4,48,Q1,other,768,1536,0,1536,0
+0.95,0.4,48,Q1,state / observation,2208,1536,768,1536,768
+0.95,0.4,48,Q2 and Tone,linear projection,5088,10752,0,10752,0
+0.95,0.4,48,Q2 and Tone,lookup,7641,4992,1152,3072,1152
+0.95,0.4,48,Q2 and Tone,other,1248,3456,1920,1536,0
+0.95,0.4,48,Q2 and Tone,state / observation,2880,3072,1920,3072,1920
+0.95,0.4,48,Q3,lookup,17057,13056,1920,6912,1152
+0.95,0.4,48,Q3,other,1344,384,768,384,0
+0.95,0.4,48,Q3,state / observation,1920,1536,1152,1536,1152
+0.95,0.4,48,Q4 and Q3 load prediction,linear projection,5472,10368,768,10368,0
+0.95,0.4,48,Q4 and Q3 load prediction,lookup,5280,5760,0,1536,0
+0.95,0.4,48,Q4 and Q3 load prediction,other,4800,3456,10752,3072,0
+0.95,0.4,48,Q4 and Q3 load prediction,state / observation,1920,1152,1152,1152,1152
+0.95,0.4,48,callback / other,other,3909,3736,1616,8,0
+0.95,0.4,48,input FIR,other,10317,17472,1152,17280,1152
+0.95,0.4,48,kernel guards and rings,other,2689,2160,2112,240,576
+0.95,0.4,48,output FIR,other,10368,23232,0,23040,0
+0.95,0.4,48,stage boundary / other,other,1056,8832,0,384,0
