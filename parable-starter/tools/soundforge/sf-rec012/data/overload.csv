@@ -1,0 +1,17 @@
+path,volts,reference_rails,reference_slews,reference_faults,port_rails,port_slews,port_faults,max_trials
+complete,0.200000003,0,0,0,0,0,0,1
+complete,0.400000006,0,0,0,0,0,0,1
+complete,0.8000000119,0,0,0,0,0,0,1
+complete,1,0,0,0,0,0,0,1
+complete,1.25,0,0,0,0,1,1,25
+complete,1.600000024,0,0,0,1,2,1,25
+complete,1.899999976,0,0,0,3,3,2,25
+complete,2,0,0,0,5,7,3,25
+unfiltered_inner,0.200000003,0,0,0,0,0,0,1
+unfiltered_inner,0.400000006,0,1,0,0,0,0,1
+unfiltered_inner,0.8000000119,0,3,0,0,1,0,21
+unfiltered_inner,1,0,3,0,0,2,0,21
+unfiltered_inner,1.25,0,3,0,1,4,1,25
+unfiltered_inner,1.600000024,0,4,0,1,4,1,25
+unfiltered_inner,1.899999976,0,4,0,1,4,1,25
+unfiltered_inner,2,0,4,0,1,4,1,25

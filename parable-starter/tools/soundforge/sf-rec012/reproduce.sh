@@ -39,6 +39,7 @@ done
 
 c++ "${common[@]}" -DTS_PORT_CASCADE "$lab/diagnostic.cpp" "${model[@]}" -o "$o/diagnostic"
 "$o/diagnostic" guards - >"$o/guards.csv"
+"$o/diagnostic" overload - >"$o/overload.csv"
 "$o/diagnostic" spice "$s/tests/fixtures/ts808/transient.csv" >"$o/spice-fixture.csv"
 "$o/diagnostic" timing "$di" >"$o/timing.csv"
 python3 "$lab/fir.py" >"$o/fir.csv"

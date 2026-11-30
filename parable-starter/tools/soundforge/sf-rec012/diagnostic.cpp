@@ -126,6 +126,31 @@ void guards() {
     }
 }
 
+void overload() {
+    std::cout<<"path,volts,reference_rails,reference_slews,reference_faults,port_rails,port_slews,port_faults,max_trials\n";
+    for(bool direct:{false,true}) for(float volts:{.2f,.4f,.8f,1.f,1.25f,1.6f,1.9f,2.f}) {
+        Ts808 full;
+        TsPort<10> compact;
+        const Ts808Controls fixed{1,.5f,.5f,false};
+        const unsigned fullRate=direct ? 768000 : 48000;
+        const unsigned portRate=direct ? 480000 : 48000;
+        require(full.prepare(fullRate,fixed,direct ? Ts808Rate::Reference1x : Ts808Rate::Oversampled16x),
+                "Overload reference preparation");
+        require(compact.prepare(48000,fixed),"Overload port preparation");
+        for(unsigned i=0;i<fullRate/5;++i) {
+            const auto x=i<fullRate/10 ? volts : -volts;
+            require(std::isfinite(full.process(x)),"Nonfinite reference overload output");
+        }
+        for(unsigned i=0;i<portRate/5;++i) {
+            const auto x=i<portRate/10 ? volts : -volts;
+            require(std::isfinite(direct ? compact.inspectTick(x) : compact.process(x)),
+                    "Nonfinite compact overload output");
+        }
+        std::cout<<(direct?"unfiltered_inner":"complete")<<','<<volts<<','<<full.railSamples()<<','
+                 <<full.slewSamples()<<','<<full.failures()<<','<<compact.railSamples()<<','
+                 <<compact.slewSamples()<<','<<compact.failures()<<','<<compact.maximumTrials()<<'\n';
+    }
+}
 template<unsigned F>
 void costs(const lab::Wave& take) {
     using Clock=std::chrono::steady_clock;
@@ -151,7 +176,7 @@ void costs(const lab::Wave& take) {
     }
 }
 int main(int argc,char** argv) {
-    require(argc==3,"diagnostic spice|guards|timing ARG");
+    require(argc==3,"diagnostic spice|dense|guards|overload|timing ARG");
     std::cout<<std::setprecision(10);
     const std::string_view mode=argv[1];
     if(mode=="spice" || mode=="dense") {
@@ -172,7 +197,8 @@ int main(int argc,char** argv) {
     } else if(mode=="guards") {
         std::cout<<"factor,drive,tone,level,faults,clamps,rail_ticks,slew_ticks,region_trials,max_region_trials\n";
         guards<4>();guards<8>();guards<10>();guards<12>();guards<16>();
-    } else if (mode=="timing") {
+    } else if(mode=="overload") overload();
+    else if (mode=="timing") {
         std::cout<<"factor,drive,reference_ns,port_ns,ratio,port_bytes,region_trials,max_region_trials\n";
         const auto take=lab::read(argv[2]);costs<10>(take);costs<12>(take);costs<16>(take);
     } else require(false,"Unknown diagnostic mode");

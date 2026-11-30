@@ -21,7 +21,7 @@ open D2 experiment. A particular vintage unit and founder listening approval for
 SF-010 remain unverified. The focused device/DC and complex AC reference replay
 matched SF-010's existing fixture limits. Peak device error was 52.83 nA, peak
 bias error 0.207 µV and worst complex AC error 2.141%. Midpoint jack gain on
-100/1k/10k Hz was 1.683/6.655/0.938 V/V. [SF-010 report](../../docs/SF010_REPORT.md) · [ADR-010](../../docs/adr/ADR-010-ts808-open-diode.md)
+100/1k/10k Hz was 1.683/6.655/0.938 V/V. [SF-010 report](../../../docs/SF010_REPORT.md) · [ADR-010](../../../docs/adr/ADR-010-ts808-open-diode.md)
 
 The exact historical TS808 prototypes are on `probe/ts808-reduced-480`. PR #86 is
 the adjacent fourteen-kernel timing effort and its changed files do not contain
@@ -144,6 +144,18 @@ on the compared branch equations and bounded guards, with original D2
 behavior independently checked in SF-010. AddressSanitizer and
 UndefinedBehaviorSanitizer passed on the compact guard grid and dense
 SPICE replay. The full multi-million SF-010 suite was not re-run. [Frozen gates](PLAN.md) · [Guard records](data/guards.csv)
+
+An additional overload probe held +V for 100 ms and switched to −V for
+100 ms. The complete 10× path ran without resets through the tested ±1.0 V
+reversal. It reset at ±1.25 to ±2.0 V, while SF-010 remained finite and had
+zero resets. Bypassing resampling for a separate inner-clock probe engaged
+the 10× slew branches without fault at ±0.8 and ±1.0 V. The probe reached up
+to 21 region candidates during those transitions. Higher forced steps reached
+the bounded 25-region search and could reset. This records a real overload
+difference. The live bench calibration is ±0.2 V at unit input and the muted
+stress peaks are up to 0.4 V. The task evidence does not qualify the compact
+port for extreme arbitrary DC transients or for the full numerical clamp domain.
+[Overload replay](data/overload.csv)
 
 ## Resource and bench boundary
 
