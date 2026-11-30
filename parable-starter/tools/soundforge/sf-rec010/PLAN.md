@@ -1,0 +1,3 @@
+# Frozen SF-REC-010 screen
+
+Use exact PR108 abb4204ef2dfcbf789431631f62d5ba09274e6ce and main LabRAT 767a3c402b972fc20df8aea0729adf794f4b7a38. Reuse 120 cases, take03, x86 plain/FMA, FFT bin and phase checks, the raw 10 µV node screen, containment and reset tests. Require normalized peak <=1e-5, meaningful relative RMS <=-80 dB and FFT complex residual <=-80 dBc. Count safety-counter and rail/slew differences against PR108 and report them separately. Preserve physical states, original 4x and all FIR taps, latency, and controls. Keep no-fast-math policy. Close profiling boundaries, report sampled total and residual, compare callback peaks independently. Deliver only a credible equivalent candidate.
