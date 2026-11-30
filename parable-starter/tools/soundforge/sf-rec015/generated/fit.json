@@ -1,0 +1,117 @@
+{
+  "device": [
+    {
+      "stage": 4,
+      "Is_A": 9.999999050983522e-15,
+      "nV_V": 0.025851999682326935,
+      "effective_emitter_ohm": 100.3333334033779,
+      "max_loaded_emitter_residual_V": 8.463614982467949e-10,
+      "base_min_V": 0.4017639422,
+      "base_max_V": 0.707317718,
+      "collector_min_V": 3.532743796,
+      "collector_max_V": 8.665698197,
+      "forward_min_A": 5.613613075e-08,
+      "forward_max_A": 0.0006389420049,
+      "bias_base_V": 0.6261851119,
+      "bias_collector_V": 7.155278891,
+      "bias_forward_A": 0.000170580422
+    },
+    {
+      "stage": 3,
+      "Is_A": 9.999999995420397e-15,
+      "nV_V": 0.02585199978598392,
+      "effective_emitter_ohm": 150.50000002822307,
+      "max_loaded_emitter_residual_V": 1.5691836441344975e-09,
+      "base_min_V": 0.6533008641,
+      "base_max_V": 0.7298860733,
+      "collector_min_V": 4.191591041,
+      "collector_max_V": 5.176569407,
+      "forward_min_A": 0.0002372336556,
+      "forward_max_A": 0.0005896949091,
+      "bias_base_V": 0.697118785,
+      "bias_collector_V": 4.643017933,
+      "bias_forward_A": 0.0004273026765
+    },
+    {
+      "stage": 2,
+      "Is_A": 9.999999993599632e-15,
+      "nV_V": 0.025851999785784216,
+      "effective_emitter_ohm": 150.50000003546307,
+      "max_loaded_emitter_residual_V": 2.200673254737495e-09,
+      "base_min_V": 0.6617189615,
+      "base_max_V": 0.7186910545,
+      "collector_min_V": 4.15569947,
+      "collector_max_V": 4.998801749,
+      "forward_min_A": 0.0002705773954,
+      "forward_max_A": 0.0005327527074,
+      "bias_base_V": 0.6924040803,
+      "bias_collector_V": 4.581405436,
+      "bias_forward_A": 0.000405129051
+    },
+    {
+      "stage": 1,
+      "Is_A": 9.999999951519444e-15,
+      "nV_V": 0.025851999781378428,
+      "effective_emitter_ohm": 3311.000000352573,
+      "max_loaded_emitter_residual_V": 2.671489074401734e-08,
+      "base_min_V": 1.341033458,
+      "base_max_V": 1.896752745,
+      "collector_min_V": 3.431465417,
+      "collector_max_V": 5.544384942,
+      "forward_min_A": 0.0002191151181,
+      "forward_max_A": 0.0003826032927,
+      "bias_base_V": 1.616979988,
+      "bias_collector_V": 4.499936549,
+      "bias_forward_A": 0.0003000042301
+    }
+  ],
+  "diode": {
+    "Is_A": 2.519999999327488e-09,
+    "nV_V": 0.04529270362415354,
+    "max_abs_A": 0.0001138389508,
+    "max_abs_V": 0.4854599300000002,
+    "max_fit_residual_A": 2.083389396331098e-12
+  },
+  "loaded": {
+    "input_charge": {
+      "C4_F": 9.999519973116001e-07,
+      "C5_F": 9.999996052034934e-08
+    },
+    "sustain_load": {
+      "C4_F": 2.75530091855545e-06,
+      "C5_F": 8.766847337607511e-08,
+      "Q3_input_ohm": 5981.2745534137075,
+      "fit": {
+        "relative_rms": 0.10926866987652803,
+        "max_dB": 3.3764156909228964,
+        "max_deg": 15.652921549594128
+      }
+    },
+    "Q3_load": {
+      "Q2_input_ohm": 5403.283639369021,
+      "C13_F": 9.190091472386888e-08,
+      "fit": {
+        "relative_rms": 0.22469815349912728,
+        "max_dB": 3.49097063112465,
+        "max_deg": 15.186309328451918
+      }
+    },
+    "tone": {
+      "Q1_input_ohm": 75149.63094957994,
+      "C3_F": 1.0000077898971543e-07,
+      "fit": {
+        "relative_rms": 4.851869187431959e-07,
+        "max_dB": 7.749030558906711e-06,
+        "max_deg": 0.0001553329299327443
+      }
+    },
+    "volume": {
+      "C2_F": 9.999982955153921e-08,
+      "fit": {
+        "relative_rms": 6.436664636303968e-07,
+        "max_dB": 2.6653015288154478e-05,
+        "max_deg": 7.432655107686053e-05
+      }
+    }
+  }
+}

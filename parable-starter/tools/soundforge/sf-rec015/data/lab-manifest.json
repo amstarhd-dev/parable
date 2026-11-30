@@ -1,0 +1,60 @@
+{
+  "original": "bdecc9db45806db6befcb34fbc064671e5146788",
+  "main": "767a3c402b972fc20df8aea0729adf794f4b7a38",
+  "sample_rate_hz": 384000,
+  "playback_rate_hz": 48000,
+  "playback_solver_hz": 192000,
+  "units": "V, A, seconds",
+  "calibration": "Input is commanded volts before \u00b11 V input containment. Two-tone amplitude is per tone. Jack playback equals V/9.",
+  "phasor": "Peak, cosine basis. The actual coherent bin frequencies are in each row. Complex stage voltages subtract DC operating point.",
+  "stage_order": [
+    "Q4",
+    "Q3",
+    "Q2",
+    "loaded tone",
+    "Q1",
+    "jack"
+  ],
+  "cases": {
+    "linear.csv": {
+      "rows": 555,
+      "sha256": "b4bc320d1f4c9442297cfba26f22eb823e3b78c2a3deda9e32bfc6706b676b8a"
+    },
+    "sweep.csv": {
+      "rows": 1998,
+      "sha256": "dbe95a310c037797d76c5ff4b8694e926df9b8a77236a12d1db5397d4c70c753"
+    },
+    "amplitude.csv": {
+      "rows": 1053,
+      "sha256": "e20adafdb5b61665887d761ce02041e6c1fe41ec35b9691e1ce5e021a3ef3a1a"
+    },
+    "port.csv": {
+      "rows": 7200,
+      "sha256": "ec705a5a4cd048ea4c0f0c437a9e5f3491a96efa28e4455a81e7fba9b28aa2de"
+    },
+    "memory.csv": {
+      "rows": 29280,
+      "sha256": "9d28b9bdc3d5ba405766fce15f493725e87dc98afb0e9f2b947570afa1b35e98"
+    },
+    "sustain.csv": {
+      "rows": 24000,
+      "sha256": "2ef4233d85582a4e7cd5a6460569009a78cbce32697468174e795bf76f3d4761"
+    },
+    "fault-tone.csv": {
+      "rows": 84,
+      "sha256": "66676746890f627f08505d39da407ff447422ce58450db61e11da27bd5c3a1c8"
+    },
+    "fault-time.csv": {
+      "rows": 20800,
+      "sha256": "8fcb58da666b5680da625ebde44f0a94b81b56a231e0df8e20fe957a8f98f1ef"
+    },
+    "convergence-192000.csv": {
+      "rows": 36,
+      "sha256": "38f09eddf328ce9778a9fc13702da03141625593e3a3f28d27a1c8e5a3903e76"
+    },
+    "convergence-384000.csv": {
+      "rows": 36,
+      "sha256": "a02e3c6e970007fdd72df9b5670f297b1d5f1383cb1689952744a76304707eb5"
+    }
+  }
+}
