@@ -1,0 +1,7 @@
+pair,setting,A,B
+1,diagnostic_pair4,AA1_96,REC016
+2,diagnostic_pair4,REC016,split
+3,fresh_take11,REC016,AA1_96
+4,fresh_take11,split,REC016
+5,fresh_take03,AA1_96,REC016
+6,fresh_take03,REC016,split
