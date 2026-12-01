@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "9cdae3cd1700536f392d218d78e6562cc9175ce837ce2d610d1a9eae6868c0e9",
+  "binary_bytes": 90764,
+  "github_actions_artifact": 14738966098,
+  "github_actions_run": 44983134729,
+  "id": "b6df4fe636014c5c267861a1c6ab1c67625b052d66442e81b3b7d12f0138077d",
+  "sha256": "72bd2901597a108a5ecb5501096c26cb4a0e77d3eeddc0d54edb090b28279e88",
+  "sources": {
+    "Makefile": "dd044244126278fe2f5eab21b0aafab57fff41dc029d7e878842279b1e4f1a01",
+    "build_probe.py": "9b14006d6afe96df0b72786da091f7edd0e98780f266d83a6a68f4720111ac41",
+    "capricorn_loc.h": "d90a0d004b6a991f53e3f7a0eebabc19f65205a58bd19489222ea3ab41783374",
+    "probe.cpp": "6b51648de60d177de86ec7ac8289d71941b9849fcadaee1fc2f1e2636d106752"
+  },
+  "verified_board_receipt": false
+}

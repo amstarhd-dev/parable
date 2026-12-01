@@ -1,0 +1,2 @@
+68d001a99795a694d01662a9fa2e6aa5e88d90c10f8d60a1831d5aa7fe4a92b8  rec018-native/build/capricorn_loc_rec018.bin
+68d001a99795a694d01662a9fa2e6aa5e88d90c10f8d60a1831d5aa7fe4a92b8  rec018-native-repeat/build/capricorn_loc_rec018.bin
