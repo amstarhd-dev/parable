@@ -1,0 +1,82 @@
+{
+  "bdf192": {
+    "mic": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "aux": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "ports": 180,
+    "spectral_passes": 178,
+    "spectral_passes_without_rejection": 174,
+    "unique_cases_with_rejection": 2
+  },
+  "bdf384": {
+    "mic": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "aux": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "ports": 180,
+    "spectral_passes": 178,
+    "spectral_passes_without_rejection": 178,
+    "unique_cases_with_rejection": 0
+  },
+  "reuse48": {
+    "mic": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "aux": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "ports": 180,
+    "spectral_passes": 151,
+    "spectral_passes_without_rejection": 119,
+    "unique_cases_with_rejection": 28
+  },
+  "reuse96": {
+    "mic": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "aux": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "ports": 180,
+    "spectral_passes": 164,
+    "spectral_passes_without_rejection": 148,
+    "unique_cases_with_rejection": 15
+  },
+  "spice": {
+    "mic": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "aux": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    }
+  },
+  "trap192": {
+    "mic": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "aux": {
+      "attack_at_1ms_resolution": 1,
+      "recovery_at_1ms_resolution": 138
+    },
+    "ports": 180,
+    "spectral_passes": 158,
+    "spectral_passes_without_rejection": 158,
+    "unique_cases_with_rejection": 1
+  }
+}

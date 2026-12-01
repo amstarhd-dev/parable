@@ -1,0 +1,32 @@
+{
+  "source": "00_external_dry_common.wav",
+  "source_sha256": "624ae1752740eccdf271e92e86667cf601cf12b890f7eb8609f1023b888b324c",
+  "chosen_first_seconds": 8,
+  "tail_seconds": 1,
+  "fixture_rate": 384000,
+  "playback_rate": 48000,
+  "raw_volts_per_full_scale": 8,
+  "matching_gains": {
+    "dry": 0.589212114999247,
+    "nominal": 0.12522031659588895,
+    "overload": 0.06668168690654265
+  },
+  "cases": {
+    "nominal": {
+      "input_peak_v": 0.004,
+      "aux_peak_v": 3.1102149670369665,
+      "aux_rms_v": 0.9583109455573735,
+      "iterations": 9753097,
+      "unsettled": 0,
+      "rejected": 0
+    },
+    "overload": {
+      "input_peak_v": 1.0,
+      "aux_peak_v": 3.6532181709042875,
+      "aux_rms_v": 1.799594544873847,
+      "iterations": 10430619,
+      "unsettled": 0,
+      "rejected": 0
+    }
+  }
+}

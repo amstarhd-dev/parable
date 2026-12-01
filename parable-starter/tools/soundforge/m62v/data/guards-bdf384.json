@@ -1,0 +1,38 @@
+{
+  "quiet": {
+    "peak_v": 8.847479963991796e-10,
+    "bounded": true,
+    "no_rejected_ticks": true,
+    "iterations": 76800,
+    "unsettled": 0,
+    "rejected": 0,
+    "quiet_gate": true
+  },
+  "dc": {
+    "peak_v": 3.508069306387962,
+    "bounded": true,
+    "no_rejected_ticks": true,
+    "iterations": 151068,
+    "unsettled": 3,
+    "rejected": 0
+  },
+  "overload": {
+    "peak_v": 3.8113615784851085,
+    "bounded": true,
+    "no_rejected_ticks": true,
+    "iterations": 240849,
+    "unsettled": 59,
+    "rejected": 0
+  },
+  "out_of_range": {
+    "peak_v": 3.766643876094174,
+    "bounded": true,
+    "no_rejected_ticks": true,
+    "iterations": 215141,
+    "unsettled": 67,
+    "rejected": 0
+  },
+  "nonfinite_and_reset": true,
+  "input_clamping": true,
+  "all_gates": true
+}
