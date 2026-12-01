@@ -78,6 +78,24 @@ verifies both exact prepared hashes and every selected waveform
 against the frozen reference. The GCC access-control flag is
 used only by the host trace driver.
 
+## Attribute the inherited aliasing
+
+With the host library built above, run from the same work directory.
+GCC 14.2.0 and NumPy 2.3.5 reproduced the original alias CSV byte for byte.
+The attribution script checks the Float64 reconstruction of the original
+2× path against the native waveform and requires the existing high-rate
+diagnostic to converge on all 126 cases. The attribution CSV includes a
+row per diagnostic variant and case.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+python3 "$LAB/characterize.py" "$PWD/lab.so" alias-baseline --part alias
+unzip -p "$LAB/downloads/parable-capricorn-loc-rec018-measurements-v1.zip" '*/alias.csv' \
+    | cmp - alias-baseline/alias.csv
+python3 "$LAB/alias_attribution.py" "$PWD/lab.so" alias-attribution
+cmp "$LAB/data/alias-attribution.csv" alias-attribution/alias-attribution.csv
+```
+
 ## Linked ARM and kit tests
 
 Set `ARM` to the xPack ARM GCC 14.2.1-1.1 `bin` path and

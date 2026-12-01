@@ -124,10 +124,58 @@ reaches −44.38 dBFS nonharmonic RMS, concentrated near 23.57 kHz.
 At 4.342 kHz and .4 FS it reaches −42.02 dBFS with its strongest
 folded bin near 13.51 kHz. The worst near-Nyquist input reaches
 −26.59 dBFS. Both modes cleared the absolute ceilings at 311
-and 744 Hz. This experiment measures the combined effect of the
-rate and short conversion filters. It leaves their individual
-contributions unresolved and unrestricted alias qualification unmet.
+and 744 Hz. The original comparison measures the combined effect of
+the rate and short conversion filters. The follow-up below isolates
+their contributions. Unrestricted alias qualification remains unmet.
 [Gate summary](data/qualification.json)
+
+### Alias attribution
+
+The follow-up holds the 48 kHz coupling, converter baseband response,
+7.5-frame transport, release time constants and output bound fixed.
+It first reconstructs the frozen 2× path in Float64, including the
+original input image and output folding with their phases. It then
+removes each of those separately at 2× and runs both removals at 2×,
+4× and 8×. The 126 archived cases use the existing absolute ceilings
+and the existing +6 dB relative screen versus the converged 32×/64×
+diagnostic. Removing images and folds changes the cell input and
+output spectra, so their effects can interact.
+
+| Converter and cell | Absolute misses, healthy / leaky | Diagnostic-relative misses, healthy / leaky |
+| --- | ---: | ---: |
+| Frozen and reconstructed 2× | 22 / 23 | 32 / 34 |
+| 2×, remove input images only | 22 / 22 | 32 / 34 |
+| 2×, remove output folds only | 17 / 18 | 23 / 28 |
+| 2×, remove both | 15 / 15 | 23 / 28 |
+| 4×, remove both | 5 / 5 | 12 / 16 |
+| 8×, remove both | 0 / 0 | 5 / 5 |
+
+The reconstructed waveform differed from the frozen render by at most
+−138.0 dBFS RMS, and the alias-level difference was within 0.0002 dB
+with the −90 dBFS convergence floor. At 2.221 kHz, Register 1 and
+.2 FS leaky, removing output folds at 2× drops alias RMS from
+−44.38 to −68.03 dBFS. At 4.342 kHz and .4 FS leaky, the same change
+moves −42.02 to −42.18 dBFS. At that setting, 4× with both conversions
+ideal gives −60.08 dBFS. These cases distinguish output-filter leakage
+from aliasing already inside the 2× cell.
+
+Ideal 8× clears the absolute screen by at least 0.97 dB. Its ten
+relative misses are all at Register 1 and 12.029 or 23.033 kHz.
+Bypassing the 48 kHz output bound leaves all 8× alias levels identical. Ideal 8×
+also shifts H1 by up to +10.97 dB at 23.033 kHz, compared with at
+most 0.009 dB on the six lower bins through 12.029 kHz. The near-Nyquist
+change is already present with ideal conversion at 2×. This shows
+that preserving baseband FIR gain alone cannot preserve the entire
+frozen response when the cell sees the original image near its input tone.
+
+The smallest next software test, if the audition warrants a change,
+is a bounded 4× conversion prototype evaluated first at 2.221, 4.342
+and 12.029 kHz alongside bright, high-note DI at high Register. A 4× candidate
+would still need to address the residual high-frequency misses and
+preserve the measured attack and recovery before bench evaluation.
+These offline runs used coherent tones only. Candidate listening,
+linked cost, memory and hardware timing were not measured.
+[Per-case CSV](data/alias-attribution.csv) · [Reproduction](REPRODUCE.md#attribute-the-inherited-aliasing)
 
 ## ARM evidence and guarded audition
 
