@@ -1,0 +1,5 @@
+pair,setting_A,setting_B
+1,"Register 1, healthy","Register 0.42, healthy"
+2,"Register 1, healthy","Register 1, leaky"
+3,"Register 1, leaky","Register 1, healthy"
+4,"Register 1, leaky","Register 1, healthy"

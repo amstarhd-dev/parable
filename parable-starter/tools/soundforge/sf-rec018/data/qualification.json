@@ -1,0 +1,37 @@
+{
+  "alias": {
+    "healthy": {
+      "absolute_miss": 22,
+      "converges": 63,
+      "new_absolute_miss": 0,
+      "relative_frozen_miss": 0,
+      "relative_higher_miss": 32
+    },
+    "leaky": {
+      "absolute_miss": 23,
+      "converges": 63,
+      "new_absolute_miss": 0,
+      "relative_frozen_miss": 0,
+      "relative_higher_miss": 34
+    }
+  },
+  "fault_probe_margin_dB": {
+    "20": 24.213729770442836,
+    "80": 22.346510964608463
+  },
+  "guards": {
+    "fma": 1675936,
+    "plain": 1675936,
+    "sanitizer": 1675936
+  },
+  "measurement_rows": {
+    "alias": 126,
+    "im": 1440,
+    "motion": 4,
+    "nodes": 16800,
+    "recovery": 108,
+    "tones": 846
+  },
+  "restricted_audition_ready": true,
+  "unrestricted_alias_pass": false
+}
