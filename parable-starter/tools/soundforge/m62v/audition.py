@@ -14,7 +14,9 @@ from compare import render
 
 FS = 48000
 RATE = 384000
-SOURCE = "00_external_dry_common.wav"
+SOURCE = "take03-20s-mono16.wav"
+SOURCE_SHA256 = "75ae5e73c72e6774fb75e6318dc91ba66347fb65290949e947144033eb648f52"
+FADE_MS = 10
 
 
 def read_source(path):
@@ -36,10 +38,14 @@ def pcm16(signal):
 
 def main(host, source, output):
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    if digest != "624ae1752740eccdf271e92e86667cf601cf12b890f7eb8609f1023b888b324c":
+    if digest != SOURCE_SHA256:
         raise ValueError("Unexpected dry DI")
-    dry = read_source(source)
-    dry = np.r_[dry[:8*FS], np.zeros(FS)]
+    excerpt = read_source(source)[:8*FS]
+    fade_frames = FS * FADE_MS // 1000
+    fade_in = np.sin(np.linspace(0, np.pi / 2, fade_frames))**2
+    excerpt[:fade_frames] *= fade_in
+    excerpt[-fade_frames:] *= fade_in[::-1]
+    dry = np.r_[excerpt, np.zeros(FS)]
     dry = dry / max(abs(dry))
     oversampled = resample_poly(dry, RATE//FS, 1, window=("kaiser", 8.6))
     signals = {"dry": dry}
@@ -60,7 +66,7 @@ def main(host, source, output):
     files = {f"{key}-matched.wav": pcm16(gains[key]*value) for key, value in signals.items()}
     files.update({f"{key}-raw.wav": pcm16(signals[key]/8) for key in cases})
     files["manifest.json"] = json.dumps(dict(source=SOURCE, source_sha256=digest,
-        chosen_first_seconds=8, tail_seconds=1, fixture_rate=RATE, playback_rate=FS,
+        chosen_first_seconds=8, fade_ms=FADE_MS, tail_seconds=1, fixture_rate=RATE, playback_rate=FS,
         raw_volts_per_full_scale=8, matching_gains=gains, cases=cases), indent=2).encode()
     files["AUDIO_NOTICE.md"] = (Path(__file__).with_name("AUDIO_NOTICE.md")).read_bytes()
     with ZipFile(output, "w") as archive:

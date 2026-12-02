@@ -49,8 +49,9 @@ c++ -std=c++17 -O1 -g -fno-math-errno -fno-pie -no-pie \
     -DM62V_FORWARD_LIMIT -DM62V_MAX_ITERATIONS=24 "$LAB/host.cpp" -o host-sanitize384
 python3 "$LAB/guards.py" ./host-sanitize384 384000
 
-DI="$LAB/../../../samples/scorpio/00_external_dry_common.wav"
-python3 "$LAB/audition.py" bdf384000/host "$DI" m62v-aux-audition.zip
+# Set ARCHIVE to P3_music.zip downloaded from the source in AUDIO_NOTICE.md.
+python3 "$LAB/../../klon_input.py" --archive "$ARCHIVE" --output prepared
+python3 "$LAB/audition.py" bdf384000/host prepared/take03-20s-mono16.wav m62v-aux-audition.zip
 python3 "$LAB/summarize.py" "$LAB/data"
 python3 "$LAB/plot_sweep.py" spice/spice-sweep.csv frequency-sweep.png
 (cd "$LAB" && sha256sum -c data/SHA256SUMS)

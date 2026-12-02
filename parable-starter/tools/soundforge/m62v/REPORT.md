@@ -96,6 +96,29 @@ Audition clips use the 384 kHz model and offline conversion to
 48 kHz. Founder listening and comparison with a physical M62V
 remain pending. [Audition ZIP](downloads/m62v-aux-audition.zip) · [Credits and calibration](AUDIO_NOTICE.md)
 
+### Audition noise and crackle check
+
+The first ZIP reused a DI WAV exported at about −49 dBFS peak.
+That export had 123 PCM steps from zero to peak. The corrected ZIP
+uses the same performance prepared from the original recording,
+with 8,705 steps from zero to peak, and tapers the excerpt boundaries
+over 10 ms. After matching playback RMS, energy above 6 kHz in
+11 quiet guitar windows fell by 10.4 dB in both AUX renders.
+The dry WAV's abrupt jump to zero at eight seconds is gone. The
+old and new WAVs both have digital headroom.
+
+The SPICE and native models also saw the same un-faded, clean
+120 ms guitar passage as a piecewise-linear input. The overload
+case had about 23.5 dB more AUX energy above 6 kHz than the nominal
+case in SPICE. Native and SPICE agreed within 0.10 dB on the
+overload band level. Their high-band waveform residual was
+21.6 dB below the SPICE overload signal in that same band. This
+supports an electrical origin in the modeled circuit for the
+sharp overload attack in that passage. The deterministic transient
+renders contain no modeled component hiss, and the noise of a
+physical unit remains unmeasured.
+[Diagnostic measurements](data/audition-noise-check.json)
+
 ## Daisy feasibility
 
 The resource target is a peak of 120,000–144,000 cycles per

@@ -1,0 +1,66 @@
+{
+  "method": "20 ms windows at -31 to -18.5 dB relative to peak dry DI; Butterworth high pass at 6 kHz, order 6",
+  "dry_source_peak_pcm_steps_old": 123,
+  "dry_source_peak_pcm_steps_clean": 8705,
+  "dry_source_correlation": 0.9999409524765753,
+  "dry_peak_normalized_residual_dbfs": -52.5513,
+  "quiet_window_count": 11,
+  "dry_quiet_hi_old_dbfs": -53.4071,
+  "dry_quiet_hi_clean_dbfs": -63.6781,
+  "old_pack_dry_boundary_step_at_8s": 0.03353984191412091,
+  "new_pack_dry_boundary_step_at_8s": 0.0,
+  "pack": {
+    "dry-matched": {
+      "old_peak_fs": 0.5892208624530778,
+      "new_peak_fs": 0.5887936033204139,
+      "old_quiet_hi_dbfs": -58.0014,
+      "new_quiet_hi_dbfs": -68.2767,
+      "old_tail_rms_dbfs": -400.0,
+      "new_tail_rms_dbfs": -400.0
+    },
+    "nominal-matched": {
+      "old_peak_fs": 0.38947721793267615,
+      "new_peak_fs": 0.3845942564165166,
+      "old_quiet_hi_dbfs": -57.3896,
+      "new_quiet_hi_dbfs": -67.8173,
+      "old_tail_rms_dbfs": -400.0,
+      "new_tail_rms_dbfs": -400.0
+    },
+    "overload-matched": {
+      "old_peak_fs": 0.24359874263740958,
+      "new_peak_fs": 0.24362926114688557,
+      "old_quiet_hi_dbfs": -57.5242,
+      "new_quiet_hi_dbfs": -67.9447,
+      "old_tail_rms_dbfs": -66.1349,
+      "new_tail_rms_dbfs": -66.1511
+    },
+    "nominal-raw": {
+      "old_peak_fs": 0.38877529221472823,
+      "new_peak_fs": 0.3839533677175207,
+      "old_quiet_hi_dbfs": -57.4058,
+      "new_quiet_hi_dbfs": -67.8323,
+      "old_tail_rms_dbfs": -400.0,
+      "new_tail_rms_dbfs": -400.0
+    },
+    "overload-raw": {
+      "old_peak_fs": 0.456648457289346,
+      "new_peak_fs": 0.456678975798822,
+      "old_quiet_hi_dbfs": -52.0669,
+      "new_quiet_hi_dbfs": -62.4873,
+      "old_tail_rms_dbfs": -60.6783,
+      "new_tail_rms_dbfs": -60.691
+    }
+  },
+  "same_input_first_120ms": {
+    "nominal": {
+      "aux_6k_to_24k_dbv_spice": -52.2043,
+      "aux_6k_to_24k_dbv_native": -52.2831,
+      "waveform_residual_6k_to_24k_dbv": -74.5147
+    },
+    "overload": {
+      "aux_6k_to_24k_dbv_spice": -28.7349,
+      "aux_6k_to_24k_dbv_native": -28.6402,
+      "waveform_residual_6k_to_24k_dbv": -50.3339
+    }
+  }
+}
