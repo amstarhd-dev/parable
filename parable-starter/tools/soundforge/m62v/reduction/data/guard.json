@@ -1,0 +1,47 @@
+{
+  "1": {
+    "silence": {
+      "peak_port_v": 0.0,
+      "peak_detector_v": 0.0
+    },
+    "two_tone_overload": {
+      "peak_port_v": 3.4135050773620605,
+      "peak_detector_v": 8.998926162719727
+    },
+    "DC_step": {
+      "peak_port_v": 3.313555955886841,
+      "peak_detector_v": 8.998929977416992
+    },
+    "sanitation_and_reset": "pass"
+  },
+  "2": {
+    "silence": {
+      "peak_port_v": 0.0,
+      "peak_detector_v": 0.0
+    },
+    "two_tone_overload": {
+      "peak_port_v": 4.073568344116211,
+      "peak_detector_v": 8.998922348022461
+    },
+    "DC_step": {
+      "peak_port_v": 3.706010103225708,
+      "peak_detector_v": 8.998926162719727
+    },
+    "sanitation_and_reset": "pass"
+  },
+  "4": {
+    "silence": {
+      "peak_port_v": 0.0,
+      "peak_detector_v": 0.0
+    },
+    "two_tone_overload": {
+      "peak_port_v": 4.210071563720703,
+      "peak_detector_v": 8.998916625976562
+    },
+    "DC_step": {
+      "peak_port_v": 3.534545421600342,
+      "peak_detector_v": 8.998921394348145
+    },
+    "sanitation_and_reset": "pass"
+  }
+}

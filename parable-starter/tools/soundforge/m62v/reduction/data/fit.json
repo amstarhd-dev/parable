@@ -1,0 +1,59 @@
+{
+  "buffer_gain": 0.9780725918172071,
+  "buffer_hp_hz": 17.546642574040252,
+  "buffer_max_complex_residual": 0.024462730138505952,
+  "q3_phase_coefficients": [
+    0.9217083090719815,
+    0.7158848440456199,
+    0.468610634862165
+  ],
+  "input_series_loading": 1.1284290397756804,
+  "rectifier_resistance": [
+    10000,
+    230,
+    3500
+  ],
+  "gain_stages": {
+    "q3": {
+      "measured_gain": 22.17762846484569,
+      "fitted_gain": 22.177628464836726,
+      "isolated_gain": 29.866258720279145,
+      "effective_load_micro_siemens": 23.877481126597083,
+      "axis_min_v": -2.0,
+      "axis_max_v": 2.0
+    },
+    "q4": {
+      "measured_gain": 20.060154190690792,
+      "fitted_gain": 20.06015419069307,
+      "isolated_gain": 26.72384032043062,
+      "effective_load_micro_siemens": 15.563487580159336,
+      "axis_min_v": -3.0,
+      "axis_max_v": 3.0,
+      "driver_resistance_ohms": 14500,
+      "driver_gain": 1.3460290953395053,
+      "effective_loaded_gain": 20.060154189544132
+    },
+    "q8": {
+      "measured_gain": 3.5722768488809318,
+      "fitted_gain": 3.5722768488621877,
+      "isolated_gain": 4.320359481946312,
+      "effective_load_micro_siemens": 21.280335961471444,
+      "axis_min_v": -4.0,
+      "axis_max_v": 4.0,
+      "driver_resistance_ohms": 18000,
+      "driver_gain": 1.138273961712855,
+      "effective_loaded_gain": 3.5722768488325
+    },
+    "q5": {
+      "measured_gain": 0.9808450889563878,
+      "fitted_gain": 0.8561259398298658,
+      "isolated_gain": 0.8561259398298658,
+      "effective_load_micro_siemens": 0.0,
+      "axis_min_v": -4.0,
+      "axis_max_v": 4.0,
+      "driver_resistance_ohms": 19000,
+      "driver_gain": 1.1490862837667573,
+      "effective_loaded_gain": 0.9837625746354229
+    }
+  }
+}
