@@ -1,0 +1,71 @@
+{
+  "input_peak_v": {
+    "nominal": 0.004,
+    "intermediate": 0.1,
+    "overload": 1.0
+  },
+  "raw_volts_per_full_scale": 8,
+  "frame_rate": 48000,
+  "audition_factor": 2,
+  "transport_frames": 15.0,
+  "fade_ms": 10,
+  "end_silence_seconds": 0.5,
+  "source_sha256": {
+    "take03": "75ae5e73c72e6774fb75e6318dc91ba66347fb65290949e947144033eb648f52",
+    "take11": "f0299640eaebf29328716567fbf60e0a5639e916ed5d2f81bf37b8ef032ab2bc"
+  },
+  "segments": {
+    "take03": [
+      0,
+      168000
+    ],
+    "take11": [
+      57600,
+      201600
+    ]
+  },
+  "audition": {
+    "nominal": {
+      "aux_raw_peaks_v": [
+        2.997234423405888,
+        3.10141658782959
+      ],
+      "rms_matching_gains": {
+        "reference": 0.1270638131102226,
+        "reduced": 0.12473273287345252
+      },
+      "aux_rms_v": {
+        "reference": 0.944407357710137,
+        "reduced": 0.96205700970046
+      }
+    },
+    "intermediate": {
+      "aux_raw_peaks_v": [
+        3.2847717124108247,
+        3.2827796936035156
+      ],
+      "rms_matching_gains": {
+        "reference": 0.11458795428719888,
+        "reduced": 0.1097932662823795
+      },
+      "aux_rms_v": {
+        "reference": 1.0472304942213784,
+        "reduced": 1.092963203147355
+      }
+    },
+    "overload": {
+      "aux_raw_peaks_v": [
+        3.5099232503292654,
+        3.437741279602051
+      ],
+      "rms_matching_gains": {
+        "reference": 0.06782665044654158,
+        "reduced": 0.06735848168573969
+      },
+      "aux_rms_v": {
+        "reference": 1.769216070821299,
+        "reduced": 1.7815128399101807
+      }
+    }
+  }
+}

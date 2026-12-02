@@ -1,0 +1,378 @@
+{
+  "take03": {
+    "nominal": {
+      "1": {
+        "waveform_residual_db": {
+          "mic": -24.90819698199185,
+          "aux": -24.920831414987113
+        },
+        "detector_rms_error_v": 0.1021998174001267,
+        "detector_peak_v": [
+          3.9776884695043506,
+          3.9742681980133057
+        ],
+        "aux_peak_v": [
+          2.997234423405888,
+          3.0628461837768555
+        ],
+        "native_solver": {
+          "iterations": 4339982,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "2": {
+        "waveform_residual_db": {
+          "mic": -25.157543203256154,
+          "aux": -25.228429969580528
+        },
+        "detector_rms_error_v": 0.10245553417201415,
+        "detector_peak_v": [
+          3.9776884695043506,
+          3.9740920066833496
+        ],
+        "aux_peak_v": [
+          2.997234423405888,
+          3.10141658782959
+        ],
+        "native_solver": {
+          "iterations": 4339982,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "4": {
+        "waveform_residual_db": {
+          "mic": -25.014125562492893,
+          "aux": -25.094957979228663
+        },
+        "detector_rms_error_v": 0.10254638361540579,
+        "detector_peak_v": [
+          3.9776884695043506,
+          3.9740055419229723
+        ],
+        "aux_peak_v": [
+          2.997234423405888,
+          3.096116533664968
+        ],
+        "native_solver": {
+          "iterations": 4339982,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      }
+    },
+    "intermediate": {
+      "1": {
+        "waveform_residual_db": {
+          "mic": -23.972766499058558,
+          "aux": -24.052097113990026
+        },
+        "detector_rms_error_v": 0.024726166194004976,
+        "detector_peak_v": [
+          4.830344647562769,
+          4.833134174346924
+        ],
+        "aux_peak_v": [
+          3.2847717124108247,
+          3.2827694416046143
+        ],
+        "native_solver": {
+          "iterations": 4387962,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "2": {
+        "waveform_residual_db": {
+          "mic": -23.938462096352563,
+          "aux": -24.023854479988152
+        },
+        "detector_rms_error_v": 0.025388966004693907,
+        "detector_peak_v": [
+          4.830344647562769,
+          4.830312252044678
+        ],
+        "aux_peak_v": [
+          3.2847717124108247,
+          3.2827796936035156
+        ],
+        "native_solver": {
+          "iterations": 4387962,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "4": {
+        "waveform_residual_db": {
+          "mic": -23.920946197100236,
+          "aux": -24.006962715715638
+        },
+        "detector_rms_error_v": 0.02568867530520395,
+        "detector_peak_v": [
+          4.830344647562769,
+          4.828833666637944
+        ],
+        "aux_peak_v": [
+          3.2847717124108247,
+          3.2842094496332566
+        ],
+        "native_solver": {
+          "iterations": 4387962,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      }
+    },
+    "overload": {
+      "1": {
+        "waveform_residual_db": {
+          "mic": -11.787552822139942,
+          "aux": -23.251945440052243
+        },
+        "detector_rms_error_v": 0.07697466704525059,
+        "detector_peak_v": [
+          8.98823225412504,
+          8.998385429382324
+        ],
+        "aux_peak_v": [
+          3.5099232503292654,
+          3.438114643096924
+        ],
+        "native_solver": {
+          "iterations": 4601535,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "2": {
+        "waveform_residual_db": {
+          "mic": -11.802695588914244,
+          "aux": -23.310261527063542
+        },
+        "detector_rms_error_v": 0.07906618500732662,
+        "detector_peak_v": [
+          8.98823225412504,
+          8.998355865478516
+        ],
+        "aux_peak_v": [
+          3.5099232503292654,
+          3.437741279602051
+        ],
+        "native_solver": {
+          "iterations": 4601535,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "4": {
+        "waveform_residual_db": {
+          "mic": -11.796418494545705,
+          "aux": -23.304670905371122
+        },
+        "detector_rms_error_v": 0.0800918336561836,
+        "detector_peak_v": [
+          8.98823225412504,
+          8.998351141589517
+        ],
+        "aux_peak_v": [
+          3.5099232503292654,
+          3.439330437984974
+        ],
+        "native_solver": {
+          "iterations": 4601535,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      }
+    }
+  },
+  "take11": {
+    "nominal": {
+      "1": {
+        "waveform_residual_db": {
+          "mic": -19.40408272772852,
+          "aux": -19.57846573328052
+        },
+        "detector_rms_error_v": 0.18754037332972157,
+        "detector_peak_v": [
+          3.9839619136700803,
+          3.9871227741241455
+        ],
+        "aux_peak_v": [
+          3.0990926705074946,
+          3.272020101547241
+        ],
+        "native_solver": {
+          "iterations": 3327469,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "2": {
+        "waveform_residual_db": {
+          "mic": -19.4675395698468,
+          "aux": -19.65901745423047
+        },
+        "detector_rms_error_v": 0.1872666755952536,
+        "detector_peak_v": [
+          3.9839619136700803,
+          3.975900650024414
+        ],
+        "aux_peak_v": [
+          3.0990926705074946,
+          3.3057427406311035
+        ],
+        "native_solver": {
+          "iterations": 3327469,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "4": {
+        "waveform_residual_db": {
+          "mic": -19.428434250467173,
+          "aux": -19.621779688004608
+        },
+        "detector_rms_error_v": 0.18711059153118267,
+        "detector_peak_v": [
+          3.9839619136700803,
+          3.975852747223753
+        ],
+        "aux_peak_v": [
+          3.0990926705074946,
+          3.3663109668928466
+        ],
+        "native_solver": {
+          "iterations": 3327469,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      }
+    },
+    "intermediate": {
+      "1": {
+        "waveform_residual_db": {
+          "mic": -17.35187897221019,
+          "aux": -18.36843956313587
+        },
+        "detector_rms_error_v": 0.05730926805635332,
+        "detector_peak_v": [
+          4.99367918159256,
+          4.828690528869629
+        ],
+        "aux_peak_v": [
+          3.2443131623682637,
+          3.2457942962646484
+        ],
+        "native_solver": {
+          "iterations": 3768117,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "2": {
+        "waveform_residual_db": {
+          "mic": -16.94549021227734,
+          "aux": -18.055330631653497
+        },
+        "detector_rms_error_v": 0.05826641822087412,
+        "detector_peak_v": [
+          4.99367918159256,
+          4.826379776000977
+        ],
+        "aux_peak_v": [
+          3.2443131623682637,
+          3.4885342121124268
+        ],
+        "native_solver": {
+          "iterations": 3768117,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "4": {
+        "waveform_residual_db": {
+          "mic": -17.21275503884537,
+          "aux": -18.270737312628547
+        },
+        "detector_rms_error_v": 0.058460313359416004,
+        "detector_peak_v": [
+          4.99367918159256,
+          4.824926100405065
+        ],
+        "aux_peak_v": [
+          3.2443131623682637,
+          3.2563594921656778
+        ],
+        "native_solver": {
+          "iterations": 3768117,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      }
+    },
+    "overload": {
+      "1": {
+        "waveform_residual_db": {
+          "mic": -9.50565804380746,
+          "aux": -15.537313216388162
+        },
+        "detector_rms_error_v": 0.08845410159672634,
+        "detector_peak_v": [
+          8.98850028236939,
+          8.998724937438965
+        ],
+        "aux_peak_v": [
+          3.4557762693415657,
+          3.3993451595306396
+        ],
+        "native_solver": {
+          "iterations": 3756006,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "2": {
+        "waveform_residual_db": {
+          "mic": -9.62506629207364,
+          "aux": -16.411967916535396
+        },
+        "detector_rms_error_v": 0.08953467429274951,
+        "detector_peak_v": [
+          8.98850028236939,
+          8.998710632324219
+        ],
+        "aux_peak_v": [
+          3.4557762693415657,
+          3.397008180618286
+        ],
+        "native_solver": {
+          "iterations": 3756006,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      },
+      "4": {
+        "waveform_residual_db": {
+          "mic": -9.62284864345133,
+          "aux": -16.447783719575003
+        },
+        "detector_rms_error_v": 0.09046295346173726,
+        "detector_peak_v": [
+          8.98850028236939,
+          8.998710610282163
+        ],
+        "aux_peak_v": [
+          3.4557762693415657,
+          3.3958703634651592
+        ],
+        "native_solver": {
+          "iterations": 3756006,
+          "unsettled": 0,
+          "rejected": 0
+        }
+      }
+    }
+  }
+}

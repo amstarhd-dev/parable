@@ -1,0 +1,64 @@
+{
+  "active_fit_resistance_ohm": [
+    [
+      6782.207506878722,
+      2949.1180090523785
+    ],
+    [
+      3223.603299722826,
+      7047.575457148099
+    ]
+  ],
+  "rms_voltage_residual": [
+    0.07877042236729165,
+    0.07889503560101016
+  ],
+  "observations": 96904,
+  "cases": [
+    {
+      "frequency_hz": 997,
+      "input_v_rms": 0.002,
+      "active_rows": 20542,
+      "max_control_v": 3.974382965833192,
+      "max_net_pump_estimate_microamps": 6530.237783866394,
+      "q5c_max_v": 8.631459688141689,
+      "q5e_max_v": 2.7115481246460345
+    },
+    {
+      "frequency_hz": 997,
+      "input_v_rms": 0.02,
+      "active_rows": 19902,
+      "max_control_v": 4.484543274107979,
+      "max_net_pump_estimate_microamps": 6931.022398269017,
+      "q5c_max_v": 8.679529273857687,
+      "q5e_max_v": 3.0244609627765837
+    },
+    {
+      "frequency_hz": 997,
+      "input_v_rms": 0.1,
+      "active_rows": 20673,
+      "max_control_v": 8.987893020523813,
+      "max_net_pump_estimate_microamps": 7061.408733754313,
+      "q5c_max_v": 8.693668175161458,
+      "q5e_max_v": 3.0334827769181376
+    },
+    {
+      "frequency_hz": 997,
+      "input_v_rms": 0.4,
+      "active_rows": 14718,
+      "max_control_v": 8.988518794748732,
+      "max_net_pump_estimate_microamps": 7142.75552979609,
+      "q5c_max_v": 8.72368653545491,
+      "q5e_max_v": 4.206790878138853
+    },
+    {
+      "frequency_hz": 140,
+      "input_v_rms": 0.02,
+      "active_rows": 21069,
+      "max_control_v": 8.988020576260663,
+      "max_net_pump_estimate_microamps": 6696.251284455089,
+      "q5c_max_v": 8.681334266002397,
+      "q5e_max_v": 3.089443733019698
+    }
+  ]
+}
