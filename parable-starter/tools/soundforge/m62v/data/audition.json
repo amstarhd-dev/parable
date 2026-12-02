@@ -1,0 +1,33 @@
+{
+  "source": "take03-20s-mono16.wav",
+  "source_sha256": "75ae5e73c72e6774fb75e6318dc91ba66347fb65290949e947144033eb648f52",
+  "chosen_first_seconds": 8,
+  "fade_ms": 10,
+  "tail_seconds": 1,
+  "fixture_rate": 384000,
+  "playback_rate": 48000,
+  "raw_volts_per_full_scale": 8,
+  "matching_gains": {
+    "dry": 0.5888066758977998,
+    "nominal": 0.12520355753987586,
+    "overload": 0.06668328105324563
+  },
+  "cases": {
+    "nominal": {
+      "input_peak_v": 0.004,
+      "aux_peak_v": 3.0717448694562868,
+      "aux_rms_v": 0.958439219762437,
+      "iterations": 9832445,
+      "unsettled": 0,
+      "rejected": 0
+    },
+    "overload": {
+      "input_peak_v": 1.0,
+      "aux_peak_v": 3.6533478740608123,
+      "aux_rms_v": 1.7995515233298396,
+      "iterations": 10442289,
+      "unsettled": 0,
+      "rejected": 0
+    }
+  }
+}

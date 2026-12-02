@@ -1,0 +1,76 @@
+* Shure M62V Figure 6, master on, HI ports, input level 10, 18-inch position.
+* The test harness provides source src, load resistors and an analysis.
+* HI winding voltages are port boundaries. Transformer parasitics are unknown.
+Vbattery a 0 9
+Ca a 0 250u
+Rrail a b 2.2k
+Cb b 0 100u
+
+* Input pot, Q9 shunt and Q1/Q2 Darlington emitter follower.
+Rsrc src in {source_ohms}
+Rpot in 0 50k
+Rin in in_cap 33k
+Cin in_cap fet_d 0.1u
+J9 fet_d fet_g fet_s J5458
+Rg control fet_g 1Meg
+R9ds fet_d fet_s 330k
+R9hi b fet_s 33k
+R9lo fet_s 0 120k
+C9 fet_s 0 10u
+C1 fet_d q1b 10n
+R1bias q12c q1b 2.7Meg
+R12load b q12c 3.3k
+Q1 q12c q1b q2b N5088
+Q2 q12c q2b q2e N5088
+R2base q2b q2e 100k
+R2emit q2e 0 4.7k
+R1feed q1b q2e 1Meg
+C1feed q1b q2e 680p
+Cmic q2e distance 2u
+Rmic distance mic 3.3k
+
+* Q3/Q4 gain stages and output coupling.
+Rdist distance q3in 4.7k
+C3in q3in q3b 2u
+R3load b q3c 22k
+R3bias q3c q3b 470k
+R3fb q3b q3e 120k
+C3fb q3b q3e 1n
+R3emit q3e 0 330
+Q3 q3c q3b q3e N5088
+C4in q3c q4b 2u
+R4load a q4c 22k
+R4bias q4c q4b 1Meg
+R4fb q4b q4e 220k
+R4emit q4e 0 680
+Q4 q4c q4b q4e N5088
+C8in q4c q8b 2u
+R8load a q8c 10k
+R8bias q8c q8b 680k
+R8fb q8b q8e 150k
+R8emit q8e 0 2.2k
+Q8 q8c q8b q8e N5088
+Caux q8c aux 5u
+
+* Q5 phase splitter, Q6/Q7 full-wave charge and Q9 control.
+C5in q4c q5b 2u
+R5hi a q5b 470k
+R5lo q5b 0 180k
+R5load a q5c 10k
+R5emit q5e 0 10k
+Q5 q5c q5b q5e N5088
+C6in q5c q6b 2u
+C7in q5e q7b 2u
+R6base a q6b 47k
+R7base a q7b 47k
+R6emit a q6e 39
+R7emit a q7e 39
+Q6 control q6b q6e P593
+Q7 control q7b q7e P593
+Cdet control 0 2u
+Rdet control 0 1Meg
+
+* Nominal model parameters. Q9 VTO and PNP parameters are provisional.
+.model N5088 NPN(IS=6e-15 BF=600 VAF=80 IKF=.03 BR=4 CJE=12p CJC=4p TF=.6n TR=50n)
+.model P593 PNP(IS=8e-15 BF=120 VAF=45 IKF=.02 BR=3 CJE=15p CJC=6p TF=1n TR=60n)
+.model J5458 NJF(VTO=-2 BETA=.001 LAMBDA=.005 RD=10 RS=10 CGS=5p CGD=4p IS=1e-14)
