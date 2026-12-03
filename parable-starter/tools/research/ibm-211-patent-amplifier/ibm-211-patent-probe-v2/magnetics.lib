@@ -1,0 +1,15 @@
+* Referred equivalent of two windings: LPRI=LP, LSEC=LP/N^2, M=K*LP/N.
+* Current is an odd, monotone function of flux linkage, so stored energy is
+* bounded below. The differential core inductance tends to RATIO*Lm well
+* past the knee. No hysteresis, remanence, eddy current or thermal state.
+.func positive(x,w) {0.5*(x+sqrt(x*x+w*w))}
+.subckt tcore p pn s sn fl params: lp=1 n=1 k=.994 knee=.02 width=.002 ratio=.13 sat=1
+.param lm={k*k*lp} nt={k*n}
+Lleak p core {lp-lm}
+Esecout vx sn core pn {1/nt}
+Vsense vx s 0
+Freflect core pn Vsense {1/nt}
+Gflux 0 fl core pn 1
+Cflux fl 0 1
+Bmag core pn I={ (v(fl) + sat*(1/ratio-1)*(positive(v(fl)-knee,width)-positive(-v(fl)-knee,width))) / lm }
+.ends tcore

@@ -1,0 +1,183 @@
+{
+  "fixtures": {
+    "2N270_IC_at_VEB_0p19_VEC_6p7_A": 0.02059341710965,
+    "2N176_IC_at_VEB_0p24_VEC_13p7_A": 0.5058975420559,
+    "2N176_operating_point_DC_beta": 72.95486791060507,
+    "2N176_short_BE_breakdown_at_point_33A_V": 30.0,
+    "2N176_short_BE_current_at_30V_A": 0.3355828964462
+  },
+  "linear_reference_rms_delta": 0.00042663410917861624,
+  "halved_timestep_rms_delta": 0.0013999825604370454,
+  "runs": {
+    "baseline-30mV-96000Hzmax": {
+      "input_rms_mV": 30,
+      "output_rms_V": 4.024311834445248,
+      "output_peak_V": 16.61393613542168,
+      "head_rms_V": 0.031877185740922256,
+      "T3_reverse_VCE_peak_V": 63.18468594961724,
+      "T3_reverse_VCB_peak_V": 62.96640719382231,
+      "T3_CE_breakdown_peak_A": 0.0,
+      "T3_CE_breakdown_fraction_over_1mA": 0.0,
+      "primary_flux_linkage_abs_peak_Vs": [
+        0.0,
+        0.0
+      ],
+      "fraction_past_core_knee": [
+        0.0,
+        0.0
+      ]
+    },
+    "linear_equivalent-30mV-96000Hzmax": {
+      "input_rms_mV": 30,
+      "output_rms_V": 4.024368071102181,
+      "output_peak_V": 16.61720592263555,
+      "head_rms_V": 0.03188182746412485,
+      "T3_reverse_VCE_peak_V": 63.172758078888364,
+      "T3_reverse_VCB_peak_V": 62.95446995847851,
+      "T3_CE_breakdown_peak_A": 0.0,
+      "T3_CE_breakdown_fraction_over_1mA": 0.0,
+      "primary_flux_linkage_abs_peak_Vs": [
+        0.01158817211295031,
+        0.03685868519087054
+      ],
+      "fraction_past_core_knee": [
+        0.6369583333333333,
+        0.06427777777777778
+      ]
+    },
+    "iron-30mV-96000Hzmax": {
+      "input_rms_mV": 30,
+      "output_rms_V": 4.119507577205851,
+      "output_peak_V": 20.00888479537389,
+      "head_rms_V": 0.03286183818146164,
+      "T3_reverse_VCE_peak_V": 84.53816466582794,
+      "T3_reverse_VCB_peak_V": 84.32736279492383,
+      "T3_CE_breakdown_peak_A": 0.0,
+      "T3_CE_breakdown_fraction_over_1mA": 0.0,
+      "primary_flux_linkage_abs_peak_Vs": [
+        0.005819067764838821,
+        0.03029132023172049
+      ],
+      "fraction_past_core_knee": [
+        0.2470138888888889,
+        0.08965972222222222
+      ]
+    },
+    "germanium-30mV-96000Hzmax": {
+      "input_rms_mV": 30,
+      "output_rms_V": 4.273355115559191,
+      "output_peak_V": 19.12987136235461,
+      "head_rms_V": 0.03356300733599851,
+      "T3_reverse_VCE_peak_V": 71.066100894388,
+      "T3_reverse_VCB_peak_V": 71.1553247661559,
+      "T3_CE_breakdown_peak_A": 0.0,
+      "T3_CE_breakdown_fraction_over_1mA": 0.0,
+      "primary_flux_linkage_abs_peak_Vs": [
+        0.01345775850839553,
+        0.04977863163013974
+      ],
+      "fraction_past_core_knee": [
+        0.8015347222222222,
+        0.16948611111111112
+      ]
+    },
+    "avalanche-30mV-96000Hzmax": {
+      "input_rms_mV": 30,
+      "output_rms_V": 3.793077831553543,
+      "output_peak_V": 6.836702017787331,
+      "head_rms_V": 0.029415471086973313,
+      "T3_reverse_VCE_peak_V": 29.44526103592671,
+      "T3_reverse_VCB_peak_V": 38.56630637883427,
+      "T3_CE_breakdown_peak_A": 0.171821923819266,
+      "T3_CE_breakdown_fraction_over_1mA": 0.2519236111111111,
+      "primary_flux_linkage_abs_peak_Vs": [
+        0.01336011997953119,
+        0.04650815215747006
+      ],
+      "fraction_past_core_knee": [
+        0.7766736111111111,
+        0.2442013888888889
+      ]
+    },
+    "combined-30mV-96000Hzmax": {
+      "input_rms_mV": 30,
+      "output_rms_V": 3.6844241357327894,
+      "output_peak_V": 7.172805148004301,
+      "head_rms_V": 0.028734494233271395,
+      "T3_reverse_VCE_peak_V": 29.962781479612485,
+      "T3_reverse_VCB_peak_V": 44.731050739960665,
+      "T3_CE_breakdown_peak_A": 0.3159731118222453,
+      "T3_CE_breakdown_fraction_over_1mA": 0.2541597222222222,
+      "primary_flux_linkage_abs_peak_Vs": [
+        0.006468644934418668,
+        0.03293195390955352
+      ],
+      "fraction_past_core_knee": [
+        0.3113263888888889,
+        0.2831388888888889
+      ]
+    },
+    "baseline-3mV-96000Hzmax": {
+      "input_rms_mV": 3,
+      "output_rms_V": 3.3749783379082907,
+      "output_peak_V": 12.63892702560133,
+      "head_rms_V": 0.025364382182476636,
+      "T3_reverse_VCE_peak_V": 51.77629519705443,
+      "T3_reverse_VCB_peak_V": 51.585265224304756,
+      "T3_CE_breakdown_peak_A": 0.0,
+      "T3_CE_breakdown_fraction_over_1mA": 0.0,
+      "primary_flux_linkage_abs_peak_Vs": [
+        0.0,
+        0.0
+      ],
+      "fraction_past_core_knee": [
+        0.0,
+        0.0
+      ]
+    },
+    "combined-3mV-96000Hzmax": {
+      "input_rms_mV": 3,
+      "output_rms_V": 3.1715832626636193,
+      "output_peak_V": 6.878899938999183,
+      "head_rms_V": 0.023858547648306083,
+      "T3_reverse_VCE_peak_V": 29.782126984326172,
+      "T3_reverse_VCB_peak_V": 32.07549795868658,
+      "T3_CE_breakdown_peak_A": 0.255392644569838,
+      "T3_CE_breakdown_fraction_over_1mA": 0.16434722222222223,
+      "primary_flux_linkage_abs_peak_Vs": [
+        0.005402844054212236,
+        0.0319368621807401
+      ],
+      "fraction_past_core_knee": [
+        0.04822916666666666,
+        0.421625
+      ]
+    },
+    "combined-30mV-192000Hzmax": {
+      "input_rms_mV": 30,
+      "output_rms_V": 3.6844823869691745,
+      "output_peak_V": 7.172689255987876,
+      "head_rms_V": 0.02873552990986428,
+      "T3_reverse_VCE_peak_V": 29.9626723010719,
+      "T3_reverse_VCB_peak_V": 44.40853833421625,
+      "T3_CE_breakdown_peak_A": 0.3158252673543984,
+      "T3_CE_breakdown_fraction_over_1mA": 0.2538402777777778,
+      "primary_flux_linkage_abs_peak_Vs": [
+        0.006468182525907886,
+        0.03292971916927452
+      ],
+      "fraction_past_core_knee": [
+        0.3113611111111111,
+        0.28307638888888886
+      ]
+    }
+  },
+  "audition_order": [
+    "baseline-30mV",
+    "iron-30mV",
+    "germanium-30mV",
+    "avalanche-30mV",
+    "combined-30mV",
+    "combined-3mV"
+  ]
+}

@@ -1,0 +1,14 @@
+* Period RCA surrogate transistors. See README for anchors and uncertainties.
+* Effective output-device breakdown current is between emitter and collector.
+* Its knee is anchored to the manufacturer's base/emitter-short test.
+* Bias-dependent avalanche multiplication and damage are outside this model.
+.func reverse_exp(x,knee,width) {exp(min((max(x,0)-knee)/width,5.0))-exp(-knee/width)}
+.model small_ge PNP (IS=6e-7 BF=43 IKF=.03 VAF=38 ISE=5e-9 NE=1.7 ISC=6e-8 NC=1.8 RB=15 RC=2.2 RE=1.1 CJE=80p CJC=45p TF=240n TR=2u EG=.67 XTI=3)
+.model driver_ge PNP (IS=1.68e-5 BF=101 IKF=.37 VAF=41 ISE=3e-8 NE=1.7 ISC=3e-7 NC=1.8 RB=12 RC=1.5 RE=.32 CJE=150p CJC=100p TF=450n TR=3u EG=.67 XTI=3)
+.model power_ge PNP (IS=1.4m BF=61 IKF=1.08 VAF=40 ISE=2e-7 NE=1.7 ISC=2e-6 NC=1.7 RB=0 RC=.22 RE=.034 CJE=650p CJC=490p TF=1.9u TR=11u EG=.67 XTI=3)
+.subckt power176 c b e av params: breakdown=1
+Rbase b bi 10.1
+Qpower c bi e power_ge
+Bce e av I={breakdown*.33*reverse_exp(v(e,c),30,.85)}
+Vaval av c 0
+.ends power176

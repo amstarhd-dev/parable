@@ -1,0 +1,66 @@
+IBM US3417202A Fig. 4 voice record amplifier, exploratory
+Ainput %vd([source 0]) drive
+.model drive filesource(file="guitar.dat" amploffset=[0] amplscale=[1])
+Rsource source mic 180
+Cin mic b1 5u
+V10 v10 0 -10
+V11 v11 0 -11
+Rfeed v10 v1 1k
+Cfeed v1 0 50u
+R1bias v1 b1 47k
+R1low b1 0 10k
+R1c v1 c1 6.8k
+R1e e1 0 3.3k
+C1e e1 0 50u
+Q1 c1 b1 e1 PNPsmall
+C1out c1 pots 5u
+* 50% electrical position of active record control, other wiper unloaded.
+Rplay_unused pots 0 10k
+Rrecord_upper pots rec 5k
+Rrecord_lower rec 0 5k
+C2in rec b2 5u
+R2bias v10 b2 22k
+R2low b2 0 4.7k
+R2e e2 0 330
+C2e e2 0 150u
+Q2 c2 b2 e2 PNPsmall
+* PBK-1 at rest closes the primary to T2.
+C2feedback c2 cf 5n
+R2feedback cf b2 51k
+Rinterpri v10 interpri 50
+Linterpri interpri c2 {INTER_LP}
+Lintersec interref intersec {INTER_LP/(INTER_N*INTER_N)}
+Rintersec intersec b3 3
+Kinter Linterpri Lintersec 0.994
+Rbiashigh v11 interref 390
+Rbiaslow interref 0 27
+Cbias interref e3 150u
+Q3 c3 b3 e3 PNPout
+R3e e3 0 2.7
+Routpri v11 outpri 11
+Loutpri outpri c3 {OUT_LP}
+Loutsec 0 outsec {OUT_LP/(OUT_N*OUT_N)}
+Routsec outsec tap 0.25
+Koutput Loutpri Loutsec 0.994
+* Record contacts connect green tap to R27 and pre-emphasis.
+Rrecordload tap 0 27
+Rpre1 tap pre 6.8k
+Rpre2 pre head 15k
+Cpre pre head 5n
+* Resistive placeholder for head. Audition is from output transformer tap.
+Rhead head 0 160
+.model PNPsmall PNP(IS={SMALL_IS} BF={SMALL_BF} BR=5 VAF=40 RB=20 RC=3 RE=0.8 CJE=60p CJC=30p TF=250n TR=2u)
+.model PNPout PNP(IS={OUT_IS} BF={OUT_BF} BR=5 VAF=35 RB=3 RC=0.7 RE=0.15 CJE=250p CJC=150p TF=600n TR=5u)
+.options reltol=0.0005 method=gear
+.control
+set noaskquit
+op
+print v(c1) v(e1) v(c2) v(e2) v(c3) v(e3) v(b3)
+tran 20.833333u STOP_TIME 0 MAX_STEP
+linearize v(tap) v(head) v(c1) v(c2) v(c3)
+set wr_singlescale
+set numdgt=15
+wrdata result.dat v(tap) v(head) v(c1) v(c2) v(c3)
+quit
+.endc
+.end
