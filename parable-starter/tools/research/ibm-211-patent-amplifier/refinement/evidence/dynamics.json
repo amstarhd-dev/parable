@@ -1,0 +1,212 @@
+{
+  "attack-3mV": {
+    "pre_RMS_V": 0.5346312210014533,
+    "windows": [
+      {
+        "start_ms": 0,
+        "stop_ms": 5,
+        "output_rms_V": 3.644173097069128,
+        "T3_bias_cap_shift_V": 0.04280397059108634,
+        "T2_emitter_bias_shift_V": -0.0005369098333540823
+      },
+      {
+        "start_ms": 5,
+        "stop_ms": 15,
+        "output_rms_V": 3.5187065088112037,
+        "T3_bias_cap_shift_V": 0.01864995000400474,
+        "T2_emitter_bias_shift_V": -0.00022332817864523236
+      },
+      {
+        "start_ms": 15,
+        "stop_ms": 35,
+        "output_rms_V": 3.596114434242497,
+        "T3_bias_cap_shift_V": 0.022937055639607046,
+        "T2_emitter_bias_shift_V": -0.0006078984731217041
+      },
+      {
+        "start_ms": 35,
+        "stop_ms": 70,
+        "output_rms_V": 3.54625168886384,
+        "T3_bias_cap_shift_V": 0.023607858407332927,
+        "T2_emitter_bias_shift_V": -0.0006012650537359221
+      },
+      {
+        "start_ms": 100,
+        "stop_ms": 150,
+        "output_rms_V": 3.5714991164694685,
+        "T3_bias_cap_shift_V": 0.023957249988865947,
+        "T2_emitter_bias_shift_V": -0.00045619413794018016
+      },
+      {
+        "start_ms": 150,
+        "stop_ms": 175,
+        "output_rms_V": 0.9405668612505566,
+        "T3_bias_cap_shift_V": -0.003975526598470475,
+        "T2_emitter_bias_shift_V": 0.00012182648863223733
+      },
+      {
+        "start_ms": 175,
+        "stop_ms": 200,
+        "output_rms_V": 0.5345892119308299,
+        "T3_bias_cap_shift_V": -4.008428115123697e-05,
+        "T2_emitter_bias_shift_V": 0.00013850790245539812
+      },
+      {
+        "start_ms": 200,
+        "stop_ms": 250,
+        "output_rms_V": 0.5346568746316205,
+        "T3_bias_cap_shift_V": 6.396051835388938e-07,
+        "T2_emitter_bias_shift_V": 4.396064714806691e-05
+      },
+      {
+        "start_ms": 300,
+        "stop_ms": 350,
+        "output_rms_V": 0.5346491111781905,
+        "T3_bias_cap_shift_V": 2.0238960118934557e-08,
+        "T2_emitter_bias_shift_V": 1.3916551941939304e-06
+      }
+    ]
+  },
+  "attack-30mV": {
+    "pre_RMS_V": 0.5346312210014533,
+    "windows": [
+      {
+        "start_ms": 0,
+        "stop_ms": 5,
+        "output_rms_V": 4.15541601278585,
+        "T3_bias_cap_shift_V": -0.12947037659767976,
+        "T2_emitter_bias_shift_V": -0.02844502323389797
+      },
+      {
+        "start_ms": 5,
+        "stop_ms": 15,
+        "output_rms_V": 3.6619065341158463,
+        "T3_bias_cap_shift_V": -0.1601593219086551,
+        "T2_emitter_bias_shift_V": -0.096434524519601
+      },
+      {
+        "start_ms": 15,
+        "stop_ms": 35,
+        "output_rms_V": 3.671638988756769,
+        "T3_bias_cap_shift_V": -0.10909686791963172,
+        "T2_emitter_bias_shift_V": -0.1184306266727162
+      },
+      {
+        "start_ms": 35,
+        "stop_ms": 70,
+        "output_rms_V": 3.6616379013994362,
+        "T3_bias_cap_shift_V": -0.10787119585811225,
+        "T2_emitter_bias_shift_V": -0.11589050005642587
+      },
+      {
+        "start_ms": 100,
+        "stop_ms": 150,
+        "output_rms_V": 3.666351835733336,
+        "T3_bias_cap_shift_V": -0.10699929642238,
+        "T2_emitter_bias_shift_V": -0.11292423967744236
+      },
+      {
+        "start_ms": 150,
+        "stop_ms": 175,
+        "output_rms_V": 1.3940271883713908,
+        "T3_bias_cap_shift_V": -0.023932776584240922,
+        "T2_emitter_bias_shift_V": -0.019098643390087267
+      },
+      {
+        "start_ms": 175,
+        "stop_ms": 200,
+        "output_rms_V": 0.5357588956484274,
+        "T3_bias_cap_shift_V": -4.8790816358695865e-05,
+        "T2_emitter_bias_shift_V": 0.004954321980888299
+      },
+      {
+        "start_ms": 200,
+        "stop_ms": 250,
+        "output_rms_V": 0.5350248258427617,
+        "T3_bias_cap_shift_V": 2.2462037237935828e-05,
+        "T2_emitter_bias_shift_V": 0.0012943434461707426
+      },
+      {
+        "start_ms": 300,
+        "stop_ms": 350,
+        "output_rms_V": 0.5346397656235348,
+        "T3_bias_cap_shift_V": 1.0197182627735835e-06,
+        "T2_emitter_bias_shift_V": -6.374185780133601e-05
+      }
+    ]
+  },
+  "attack-300mV": {
+    "pre_RMS_V": 0.5346312210014533,
+    "windows": [
+      {
+        "start_ms": 0,
+        "stop_ms": 5,
+        "output_rms_V": 4.234369529033332,
+        "T3_bias_cap_shift_V": -0.25521931846058976,
+        "T2_emitter_bias_shift_V": -0.08235991586821156
+      },
+      {
+        "start_ms": 5,
+        "stop_ms": 15,
+        "output_rms_V": 3.7854807043609084,
+        "T3_bias_cap_shift_V": -0.38365058327751145,
+        "T2_emitter_bias_shift_V": -0.26209654462840604
+      },
+      {
+        "start_ms": 15,
+        "stop_ms": 35,
+        "output_rms_V": 3.827962708081328,
+        "T3_bias_cap_shift_V": -0.37280009730146113,
+        "T2_emitter_bias_shift_V": -0.3346859455766711
+      },
+      {
+        "start_ms": 35,
+        "stop_ms": 70,
+        "output_rms_V": 3.761322143317754,
+        "T3_bias_cap_shift_V": -0.36402448726230885,
+        "T2_emitter_bias_shift_V": -0.3422611227175518
+      },
+      {
+        "start_ms": 100,
+        "stop_ms": 150,
+        "output_rms_V": 3.7892889784208164,
+        "T3_bias_cap_shift_V": -0.3658487027612916,
+        "T2_emitter_bias_shift_V": -0.3394669146883533
+      },
+      {
+        "start_ms": 150,
+        "stop_ms": 175,
+        "output_rms_V": 1.7873994819404158,
+        "T3_bias_cap_shift_V": -0.028835596147765902,
+        "T2_emitter_bias_shift_V": -0.26143853416149687
+      },
+      {
+        "start_ms": 175,
+        "stop_ms": 200,
+        "output_rms_V": 0.5234258304734938,
+        "T3_bias_cap_shift_V": -0.028649779149606897,
+        "T2_emitter_bias_shift_V": 0.07379095737287567
+      },
+      {
+        "start_ms": 200,
+        "stop_ms": 250,
+        "output_rms_V": 0.5645262167715477,
+        "T3_bias_cap_shift_V": 0.0008740268311918375,
+        "T2_emitter_bias_shift_V": 0.018250282453285527
+      },
+      {
+        "start_ms": 300,
+        "stop_ms": 350,
+        "output_rms_V": 0.5367619398050375,
+        "T3_bias_cap_shift_V": 3.2927783315456205e-05,
+        "T2_emitter_bias_shift_V": -0.0054513700414575705
+      }
+    ]
+  },
+  "memory_and_loss": {
+    "relative_error": 0.28163036424967636,
+    "RMS_change_dB": -0.3078180537049475,
+    "RMS_equalized_relative_error": 0.2844659468056012,
+    "input": "first .98 s of the low-register riff at 30 mV RMS"
+  }
+}

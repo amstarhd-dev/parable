@@ -1,0 +1,16 @@
+Internal ctest changing into directory: /dev/shm/ibm211-baseline.HO6qG1/build
+Test project /dev/shm/ibm211-baseline.HO6qG1/build
+    Start  2: core_validation
+1/5 Test  #2: core_validation ..................   Passed    0.01 sec
+    Start 10: soundforge_utilities
+2/5 Test #10: soundforge_utilities .............   Passed    4.88 sec
+    Start 11: soundforge_registry
+3/5 Test #11: soundforge_registry ..............   Passed    0.29 sec
+    Start 12: soundforge_registry_negative
+4/5 Test #12: soundforge_registry_negative .....   Passed    0.89 sec
+    Start 13: labrat_output_preservation
+5/5 Test #13: labrat_output_preservation .......   Passed   84.23 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  90.30 sec

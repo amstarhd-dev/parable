@@ -1,0 +1,19 @@
+* Saturating gapped core. Lm + primary leakage exactly reproduces inherited
+* linear matrix for loss=0 and sat=0. Memory is a sensitivity fixture only.
+.func smoothp(x,w) {0.5*(x+sqrt(x*x+w*w))}
+.subckt core211 p pn s sn flux params: lp=1 n=1 k=.994 knee=.02 width=.002 ratio=.13 sat=1 hyst=0 loss=0
+.param lm={k*k*lp} nt={k*n}
+Lleak p cp {lp-lm}
+Esec vx sn cp pn {1/nt}
+Vsense vx s 0
+Freflect cp pn Vsense {1/nt}
+Gflux 0 flux cp pn 1
+Cflux flux 0 1
+* A smooth play element with dissipative evolution, enabled for one sensitivity
+* run. |flux-memory| times memory rate is nonnegative in either direction.
+Bflow 0 memory I={hyst*(smoothp(v(flux,memory)-.12*knee,.004*knee)-smoothp(-v(flux,memory)-.12*knee,.004*knee))/0.00005}
+Cmemory memory 0 1
+Rmemory memory 0 500
+Bmag cp pn I={(v(flux)+sat*(1/ratio-1)*(smoothp(v(flux)-knee,width)-smoothp(-v(flux)-knee,width))+.55*hyst*v(flux,memory))/lm}
+Bloss cp pn I={loss*v(cp,pn)/4000}
+.ends core211

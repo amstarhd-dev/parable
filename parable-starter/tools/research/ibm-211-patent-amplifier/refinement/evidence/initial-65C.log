@@ -1,0 +1,95 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: ibm us3417202a fig. 4 voice record amplifier, exploratory
+
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 65.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+source                                       0
+mic                                          0
+b1                                    -1.69166
+v10                                        -10
+v11                                        -11
+v1                                    -9.34755
+c1                                    -6.01855
+e1                                    -1.59483
+qc1                                   -6.01855
+qb1                                   -1.69166
+pots                                         0
+rec                                          0
+b2                                    -3.17516
+e2                                    -3.09135
+qc2                                   -9.51335
+qb2                                   -3.17516
+c2                                    -9.51335
+cf                                    -3.17516
+interpri                              -9.51335
+xinter.cp                             -9.51335
+xinter.vx                             -1.33613
+interref                              -1.33613
+intersec                              -1.33613
+fp2                                -0.00575163
+xinter.memory                                0
+l2                                    -1.33613
+b3                                    -1.41026
+e3                                    -1.55149
+qb3                                   -1.41026
+xq3.bi                                 -1.6598
+qc3                                   -4.40732
+ice                                   -4.40732
+icb                                   -4.40732
+ieb                                   -1.55149
+outpri                                -4.40732
+xout.cp                               -4.40732
+xout.vx                           -4.44089e-16
+c3                                    -4.40732
+outsec                            -4.44089e-16
+fp3                                 -0.0347202
+xout.memory                                  0
+l3                                -4.44089e-16
+tap                                -4.4001e-16
+pre                               -3.03759e-16
+head                               -3.2059e-18
+v.xout.vsense#branch              -6.93889e-18
+v.xinter.vsense#branch               0.0247073
+ladd3#branch                      -1.63167e-17
+l.xout.lleak#branch                  -0.599334
+ladd2#branch                         0.0247073
+l.xinter.lleak#branch              -0.00973309
+e.xout.esec#branch                 6.93889e-18
+e.xinter.esec#branch                -0.0247073
+vb3#branch                          -0.0247073
+vc3#branch                            0.599334
+vb2#branch                        -0.000365347
+vc2#branch                          0.00973309
+vb1#branch                        -6.27525e-06
+vc1#branch                         0.000489558
+v.xq3.veb#branch                             0
+v.xq3.vcb#branch                   4.50874e-15
+v.xq3.vce#branch                   4.30784e-15
+v11#branch                            0.624113
+v10#branch                           0.0106958
+ainput#branch_0_0                            0
+
+ Reference value :  4.74910e-02
+ Reference value :  8.68897e-02
+ Reference value :  1.34432e-01
+ Reference value :  1.75129e-01
+ Reference value :  2.18451e-01
+ Reference value :  2.51411e-01
+No. of Data Rows : 50654
+ngspice-44.2 done
+
+doAnalyses: TRAN:  Timestep too small; time = 0.258662, timestep = 6.51042e-18: trouble with power_v3-instance q.xq3.qpower
+
+
+tran simulation(s) aborted
