@@ -1,0 +1,15 @@
+* RCA 2N176 surrogate. Fit anchors are explicit in the fixture. These terminal
+* envelope branches are independent empirical terms, not separate measured
+* microscopic mechanisms. All branch currents return at device terminals.
+.func revlim(x, bv, w, ik) {ik*(exp(min((max(x,0)-bv)/w,5))-exp(-bv/w))}
+.model power_v3 PNP (IS={1.4m*IS_FACTOR} BF={61*BF_FACTOR} IKF=1.08 VAF=40 ISE=2e-7 NE=1.7 ISC={2e-6*LEAK_FACTOR} NC=1.7 RB=0 RC=.22 RE=.034 CJE=650p CJC=490p TF={1.9u*STORAGE} TR={11u*STORAGE} EG=.67 XTI=3)
+.subckt p176_v3 c b e ice icb ieb params: ce=1 cb=1 eb=1
+Rb b bi 10.1
+Qpower c bi e power_v3
+Bce e ice I={ce*revlim(v(e,c),VCE_KNEE,.85,.33)}
+Bcb bi icb I={cb*revlim(v(bi,c),VCB_KNEE,1.35,.005)}
+Beb bi ieb I={eb*revlim(v(bi,e),VEB_KNEE,.65,.01)}
+Vce ice c 0
+Vcb icb c 0
+Veb ieb e 0
+.ends p176_v3

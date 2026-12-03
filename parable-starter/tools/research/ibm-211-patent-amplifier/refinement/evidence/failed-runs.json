@@ -1,0 +1,4 @@
+{
+  "temperature_65C": "temperature_65C: doAnalyses: TRAN:  Timestep too small; time = 0.231521, timestep = 1.30208e-17: trouble with power_v3-instance q.xq3.qpower\n\n\ntran simulation(s) aborted\n",
+  "temperature_75C": "temperature_75C: doAnalyses: TRAN:  Timestep too small; time = 0.256585, timestep = 1.30208e-17: trouble with power_v3-instance q.xq3.qpower\n\n\ntran simulation(s) aborted\n"
+}
