@@ -1,0 +1,41 @@
+# THE DICTAATOR — BG 21 source-recovery checkpoint
+
+Status: **incomplete; source-backed transcription, not a validated circuit model or audition.** Founder-approved offline investigation; no product/DSP changes.
+
+## Primary sources
+- Karl-Heinz Geisthardt and Heinz Kosmehl, *Das Banddiktiergerät BG 21 „diktina“*, radio und fernsehen 3/1959 pp. 69–72, VEB Meßgerätewerk Zwönitz / Entwicklungsstelle Berlin. https://www.radiomuseum.org/dsp_multipage_pdf.cfm?pdf=rfe_3_59_web.pdf#page=1 (fig. 1; amplifier and supply discussion on printed pp. 71–72).
+- VEB Messgerätewerk Zwönitz, *Banddiktiergerät Diktina BG21 Bedienungsanweisung*, 1958. https://archive.org/details/vebmessgeraetewerkzwoenitzbanddiktiergeraetdiktinabg21bedienungsanweisung1958 . Original PDF retrieved and visually inspected: 21 PDF pages, archive metadata 600 ppi, SHA256 5a89b3c6984dd8b77c03eceb0c517ab234de9df8869ab56f0bb00e5417ae20e5. PDF p20 is the full foldout, PDF p14–16 are printed parts-table pages 14–16. Download directly from https://archive.org/download/vebmessgeraetewerkzwoenitzbanddiktiergeraetdiktinabg21bedienungsanweisung1958/VEB_Messgeraetewerk_Zwoenitz_Banddiktiergeraet_diktina_BG21_Bedienungsanweisung_1958.pdf . Redistribution rights not established; use source URL rather than publicly rehosting.
+- Alternate manual with apparent production revision note: https://www.manualslib.de/manual/1579568/Zw%C3%B6nitz-Diktina-Bg-21.html?page=19 ; OCR ambiguous; do not splice revisions.
+- Harald Schindler, *Tonbandgeräteproduktion im VEB Messgerätewerk Zwönitz*, Funkgeschichte 172 and 173 (2007), https://www.radiomuseum.org/lf/dwl/7939/fg_172_rm.pdf#page=12 and https://www.radiomuseum.org/lf/dwl/7939/fg_173_rm.pdf#page=22.
+
+## Native topology (verified against foldout and factory prose)
+One ECC83 (Rö1) and one ECC81 (Rö2). Recording and playback are **two configurations of the same three-stage amplifier**, not independent cascades. In playback Tr2 transforms the speech/listen head SH1 voltage to the first ECC83 grid. In recording the crystal microphone or switched telephone pickup Kl1 feeds it; RS1 switches input, grid-return reference and output. Rö1/1 plate load W3, cathode W2 bypassed by C2; C1 plate-to-ground; W4/C3 decouple its supply. C4 couples to W20 500k gain pot; C5 couples wiper into Rö1/2 grid. W5 grid return. Rö1/2 plate W9, C7 plate shunt, cathode W6/C6. C8 couples to Rö2/1 grid, W10 return; Sch1/1 mutes when transport disengaged. Rö2/1 cathode W11/C10; Tr3 primary plate-to-B+; grounded secondary feeds speaker Lt1 or headphone Kl2 in playback. In recording speaker is disconnected, secondary feeds W12 parallel C15 high-frequency emphasis, then C16 parallel Sp1 RF trap, then switched SH1 head. Exact contact routing needs second visual pass (foldout drawn in playback).
+
+Regulation is **not a voltage-regulated B+**: secondary audio drives W8/C14, Gr1 rectification, C13 and W23, W7 and C12. This applies signal-dependent grid bias to the first two stages through W1 and W5 in record mode; playback grid returns are grounded. Diode orientation and relay mapping require pin-level verification. The 1958 foldout shows W23 500k, C12/C13 0.5u each; W7 1M, implying a potentially slow envelope mechanism (not a measured response). No conventional negative-feedback loop is asserted.
+
+Rö2/2 oscillator: C18/C19, Sp2 coupled coil, W13 grid return, W14 cathode resistor, W15 large cathode return bypassed by RS1 in recording, C17 bias injection. Factory nominal oscillation ~40 kHz, inactive during playback. Erase is DC via LK1 in series with RS1 coil (relay inductance smooths erase current); transport Sch1/2 and C11 provide head demagnetization pulse at disengagement. Do not model tape saturation as recording amplifier saturation.
+
+Supply: Tr1 multi-voltage mains primary; 6.3V heater with W21 hum balance; 22V DC magnet/erase supply via Gr2 bridge. HT uses Gr3 selenium half-wave rectifier, C21, W17, C22, W18, C23. **Actual loaded B+ and winding voltages not obtained**; rectifier ratings are not operating voltages. Motor uses primary 220V tap. This is simulation-only research.
+
+## Transcription — 1958 manual pp14–16 and foldout
+Nominal W values, ohms unless noted:
+W1 200k; W2 3k; W3 250k; W4 25k; W5 1M; W6 3k; W7 1M; W8 2k; W9 250k; W10 1M; W11 300; W12 800; W13 20k; W14 250; W15 100k; W16 50; W17 500; W18 4k; W20 500k pot with Sch2; W21 100 wirewound balance pot; W22 700k; W23 500k (foldout). W19 absent from this revision. Fixed resistors generally ±10% per table. W3/4/9/16/17/22/23 0.25 W apparent; W18 1 W; W13 0.05 W; others generally 0.1 W.
+Capacitances:
+C1 100p; C2 25u/6V; C3 8u/500V; C4 2500p (foldout 500V; parts list conflicting part-code/rating); C5 1000p (parts list part-code conflict); C6 25u/6V; C7 100p/500V; C8 2500p/500V; C10 25u/6V; C11 0.25u/125V; C12 C13 each 0.5u/160V; C14 0.025u; C15 0.25u/125V; C16 0.01u; C17 5000p; C18 C19 2500p; C20 0.5u/1000V per list (motor); C21 0.01u/700V; C22 16u/500V; C23 32u/500V; C24 100u/30V; C25 250u/30V; C26 5000p/700V; C27 100u/30V; C28 5000p/700V. C9 absent. 
+Gr1 OA642/II germanium; Gr2 B20-15/0.3 selenium bridge; Gr3 E300-112/0.04 selenium half-wave. Tr1 0460.999-10159 Bv(4); Tr2 0450.999-10015 Bv(4); Tr3 0452.999-10043 Bv(4); Sp1 0444.999-10052 Bv(4); Sp2 0444.999-70066 Bv(4); Dr1 compensation coil 0458.999-90032 Bv(4); SH1 8441.012-00001 K(5); LK1 8441.014-00001 K(5); Lt1 P65 1W; RS1 8433.011-01052(4).
+
+## Uncertainty / release gate
+- Need transformer winding ratio/taps, inductances, copper resistances, loaded HT and selenium I-V before a quantitative operating point can be called authentic.
+- Need SH1 impedance vs frequency, Dr1 and Sp1/Sp2 parameters; pot taper and nominal marked position; exact microphone impedance/sensitivity. Published complete recorder speech bandwidth 500 Hz–3.5 kHz ±5 dB is not an electronic EQ curve.
+- Need verified ECC83/ECC81 grid-current models, OA642/II forward and leakage characteristics, and documented permissible plate dissipation. Do not tune arbitrary transformer saturation/failure.
+- Need independent tracing of RS1 contact states and diode polarity; separate article vs manual revision. No executable SPICE or fake audition emitted pending those gates.
+- Test plan: log full DC OP and dissipation in playback/record, coherent sinusoidal sweep by frequency and input voltage, gain compression, THD harmonics, two-tone IMD, burst recovery including regulated grid voltages and coupling cap charges; compare isolated HF oscillator interaction only when magnetic parameters available. Use original recorded guitar DI if available; otherwise label synthetic excitation. Save raw fixed gain and RMS-only matched WAVs, no cabinet/EQ. Quantify peak, RMS, crest, DC, matching factors and solver convergence. Distinguish native overload from outside-rating conditions.
+
+## IBM comparator (untouched)
+Pinned existing research branch at f40200e553d65cd17f416c8cfa6a1db6cf7862e2. Original WAVs and ZIP: https://github.com/amstarhd-dev/parable/tree/f40200e553d65cd17f416c8cfa6a1db6cf7862e2/parable-starter/tools/research/ibm-211-patent-amplifier/refinement/listening . Use these byte-for-byte; no merge, modification or reproduction claimed.
+
+## BG25 secondary
+Distinguish BG25 prototype (completion report 1957-12-31; not series built) and transistorized BG25-1 shown 1960. Schindler 173 p86 documents distinction and political criticism of BG21. Contemporary fair report https://www.tiffe.de/Robotron/Zeitungen/NTB/NTB%201960-05.pdf#page=4 confirms transistor/printed circuit construction. https://www.radiomuseum-bocket.de/wiki/index.php?title=Messger%C3%A4tewerk_Zw%C3%B6nitz_Diktierger%C3%A4t_BG25 has a documentation inquiry, not a downloadable schematic. No inquiry sent. Worth future archival recovery; no sonic verdict.
+
+## Assessment
+Historical candidate is unusually strong because output-derived automatic grid regulation was deliberately designed to suppress differences in speech loudness. Possible overload behavior (bias shift, asymmetric clipping, recovery) is a hypothesis, not an audition result. Keep candidate in research, not approved drive roster. No numerical nonlinear results, guitar WAVs or rendering ZIP; no host build/testing or CPU/memory/real-hardware measurements performed. No production files altered.
