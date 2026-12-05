@@ -93,6 +93,14 @@ The sustained-chord phrase with its lead-in and decay, cut at 3.61 s before the 
 - [Dry sustained chords](listening/sustained-chords-dry.wav)
 - [BG 21 sustained chords at 0.3 mV and 270 V HT](listening/sustained-chords-bg21-0p3mV.wav)
 
+### Higher-input comparison
+
+The same 3.61-second excerpt from the 3, 30, and 300 mV renders. A constant gain per file matches RMS to -30.54 dBFS over the 0.16–3.11 s phrase. The simulated breakup and dropouts are retained.
+
+- [3 mV RMS matched](listening/sustained-chords-bg21-3mV-matched.wav)
+- [30 mV RMS matched](listening/sustained-chords-bg21-30mV-matched.wav)
+- [300 mV RMS matched](listening/sustained-chords-bg21-300mV-matched.wav)
+
 ## Full listening set
 
 [Download the ZIP](bg21-scenario-listening.zip) for all WAVs, exact input excerpts,
