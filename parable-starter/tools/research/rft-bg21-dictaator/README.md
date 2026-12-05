@@ -1,6 +1,6 @@
 # THE DICTAATOR — BG 21 electrical research
 
-**Status: provisional electrical scenarios.** Factory topology and service test points are traced. Model fidelity and the drive decision remain open.
+**Provisional electrical scenarios.** Factory topology and service test points are traced. Model fidelity and the drive decision remain open.
 
 ## Primary sources
 - Karl-Heinz Geisthardt and Heinz Kosmehl, *Das Banddiktiergerät BG 21 „diktina“*, radio und fernsehen 3/1959 pp. 69–72, VEB Meßgerätewerk Zwönitz / Entwicklungsstelle Berlin. https://www.radiomuseum.org/dsp_multipage_pdf.cfm?pdf=rfe_3_59_web.pdf#page=1 (fig. 1; amplifier and supply discussion on printed pp. 71–72).
@@ -34,7 +34,7 @@ The netlist models the three shared amplifier stages in active record and playba
 | R, C and relay routing | Based on the 1958 foldout. Fixed active mode. See the source audit for the later changes and exact relay mapping. The service audio fixtures add W19 and optionally substitute the change-note values for W7/W19. |
 | HT | An ideal source at C23, centered on the 300 V later service annotation and swept to 270/330 V. No rectifier law, ripple, sag or measured 1958 rail. |
 | Tubes | The plate-current law uses RFT's typical Ia, gm and mu at 250 V and approximately −2 V. It tapers at small plate voltages with an assumed 5 V knee and includes RFT interelectrode-capacitance anchors. The grid-current model uses the published onset point with an assumed large-signal law. |
-| Tr3 | Linear coupled sections with a nominal 24 H primary, 2.5 kΩ primary DCR, 0.995 coupling and 50:1/8:1 primary-to-tap ratios. The values are scenario inputs. Core saturation, frequency-dependent losses and DC-bias effects are open. |
+| Tr3 | Linear coupled sections with a nominal 24 H primary, 2.5 kΩ primary DCR, 0.995 coupling and 50:1/8:1 primary-to-tap ratios. The values and winding polarity are scenario inputs. Core saturation, frequency-dependent losses and DC-bias effects are open. |
 | SH1 and Tr2 | Nominal series head 100 Ω / 40 mH. Tr2 0.2 H nominal primary, 1:18 winding ratio and 30 Ω / 1 kΩ series resistances. Playback speaker represented by 4 Ω. No measured impedances. |
 | W20 and transducers | Nominal electrical wiper fraction 0.25, with no calibrated dial taper. The mic uses 1 nF series capacitance. Both are varied in the runner. |
 | AVC and RF isolation | The OA642/II substitution is a germanium diode scenario, with a decade variation of saturation current in both directions. The Sp1 LC branch is tuned to the documented approximate oscillator frequency. RF generation, core demagnetization and erase are outside the simulation. |
@@ -43,19 +43,19 @@ The primary qualification gate is one revision-matched bench trace with loaded H
 
 ## Reproduce
 
-Run from this directory with Python 3, NumPy, SciPy and ngspice with the XSPICE `filesource` analog code model. Use an unused output directory. The reference archive is pinned by SHA-256.
+Run from this directory with Python 3, NumPy, SciPy and ngspice with the XSPICE `filesource` analog code model. Use an unused output directory. The runner checks the original input manifest and WAV hashes.
 
 ```bash
 curl -fL -o ibm-211-reference.zip \
   https://raw.githubusercontent.com/amstarhd-dev/parable/f40200e553d65cd17f416c8cfa6a1db6cf7862e2/parable-starter/tools/research/ibm-211-patent-amplifier/refinement/ibm-211-refinement-auditions.zip
-python3 run.py /tmp/bg21-results --ibm-zip ibm-211-reference.zip --jobs 2
+python3 run.py /tmp/bg21-results --input-zip ibm-211-reference.zip --jobs 2
 ```
 
-Use `--measure-only` to run the electrical cases without the reference archive. For an extracted ngspice package, set `NGSPICE_ANALOG_MODEL` to the absolute path of its `analog.cm`. The runner saves exact generated decks and logs, reports source and PCM hashes, and rejects clipped PCM, incomplete samples or a failed convergence gate.
+The BG 21 listening ZIP also works as `--input-zip` for offline replay. Use `--measure-only` to run the electrical cases without the reference archive. For an extracted ngspice package, set `NGSPICE_ANALOG_MODEL` to the absolute path of its `analog.cm`. The runner saves exact generated decks and logs, reports source and PCM hashes, and rejects clipped PCM, incomplete samples or a failed convergence gate.
 
 ## IBM 211 comparison
 
-The input timing and RMS calibration track the four original excerpts in the pinned IBM pack. BG 21 and IBM use different circuit input impedances, readout nodes and PCM conversion gains. Electrical RMS matching within each set preserves its internal volume comparison. For comparison by ear across sets, use the matched files and account for their separately published RMS targets. [Original IBM WAVs](https://github.com/amstarhd-dev/parable/blob/f40200e553d65cd17f416c8cfa6a1db6cf7862e2/parable-starter/tools/research/ibm-211-patent-amplifier/refinement/AUDITIONS.md) · [Original IBM ZIP](https://raw.githubusercontent.com/amstarhd-dev/parable/f40200e553d65cd17f416c8cfa6a1db6cf7862e2/parable-starter/tools/research/ibm-211-patent-amplifier/refinement/ibm-211-refinement-auditions.zip)
+The input timing and RMS calibration track the four original excerpts in the pinned IBM pack. The BG 21 ZIP includes the published fixed and matched IBM 211 recordings for the 30 mV and lower-stress 0.3 mV cases, byte-for-byte. BG 21 and IBM use different circuit input impedances, readout nodes and PCM conversion gains. Electrical RMS matching within each set preserves its internal volume comparison. For comparison by ear across sets, use the matched files and account for their separately published RMS targets. [Original IBM WAVs](https://github.com/amstarhd-dev/parable/blob/f40200e553d65cd17f416c8cfa6a1db6cf7862e2/parable-starter/tools/research/ibm-211-patent-amplifier/refinement/AUDITIONS.md) · [Original IBM ZIP](https://raw.githubusercontent.com/amstarhd-dev/parable/f40200e553d65cd17f416c8cfa6a1db6cf7862e2/parable-starter/tools/research/ibm-211-patent-amplifier/refinement/ibm-211-refinement-auditions.zip)
 
 ## BG 25 and BG 25-1
 

@@ -20,7 +20,14 @@ HERE = Path(__file__).resolve().parent
 RATE = 48_000
 INPUT_RATE = 24_000
 IBM_ZIP_HASH = "4cf55fee809ed4088dafc8379dc56c52e3ee4aea2620ea06794a318d82691997"
+INPUT_MANIFEST_HASH = "617c3c7d8968ecd7c875b77b316347cf74b94c0f720ab34f71513bf449ae0bb7"
 EXCERPTS = ("sustained-chords", "palm-muted-low-notes", "low-register-riff", "dynamic-picking")
+IBM_WAVS = {
+    "03-refined-30mV-fixed.wav": "6be705ff69e710724ced4f618d2dba8d7c84f0007b05a4f418e3ae998dcce7fe",
+    "03-refined-30mV-matched.wav": "bfb94d74532983b654c510419f8506d90750c4ecd9d91981b86fd4a2d21c0300",
+    "04-lower-stress-0p3mV-fixed.wav": "a016da8839ba1b37840b3df629bc62499be9a07ba0aa81845a9b224ccff20385",
+    "04-lower-stress-0p3mV-matched.wav": "1df2283941d89a1a664e8537f0254ea771eb8c27a110c2b80ed79a08f6107383",
+}
 FILE_SOURCE = """A_SRC %vd([src 0]) INPUT_AUDIO
 .model INPUT_AUDIO filesource(file="drive.dat" amploffset=[0] amplscale=[1] amplstep=false)
 """
@@ -86,7 +93,7 @@ def solve(spice, directory, columns):
         (directory / "spinit").write_text("codemodel ./analog.cm\nset num_threads=1\n")
         env["SPICE_SCRIPTS"] = str(directory)
     result = subprocess.run([spice, "-n", "-b", "case.cir"], cwd=directory, text=True,
-                            env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=480)
+                            env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900)
     (directory / "ngspice.log").write_text(result.stdout)
     path = directory / "trace.dat"
     lower = result.stdout.lower()
@@ -182,10 +189,11 @@ def tone_record(d, hz, level):
 
 
 def input_audio(path):
-    if digest(path) != IBM_ZIP_HASH:
-        raise ValueError("incorrect pinned IBM source archive")
     with zipfile.ZipFile(path) as archive:
-        manifest = json.loads(archive.read("inputs/input_manifest.json"))
+        raw_manifest = archive.read("inputs/input_manifest.json")
+        if hashlib.sha256(raw_manifest).hexdigest() != INPUT_MANIFEST_HASH:
+            raise ValueError("unexpected pinned guitar-input manifest")
+        manifest = json.loads(raw_manifest)
         segments = [np.zeros(round(0.16*INPUT_RATE))]
         position = len(segments[0])
         timeline = {}
@@ -241,11 +249,12 @@ def main():
     parser.add_argument("--ngspice", default="ngspice")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--measure-only", action="store_true")
-    parser.add_argument("--ibm-zip", type=Path, help="pinned, read-only IBM reference ZIP")
+    parser.add_argument("--input-zip", "--ibm-zip", type=Path,
+                        help="pinned IBM archive or BG 21 archive with the same exact inputs")
     args = parser.parse_args()
     spice = shutil.which(args.ngspice)
-    if not args.measure_only and not args.ibm_zip:
-        parser.error("--ibm-zip is required for the same-input listening pack")
+    if not args.measure_only and not args.input_zip:
+        parser.error("--input-zip is required for the same-input listening pack")
     if not spice or args.jobs < 1:
         parser.error("ngspice is required and --jobs must be positive")
     spice = str(Path(spice).resolve())
@@ -280,9 +289,12 @@ def main():
         "mic_low": {"mic_c": 0.5e-9}, "mic_high": {"mic_c": 2e-9},
         "grid_low": {"grid_rs": 33000}, "grid_high": {"grid_rs": 330000},
         "service": {"w19": 2e6}, "service_change": {"w19": 3e6, "w7": 3e6},
-        "playback": {"mode": "playback"}, "fine": {"step": 4e-6},
+        "fine": {"step": 4e-6},
     }.items():
         cases[name] = ("V_SRC src 0 SIN(0 0.03 1000)", 1.4, changes)
+    cases["playback"] = ("V_SRC src 0 SIN(0 0.00003 1000)", 1.4,
+                         {"mode": "playback", "ht_v": 270})
+    cases["fine_driven"] = ("V_SRC src 0 SIN(0 0.3 1000)", 1.4, {"step": 4e-6})
     cases["imd"] = ("B_SRC src 0 V=0.015*(sin(6283.185307179586*time)"
                     "+sin(7539.822368615503*time))", 1.4, {})
     burst = ("V_ENV env 0 PWL(0 0 0.2 0 0.201 1 0.8 1 0.801 0 3 0)\n"
@@ -291,15 +303,18 @@ def main():
     cases["burst_avc_off"] = (burst, 3, {"detector": False})
 
     if not args.measure_only:
-        guitar, timeline = input_audio(args.ibm_zip)
+        guitar, timeline = input_audio(args.input_zip)
+        audio_settings = {}
         for name, level, changes in (
+            ("record-low-rail", 0.0003, {"ht_v": 270}),
             ("record-low", 0.003, {}), ("record-30mV", 0.03, {}),
-            ("record-driven", 0.3, {}), ("record-driven-avc-off", 0.3, {"detector": False}),
+            ("record-driven", 0.3, {}),
             ("record-service-30mV", 0.03, {"w19": 2e6}),
-            ("playback-head-emf", 0.003, {"mode": "playback"}),
+            ("playback-head-emf", 0.00003, {"mode": "playback", "ht_v": 270}),
         ):
             cases[name] = (FILE_SOURCE, (len(guitar)-1)/INPUT_RATE,
                            changes | {"audio": guitar*level, "step": 8e-6})
+            audio_settings[name] = {"input_rms_v_per_excerpt": level} | changes
 
     def run(item):
         name, (source, duration, changes) = item
@@ -320,6 +335,10 @@ def main():
         if name.startswith("tone_"):
             _, freq, level = name.split("_")
             tones[name] = tone_record(data, int(freq), float(level))
+        elif name == "fine_driven":
+            tones[name] = tone_record(data, 1000, 0.3)
+        elif name == "playback":
+            tones[name] = tone_record(data, 1000, 0.00003)
         elif name not in ("imd", "burst", "burst_avc_off") and not name.startswith(("record-", "playback-")):
             tones[name] = tone_record(data, 1000, 0.03)
     imd = traces["imd"]["mon_tap"][-RATE//5:]
@@ -342,12 +361,16 @@ def main():
     if convergence > 0.01:
         raise RuntimeError(f"nominal transient convergence failed ({convergence:.4g})")
 
+    driven = traces["tone_1000_0.3"]["mon_tap"][-RATE//5:]
+    driven_fine = traces["fine_driven"]["mon_tap"][-RATE//5:]
+    driven_convergence = rms(driven-driven_fine)/rms(driven_fine)
     info = dict(spice=subprocess.check_output([spice, "-v"], text=True).splitlines()[1].strip(),
                 parameters=PARAMS, operating_points=points, tones=tones,
                 imd_monitor_peaks_v=spectra,
                 imd3_percent=100*math.hypot(spectra["800"], spectra["1400"])
                 /math.hypot(spectra["1000"], spectra["1200"]),
-                burst=recoveries, timestep_relative_rms_delta=convergence)
+                burst=recoveries, timestep_relative_rms_delta=convergence,
+                driven_timestep_relative_rms_delta=driven_convergence)
     if not args.measure_only:
         samples = len(guitar)*RATE//INPUT_RATE-1
         waves = {"dry-30mV": resample_poly(guitar*0.03, 2, 1)[:samples]}
@@ -356,26 +379,40 @@ def main():
                 waves[name] = data["mon_tap"][:samples]
         info["audio"] = write_audio(root, dict(sorted(waves.items())), timeline)
         info["audio_timeline_s"] = timeline
+        info["audio_settings"] = audio_settings
         info["audio_stress"] = {name: stress(traces[name]) for name in waves if name != "dry-30mV"}
         info["ibm_reference_zip_sha256"] = IBM_ZIP_HASH
     (root / "measurements.json").write_text(json.dumps(info, indent=2, sort_keys=True,
                                                         allow_nan=False) + "\n")
     if not args.measure_only:
-        package(root, args.ibm_zip)
+        package(root, args.input_zip)
 
 
-def package(root, ibm_zip):
-    files = {p.name: p for p in root.glob("ac-*.csv")}
-    files.update({p.name: p for p in [root / "measurements.json", HERE / "amplifier.inc",
-                                     HERE / "run.py", HERE / "README.md", HERE / "SOURCES.md",
-                                     HERE / "AUDIO_NOTICE.md"]})
+def package(root, input_zip):
+    files = {f"evidence/{p.name}": p for p in root.glob("ac-*.csv")}
+    files["evidence/measurements.json"] = root / "measurements.json"
+    figure = HERE / "evidence/response-recovery.png"
+    if figure.is_file():
+        files[f"evidence/{figure.name}"] = figure
+    files.update({name: HERE / name for name in (
+        "amplifier.inc", "run.py", "README.md", "SOURCES.md", "RESULTS.md", "AUDIO_NOTICE.md"
+    )})
+    files.update({f"netlists/{p.parent.name}.log": p
+                  for p in (root / "runs").glob("*/ngspice.log")})
     files.update({f"listening/{p.name}": p for p in (root / "listening").glob("*.wav")})
     files.update({f"netlists/{p.parent.name}.cir": p for p in (root / "runs").glob("*/case.cir")})
     prepared = {name: path.read_bytes() for name, path in files.items()}
-    with zipfile.ZipFile(ibm_zip) as original:
-        for name in original.namelist():
-            if name.startswith("inputs/"):
-                prepared[name] = original.read(name)
+    with zipfile.ZipFile(input_zip) as original:
+        for name in ("input_manifest.json", *(f"{part}.wav" for part in EXCERPTS)):
+            member = f"inputs/{name}"
+            prepared[member] = original.read(member)
+        for name, checksum in IBM_WAVS.items():
+            member = f"reference-ibm-211/{name}"
+            archive_name = member if member in original.namelist() else f"listening/{name}"
+            contents = original.read(archive_name)
+            if hashlib.sha256(contents).hexdigest() != checksum:
+                raise ValueError(f"unexpected IBM comparator data: {name}")
+            prepared[member] = contents
     checksums = []
     with zipfile.ZipFile(root / "bg21-scenario-listening.zip", "w") as archive:
         for name, contents in sorted(prepared.items()):
