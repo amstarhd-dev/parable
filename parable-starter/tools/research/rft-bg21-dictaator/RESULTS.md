@@ -101,6 +101,25 @@ The same 3.61-second excerpt from the 3, 30, and 300 mV renders. A constant gain
 - [30 mV RMS matched](listening/sustained-chords-bg21-30mV-matched.wav)
 - [300 mV RMS matched](listening/sustained-chords-bg21-300mV-matched.wav)
 
+### Keeping the 300 mV phrase continuous
+
+These ngspice runs use the same sustained-chord source at 300 mV RMS and the same 300 V HT scenario. W20 percentages are electrical wiper fractions. The AVC bypass opens Gr1 in the simulation. The original circuit has no documented AVC bypass switch.
+
+| Model setting | Near-mute windows | Longest run | WAV |
+| --- | ---: | ---: | --- |
+| 1958 reference, W20 at 25%, AVC connected | 112 | 620 ms | [Reference](listening/sustained-chords-bg21-300mV-matched.wav) |
+| 1958, W20 at 10%, AVC connected | 116 | 1,100 ms | |
+| 1958, W20 at 1%, AVC connected | 47 | 940 ms | |
+| 1958, W20 at 0.3%, AVC connected | 24 | 480 ms | |
+| 1958, W20 at 0.1%, AVC connected | 2 | 20 ms | [0.1% W20](listening/sustained-chords-bg21-300mV-stock-0001-matched.wav) |
+| Service change, W7/W19 at 3 MΩ, W20 at 25%, AVC connected | 110 | 1,800 ms | |
+| 1958, W20 at 25%, AVC bypassed | 0 | 0 ms | [25% W20, bypassed](listening/sustained-chords-bg21-300mV-bypass-025-matched.wav) |
+| 1958, W20 at 10%, AVC bypassed | 0 | 0 ms | [10% W20, bypassed](listening/sustained-chords-bg21-300mV-bypass-010-matched.wav) |
+
+The screen used nonoverlapping 20 ms windows starting at 0.16 s in the phrase. It counted a window when the dry guitar was within 30 dB of its loudest window and the output was more than 40 dB below its own 90th-percentile RMS among the dry-active windows. There were 141 dry-active windows. Each WAV uses one constant gain to match the original 300 mV file's phrase RMS, approximately −30.55 dBFS. The 10% bypass trace still puts the output tube below 1 µA plate current in roughly 49% of samples in the phrase. Both bypass cases predict excessive plate excursions. These runs establish continuity in the simulation. Physical behavior and musical preference remain open.
+
+To replay a setting, use the pinned input ZIP and ngspice setup in the [README](README.md). From this directory, `run.input_audio(zip_path)` supplies the calibrated input. Multiply its first 86,640 source samples by 0.3 and pass them to `run.tran` with `run.FILE_SOURCE`, a duration of `(86640-1)/run.INPUT_RATE`, the default 8 µs maximum step, and the listed `wiper` fraction. For bypass, pass `detector=False`. The WAV readout is `mon_tap`.
+
 ## Full listening set
 
 [Download the ZIP](bg21-scenario-listening.zip) for all WAVs, exact input excerpts,
