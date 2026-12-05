@@ -86,7 +86,14 @@ voltages are in the JSON.
 | Grid-current series resistance | 25.24 to 26.70 dB | -3.624 to -3.612 V |
 | Service W19 and later W7/W19 option | 23.82 to 24.34 dB | -3.588 to -3.572 V |
 
-## Listening
+## Single-phrase comparison
+
+The sustained-chord phrase with its lead-in and decay, cut at 3.61 s before the next excerpt. These excerpts preserve the samples and gains of the corresponding RMS-matched WAVs.
+
+- [Dry sustained chords](listening/sustained-chords-dry.wav)
+- [BG 21 sustained chords at 0.3 mV and 270 V HT](listening/sustained-chords-bg21-0p3mV.wav)
+
+## Full listening set
 
 [Download the ZIP](bg21-scenario-listening.zip) for all WAVs, exact input excerpts,
 checksums, SPICE decks and measurement data. The four byte-identical IBM comparator WAVs
