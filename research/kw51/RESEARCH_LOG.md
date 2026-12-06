@@ -40,3 +40,9 @@ Attachment selection, applied-force placement and local force/strain reconstruct
 ## Reproduce
 
 From the repository root run python3 parable-starter/tools/soundforge/validate_registry.py and python3 -B research/kw51/validation/test_bench.py. Regenerate figures with python3 -B research/kw51/validation/plot_reference.py (NumPy and Matplotlib). Configure a separate build with cmake -S parable-starter -B build -DCMAKE_BUILD_TYPE=Release, then cmake --build build and ctest --test-dir build --output-on-failure --no-tests=error. See validation/BASELINE.md for results.
+
+## Bench identification follow-up
+
+Added a fit for R, L, reciprocal force factor and viscous damping using terminal voltage/current and velocity phasors of a bench fixture. The holdout uses a distinct run and permits a second known dummy mass. The round-trip fixture recovered its assigned parameters and predicted the independent synthetic run within 1e-9 relative complex RMS error. Source inputs and curve-fitting instructions are in actuator/CALIBRATION.md. The synthetic recovery tests data plumbing and parameter identifiability under the assumed linear model. No measured V650 phasors were available to establish parameter estimates or load-dependent residuals. No commercial asset or reference waveform has been imported.
+
+NI specification cross-check for the source audit: Table 17 gives 130 nV/V RMS from DC to 1 kHz at 5 V excitation and 50 kS/s for a full bridge, equivalent to 0.65 µV RMS differential. This is a manufacturer test configuration, not a measured floor for the field installation's quarter bridge and sample rate. Scaling one ADC code into volts cannot establish practical strain sensitivity.
