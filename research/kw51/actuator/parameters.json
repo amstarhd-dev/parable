@@ -1,15 +1,82 @@
 {
   "source": "A1 in ../sources/README.md; SI units, nominal ratings",
   "page_1": {
-    "moving_mass_kg": 2.24, "stiffness_N_per_m": 15800, "body_mass_kg": 189,
-    "armature_diameter_m": 0.156, "armature_resonance_Hz": 3800,
-    "usable_range_Hz": [5, 4000], "stroke_peak_to_peak_m": 0.0254,
-    "HPA-K": {"sine_peak_N": 2200, "random_rms_N": 1540, "peak_velocity_m_s": 1.5, "peak_acceleration_g": 100},
-    "PA1000L": {"sine_peak_N": 1620, "random_rms_N": 1090, "peak_velocity_m_s": 1.4, "peak_acceleration_g": 73.7}
+    "moving_mass_kg": 2.24,
+    "stiffness_N_per_m": 15800,
+    "body_mass_kg": 189,
+    "armature_diameter_m": 0.156,
+    "armature_resonance_Hz": 3800,
+    "usable_range_Hz": [
+      5,
+      4000
+    ],
+    "stroke_peak_to_peak_m": 0.0254,
+    "HPA-K": {
+      "sine_peak_N": 2200,
+      "random_rms_N": 1540,
+      "peak_velocity_m_s": 1.5,
+      "peak_acceleration_g": 100
+    },
+    "PA1000L": {
+      "sine_peak_N": 1620,
+      "random_rms_N": 1090,
+      "peak_velocity_m_s": 1.4,
+      "peak_acceleration_g": 73.7
+    }
   },
   "page_2": {
-    "HPA-K": {"rated_V_rms": 100, "continuous_A_rms": 50, "transient_A": 150, "transient_s": 0.1, "rated_VA": 5000, "input_ohm": 10000, "typical_resistive_THD_percent": 0.15},
-    "PA1000L": {"rated_sine_W": 1000, "rated_A_rms": 18, "maximum_V_rms": 80, "no_load_maximum_V_rms": 86, "trip_A_rms": 19, "rated_power_band_Hz": [20,14000], "typical_rated_THD_percent": 0.2}
+    "HPA-K": {
+      "rated_V_rms": 100,
+      "continuous_A_rms": 50,
+      "transient_A": 150,
+      "transient_s": 0.1,
+      "rated_VA": 5000,
+      "input_ohm": 10000,
+      "typical_resistive_THD_percent": 0.15
+    },
+    "PA1000L": {
+      "rated_sine_W": 1000,
+      "rated_A_rms": 18,
+      "maximum_V_rms": 80,
+      "no_load_maximum_V_rms": 86,
+      "trip_A_rms": 19,
+      "rated_power_band_Hz": [
+        20,
+        14000
+      ],
+      "typical_rated_THD_percent": 0.2
+    }
   },
-  "unknown_for_device": ["coil_Rdc_at_working_temperature", "complex_blocked_impedance", "force_factor_at_field_setting", "suspension_viscous_loss", "armature_flexible_mode_residue_and_loss", "amplifier_output_impedance_vs_frequency", "dynamic_protection_transfer"]
+  "unknown_for_device": [
+    "coil_Rdc_at_working_temperature",
+    "complex_blocked_impedance",
+    "force_factor_at_field_setting",
+    "suspension_viscous_loss",
+    "armature_flexible_mode_residue_and_loss",
+    "amplifier_output_impedance_vs_frequency",
+    "dynamic_protection_transfer",
+    "winding_temperature_coefficient",
+    "field_to_Bl_curve",
+    "coil_to_table_modal_mass_split",
+    "complex_fixture_impedance",
+    "thermal_and_protection_recovery"
+  ],
+  "A1_source_keys": {
+    "page_1": "BP 2405-12, p1 Performance Parameters / Characteristics",
+    "page_2": "BP 2405-12, p2 Amplifier Characteristics",
+    "hpak_band": "BU 3077-11, p5 HPA-K column"
+  },
+  "hpak_band": {
+    "full_power_Hz": [
+      20,
+      5000
+    ],
+    "modulation_Hz": [
+      0,
+      10000
+    ],
+    "nominal_input_V_rms_for_100V_rms_output": 1,
+    "switching_Hz": 150000
+  },
+  "A1_gate": "FAIL: no validated voltage-to-force or loaded-motion band"
 }

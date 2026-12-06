@@ -61,7 +61,14 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('training',type=Path)
     parser.add_argument('holdout',type=Path)
+    parser.add_argument('--uncertainty',action='store_true',
+                        help='Propagate per-quadrature instrument uncertainty and report holdout errors')
     args=parser.parse_args()
+    if args.uncertainty:
+        import json
+        from uncertainty_fit import evaluate
+        print(json.dumps(evaluate(args.training,args.holdout),indent=2))
+        raise SystemExit(0)
     if args.training.resolve()==args.holdout.resolve():
         parser.error('Use a separate held-back measurement file')
     params=identify(load(args.training))

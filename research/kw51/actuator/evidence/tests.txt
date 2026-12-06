@@ -1,0 +1,23 @@
+test_current_and_band (test_amplifier.Ratings.test_current_and_band) ... ok
+test_nameplate (test_amplifier.Ratings.test_nameplate) ... ok
+test_datasheet_internal_consistency (test_bench.BenchTests.test_datasheet_internal_consistency) ... ok
+test_free_and_blocked_limits (test_bench.BenchTests.test_free_and_blocked_limits) ... ok
+test_reciprocity_and_power (test_bench.BenchTests.test_reciprocity_and_power) ... ok
+test_v650_rigid_loading (test_bench.BenchTests.test_v650_rigid_loading) ... ok
+test_round_trip_with_separate_load (test_identification.Identification.test_round_trip_with_separate_load) ... ok
+test_unexcited (test_identification.Identification.test_unexcited) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.038s
+
+OK
+Relative complex error for I, x, v: [4.63164151e-13 2.58744221e-15 3.81099462e-14]
+test_holdout_and_uncertainty (__main__.GateChecks.test_holdout_and_uncertainty) ... ok
+test_modes (__main__.GateChecks.test_modes) ... ok
+test_power_and_reaction (__main__.GateChecks.test_power_and_reaction) ... ok
+test_temperature_ratings (__main__.GateChecks.test_temperature_ratings) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.183s
+
+OK

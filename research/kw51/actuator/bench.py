@@ -1,6 +1,19 @@
 """Linear bench reference, SI, harmonic convention exp(+j omega t)."""
 import math
 import cmath
+import json
+from pathlib import Path
+
+
+_RATINGS = json.loads(Path(__file__).with_name("parameters.json").read_text())["page_1"]
+
+
+def v650_rigid(hz, voltage, *, resistance, inductance, force_factor, damping,
+               load_impedance=0j, source_impedance=0j):
+    """Fixed-body baseline. Caller supplies operating-point coil and loss parameters."""
+    return response(hz, voltage, resistance, inductance, force_factor,
+                    _RATINGS["moving_mass_kg"], _RATINGS["stiffness_N_per_m"],
+                    damping, load_impedance, source_impedance)
 
 
 def response(hz, voltage, resistance, inductance, force_factor, mass, stiffness,
