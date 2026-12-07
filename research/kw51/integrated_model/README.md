@@ -28,3 +28,7 @@ The renderer writes two mono 48 kHz WAVs, a JSON report with peaks in physical u
 - Brüel & Kjær, [LDS V650 and V651 Shakers, BP 2405–12](https://em.susu.ru/wp-content/uploads/2017/01/LDS-V650.pdf).
 - Maes, van de Velde and Lombaert, [Finite element model of railway bridge KW51](https://doi.org/10.5281/zenodo.17366772), Section 6 in model_kw51.m. The renderer contains an independent member calculation using factual section parameters.
 - Maes and Lombaert, [KW51 monitoring data](https://doi.org/10.5281/zenodo.3745914), trackedmodes.mat fields f and xi, and [acquisition paper](https://doi.org/10.1061/%28ASCE%29BE.1943-5592.0001668).
+
+### Listening revision
+
+For the revised Guitar-TECHS real guitar audition, pass `--member-damping .03 --listen-highpass 38`. The local beam modal damping ratio is increased from 0.6% to 3% as a listening assumption, and the playback high-pass corner is raised from 20 Hz to 38 Hz to reduce sub-bass motion. The archived physical traces precede that playback filter. The V650, attachment, gauge and clean readout are unchanged. The published revised WAV is level-matched to the previous Guitar-TECHS render by an additional constant gain.

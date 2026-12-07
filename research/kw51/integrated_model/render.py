@@ -29,10 +29,10 @@ def shaker_parameters():
                 flex_k=flex_k, flex_c=2*.03*(mass/2)*omega, bl=BL)
 
 
-def transfer(hz, modes):
+def transfer(hz, modes, member_damping=.006):
     """Deliver force through the series attachment with reciprocal coil loading."""
     s = 2j*np.pi*hz
-    deck_flexibility, strain_per_newton = response(s, modes)
+    deck_flexibility, strain_per_newton = response(s, modes, member_damping)
     attachment = ATTACH_K + s*ATTACH_C
     load_stiffness = 1/(deck_flexibility + 1/attachment)
 
@@ -70,7 +70,11 @@ def read_input(path):
     return signal.resample_poly(audio, FS//original_rate_gcd, rate//original_rate_gcd)
 
 
-def render(path, output):
+def render(path, output, *, member_damping=.006, listen_highpass=20):
+    if not np.isfinite(member_damping) or not 0 < member_damping < 1:
+        raise ValueError("Member damping ratio must be greater than zero and less than one")
+    if not 0 < listen_highpass < FS/2:
+        raise ValueError("Listening high-pass frequency must lie between zero and Nyquist")
     source = read_input(path)
     if len(source) == 0 or not np.isfinite(source).all() or not np.any(source):
         raise ValueError("Expected nonempty finite audio with signal")
@@ -85,14 +89,14 @@ def render(path, output):
     hz = fft.rfftfreq(size, 1/FS)
     drive = fft.rfft(voltage, size)
     modes = member_modes()
-    stages = transfer(hz, modes)
+    stages = transfer(hz, modes, member_damping)
     traces = {key: fft.irfft(drive*value, size)[:len(source)]
               for key, value in stages.items()}
     strain = traces["strain"]
     delta = GAUGE_FACTOR*strain
     bridge_volts = EXCITATION_V*delta/(2*(2+delta))
     readout = READOUT_GAIN*filter_audio(bridge_volts, 6500, "lowpass")
-    listen = {label: filter_audio(x, 20, "highpass")
+    listen = {label: filter_audio(x, listen_highpass, "highpass")
               for label, x in [("kw51", readout), ("drive", voltage)]}
     # Fade at the file boundary, centered after the last picked note.
     for x in listen.values():
@@ -106,6 +110,7 @@ def render(path, output):
     np.savez_compressed(output/"mars-physical.npz", fs=FS, source_V=voltage,
                         bridge_V=bridge_volts, readout_V=readout, **traces)
     report = dict(seconds=len(source)/FS, local_modes=len(modes[0]),
+                  member_damping_ratio=member_damping, listen_highpass_Hz=listen_highpass,
                   first_local_modes_Hz=(modes[0][:6]/(2*np.pi)).tolist(),
                   peak={key: float(np.max(abs(x))) for key, x in
                         dict(source_V=voltage, bridge_V=bridge_volts,
@@ -119,5 +124,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, help="Guitar DI or amp line-out WAV. Defaults to synth riff.")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--member-damping", type=float, default=.006, help="Local modal damping ratio.")
+    parser.add_argument("--listen-highpass", type=float, default=20, help="Listening high-pass corner in Hz.")
     args = parser.parse_args()
-    print(json.dumps(render(args.input, args.output), indent=2))
+    print(json.dumps(render(args.input, args.output, member_damping=args.member_damping,
+                            listen_highpass=args.listen_highpass), indent=2))

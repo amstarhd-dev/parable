@@ -47,12 +47,12 @@ def member_modes(refinement=24):
     return np.sqrt(values), displacement, strain
 
 
-def response(s, modes):
+def response(s, modes, member_damping=.006):
     """Collocated deck receptance and axial surface strain per delivered newton."""
     flexibility = np.zeros_like(s, dtype=complex)
     strain_per_newton = np.zeros_like(flexibility)
     for omega, drive, gauge in zip(*modes, strict=True):
-        modal = 1/(s*s + .012*omega*s + omega**2)
+        modal = 1/(s*s + 2*member_damping*omega*s + omega**2)
         flexibility += drive**2*modal
         strain_per_newton += drive*gauge*modal
     # Represent global motion at both supports as common vertical translation.
