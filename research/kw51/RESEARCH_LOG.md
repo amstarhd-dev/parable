@@ -50,3 +50,7 @@ NI specification cross-check for the source audit: Table 17 gives 130 nV/V RMS f
 ## Gate A1 — manufacturer evidence and independent identification
 
 **FAIL for a characterized V650/HPA-K voltage-to-force response.** Reconciled the configuration and band limits across BP 2405–12, BU 3077–11 and BU 3104. Source audit, per-parameter provenance, uncertainty register and bench model under actuator/. Added an optional two-body passive model and phasor uncertainty workflow with independent holdout residuals. Published force maxima, internal resonance and allowable motion constrain but do not identify the response. The synthetic tests exercise both accepted and rejected frequencies. Physical holdout count remains zero. Review actuator/OPERATING_ENVELOPE.md for the decision, plots and test commands. No bridge integration, listening render or Daisy work was undertaken.
+
+## Mars in Capricorn listening model
+
+The subsequent listening exercise uses provisional coil and loss coefficients, a compliant attachment, a reduced KW51 model and a linear readout. The configuration, reproduction commands and parameter provenance are in integrated_model/README.md. The render is a listening simulation with a synthetic guitar source. The physical Gate A1 characterization remains unvalidated.
