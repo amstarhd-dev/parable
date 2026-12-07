@@ -33,3 +33,21 @@ def solve(hz, volts, *, coil_mass, table_mass, suspension_k, suspension_c,
                 displacement=vt/s,acceleration=s*vt,back_emf=bl*vc,
                 force=bl*current,load_force=load*vt,
                 body_reaction=suspension*vc-bl*current)
+
+
+def identify_flex_pair(hz, added_mass, bare_ratio, loaded_ratio, total_mass):
+    """Invert two coil/table velocity ratios at one frequency, with a rigid added mass.
+
+    Ratios are complex vc/vt. The bare table carries no external impedance.
+    Returns raw complex table mass so phase or fixture errors remain visible.
+    """
+    if not np.isfinite([hz, added_mass, bare_ratio, loaded_ratio, total_mass]).all():
+        raise ValueError("Expected finite frequency, masses and ratios")
+    if min(hz, added_mass, total_mass) <= 0 or bare_ratio == loaded_ratio:
+        raise ValueError("Positive frequency, masses and a resolved ratio shift required")
+    omega = 2 * math.pi * hz
+    shift = loaded_ratio - bare_ratio
+    link = 1j * omega * added_mass / shift
+    table_mass = added_mass * (bare_ratio - 1) / shift
+    return dict(table_mass=table_mass, coil_mass=total_mass-table_mass,
+                flex_k=-omega*link.imag, flex_c=link.real)

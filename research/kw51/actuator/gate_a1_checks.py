@@ -39,6 +39,18 @@ class GateChecks(unittest.TestCase):
             inertia=2j*np.pi*f*(.4*vc+.6*v)
             self.assertAlmostEqual(abs(r['body_reaction']+r['load_force']+inertia),0)
             self.assertNotAlmostEqual(abs(r['velocity']),abs(sample(f)['velocity']),places=12)
+    def test_flex_pair_inverse(self):
+        from flexible import identify_flex_pair
+        added = .25
+        for hz in (23, 67, 120):
+            bare = sample(hz)
+            loaded = sample(hz, 2j*np.pi*hz*added)
+            fit = identify_flex_pair(hz, added,
+                                     bare['coil_velocity']/bare['velocity'],
+                                     loaded['coil_velocity']/loaded['velocity'], 1)
+            for key, value in fit.items():
+                np.testing.assert_allclose(value, fixture[key], rtol=1e-10)
+
     def test_modes(self):
         from scipy.linalg import eigh
         k=fixture['flex_k']; ks=fixture['suspension_k']
