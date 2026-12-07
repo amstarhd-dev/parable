@@ -10,7 +10,7 @@ GLOBAL_DAMPING_PERCENT = [.149, .059, .725, .056, 1.566, .339, .250,
                           .682, .233, .381, 1.007, .625, .455, 1.065]
 
 
-def member_modes(refinement=24):
+def member_modes(refinement=24, *, gauge_fraction=.57):
     """Local vertical bending FE modes of the Section 6 transverse beam."""
     length, area, inertia, shear_factor = 11.75, .05244, .000901, 2.08
     young, density, poisson = 200e9, 7850, .3
@@ -38,8 +38,10 @@ def member_modes(refinement=24):
     modes = np.zeros((size, len(values)))
     modes[keep] = vectors
     drive = .31*length
-    gauge = .57*length
+    gauge = gauge_fraction*length
     grid = .00635
+    if not grid/2 < gauge < length-grid/2:
+        raise ValueError("The full gauge grid must lie on the member")
     displacement = np.array([np.interp(drive, nodes, mode) for mode in modes[::2].T])
     strain = np.array([-.25*(np.interp(gauge+grid/2, nodes, mode) -
                              np.interp(gauge-grid/2, nodes, mode))/grid

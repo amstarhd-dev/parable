@@ -70,7 +70,7 @@ def read_input(path):
     return signal.resample_poly(audio, FS//original_rate_gcd, rate//original_rate_gcd)
 
 
-def render(path, output, *, member_damping=.006, listen_highpass=20):
+def render(path, output, *, member_damping=.006, listen_highpass=20, gauge_fraction=.57):
     if not np.isfinite(member_damping) or not 0 < member_damping < 1:
         raise ValueError("Member damping ratio must be greater than zero and less than one")
     if not 0 < listen_highpass < FS/2:
@@ -88,7 +88,7 @@ def render(path, output, *, member_damping=.006, listen_highpass=20):
     size = fft.next_fast_len(len(source) + 45*FS)
     hz = fft.rfftfreq(size, 1/FS)
     drive = fft.rfft(voltage, size)
-    modes = member_modes()
+    modes = member_modes(gauge_fraction=gauge_fraction)
     stages = transfer(hz, modes, member_damping)
     traces = {key: fft.irfft(drive*value, size)[:len(source)]
               for key, value in stages.items()}
@@ -110,7 +110,7 @@ def render(path, output, *, member_damping=.006, listen_highpass=20):
     np.savez_compressed(output/"mars-physical.npz", fs=FS, source_V=voltage,
                         bridge_V=bridge_volts, readout_V=readout, **traces)
     report = dict(seconds=len(source)/FS, local_modes=len(modes[0]),
-                  member_damping_ratio=member_damping, listen_highpass_Hz=listen_highpass,
+                  member_damping_ratio=member_damping, listen_highpass_Hz=listen_highpass, gauge_fraction=gauge_fraction,
                   first_local_modes_Hz=(modes[0][:6]/(2*np.pi)).tolist(),
                   peak={key: float(np.max(abs(x))) for key, x in
                         dict(source_V=voltage, bridge_V=bridge_volts,
@@ -126,6 +126,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--member-damping", type=float, default=.006, help="Local modal damping ratio.")
     parser.add_argument("--listen-highpass", type=float, default=20, help="Listening high-pass corner in Hz.")
+    parser.add_argument("--gauge-fraction", type=float, default=.57, help="Gauge position as a fraction of the beam span.")
     args = parser.parse_args()
     print(json.dumps(render(args.input, args.output, member_damping=args.member_damping,
-                            listen_highpass=args.listen_highpass), indent=2))
+                            listen_highpass=args.listen_highpass, gauge_fraction=args.gauge_fraction), indent=2))

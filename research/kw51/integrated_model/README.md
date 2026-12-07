@@ -32,3 +32,5 @@ The renderer writes two mono 48 kHz WAVs, a JSON report with peaks in physical u
 ### Listening revision
 
 For the revised Guitar-TECHS real guitar audition, pass `--member-damping .03 --listen-highpass 38`. The local beam modal damping ratio is increased from 0.6% to 3% as a listening assumption, and the playback high-pass corner is raised from 20 Hz to 38 Hz to reduce sub-bass motion. The archived physical traces precede that playback filter. The V650, attachment, gauge and clean readout are unchanged. The published revised WAV is level-matched to the previous Guitar-TECHS render by an additional constant gain.
+
+For a gauge-placement comparison, add `--gauge-fraction .3333333333` to the revised audition settings. This virtual gauge lies near a curvature node of the modeled 1.05 kHz mode. It changes the modal strain projections without changing the response at the drive attachment. The published comparison copies are level-matched. The location follows the reduced model and has no field strain validation.
