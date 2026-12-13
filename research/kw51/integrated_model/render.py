@@ -33,6 +33,11 @@ def transfer(hz, modes, member_damping=.006):
     """Deliver force through the series attachment with reciprocal coil loading."""
     s = 2j*np.pi*hz
     deck_flexibility, strain_per_newton = response(s, modes, member_damping)
+    return loaded_response(s, deck_flexibility, strain_per_newton)
+
+
+def loaded_response(s, deck_flexibility, strain_per_newton):
+    """Apply the reciprocal shaker and mount to a supplied structural response."""
     attachment = ATTACH_K + s*ATTACH_C
     load_stiffness = 1/(deck_flexibility + 1/attachment)
 

@@ -34,3 +34,17 @@ The renderer writes two mono 48 kHz WAVs, a JSON report with peaks in physical u
 For the revised Guitar-TECHS real guitar audition, pass `--member-damping .03 --listen-highpass 38`. The local beam modal damping ratio is increased from 0.6% to 3% as a listening assumption, and the playback high-pass corner is raised from 20 Hz to 38 Hz to reduce sub-bass motion. The archived physical traces precede that playback filter. The V650, attachment, gauge and clean readout are unchanged. The published revised WAV is level-matched to the previous Guitar-TECHS render by an additional constant gain.
 
 For a gauge-placement comparison, add `--gauge-fraction .3333333333` to the revised audition settings. This virtual gauge lies near a curvature node of the modeled 1.05 kHz mode. It changes the modal strain projections without changing the response at the drive attachment. The published comparison copies are level-matched. The location follows the reduced model and has no field strain validation.
+
+## Full-span listening study
+
+Run from this directory with NumPy and SciPy. The input is an eight-second mono DI excerpt.
+
+    python span_audio.py guitar.wav output
+
+This independently assembled 3D Timoshenko frame uses both arches and girders, 32 diagonals, four arch braces, 33 transverse beams, four translationally pinned supports and two equivalent longitudinal deck strips with distributed ballast. It uses the KW51 section data, arch polynomial and member stations from the linked KU Leuven model. The strips approximate the ribs and plate. The model simplifies the end offsets, welds, braces, diagonal ends and deck connections. The diagonal stations use the published tube offsets measured along idealized centerlines. Coarse mesh dispersion and omitted shell modes affect the upper band.
+
+A virtual vertical force on the middle crossbeam drives the model. All mass-normalized eigenvectors participate in the collocated compliance and twelve strain projections. Displacement is evaluated in modal coordinates. The implementation projects each mode's section forces to strain before summation to avoid storing every time step at all nodes. The same loaded V650 solve feeds every gauge. Damping rises from 0.6% toward 1.5% as an assumption. The frequency response uses a logarithmic grid, interpolated in complex form, a shifted Laplace contour and 64 s of padding. The readout applies the ideal quarter-bridge law and constant playback gain. No output filter, reverb or limiter. Five seconds of response follow the take. The very slow modes still carry energy at the file boundary.
+
+The 582-node model has 3,480 free DOFs and 3,424 computed modes below 4 kHz. The static displacement from the modal sum agreed with the direct stiffness solution within 4.8e-8 relative norm. First frequency 0.5405 Hz versus tracked 0.511 Hz. The next computed mode is 0.7695 Hz, absent from the selected tracked list. A frequency comparison alone cannot establish mode identity. No measured guitar-band validation is available.
+
+Individual WAVs have independent constant gains. all-gauges.wav preserves interchannel levels in array2018 order. girder-pair uses 17–18 A and C. diagonal-pair uses opposite faces at 20 A. bending subtracts opposite faces on each of the two diagonals, 20 A left and 23 A right. The NPZ retains physical traces. Channels are simulated, including locations with missing data in the field archive. Rail channels lie outside the structural strain operator.
